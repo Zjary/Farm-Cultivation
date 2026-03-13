@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.zajry</groupId>
+        <artifactId>FarmCultivation</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>fegin-api</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>fegin-api</name>
+    <description>fegin-api</description>
+    <url/>
+    <licenses>
+        <license/>
+    </licenses>
+    <developers>
+        <developer/>
+    </developers>
+    <scm>
+        <connection/>
+        <developerConnection/>
+        <tag/>
+        <url/>
+    </scm>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+<!--        这是 Spring Cloud 提供的 OpenFeign 启动器
+用于实现基于接口的声明式 REST 客户端
+简化了服务间的调用代码-->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+        </dependency>
+<!--这是 OpenFeign 的 HTTP 客户端实现
+提供了更高效的 HTTP 连接池管理
+相比默认的 URLConnection 实现性能更好-->
+        <dependency>
+            <groupId>io.github.openfeign</groupId>
+            <artifactId>feign-httpclient</artifactId>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+    </build>
+
+</project>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.zajry.farm_cultivation_trace.mapper.TraceRecordMapper">
+
+    <resultMap type="org.zajry.farm_cultivation_trace.domain.TraceRecord" id="TraceRecordResult">
+        <result property="traceId"    column="trace_id"    />
+        <result property="traceNo"    column="trace_no"    />
+        <result property="cropId"     column="crop_id"     />
+        <result property="cropName"   column="crop_name"   />
+        <result property="planId"     column="plan_id"     />
+        <result property="plotId"     column="plot_id"     />
+        <result property="startTime"  column="start_time"  />
+        <result property="endTime"    column="end_time"    />
+        <result property="traceData"  column="trace_data"  />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+        <result property="remark"     column="remark"     />
+    </resultMap>
+
+    <sql id="selectTraceRecordVo">
+        select trace_id, trace_no, crop_id, crop_name, plan_id, plot_id, start_time, end_time, trace_data, create_time, update_time, remark from trace_record
+    </sql>
+
+    <select id="selectTraceRecordList" parameterType="org.zajry.farm_cultivation_trace.domain.TraceRecord" resultMap="TraceRecordResult">
+        <include refid="selectTraceRecordVo"/>
+        <where>
+            <if test="traceNo != null and traceNo != ''"> and trace_no like concat('%', #{traceNo}, '%')</if>
+            <if test="cropName != null and cropName != ''"> and crop_name like concat('%', #{cropName}, '%')</if>
+            <if test="planId != null"> and plan_id = #{planId}</if>
+            <if test="plotId != null"> and plot_id = #{plotId}</if>
+        </where>
+    </select>
+
+    <select id="selectTraceRecordById" parameterType="Long" resultMap="TraceRecordResult">
+        <include refid="selectTraceRecordVo"/>
+        where trace_id = #{traceId}
+    </select>
+
+    <select id="selectTraceRecordByNo" parameterType="String" resultMap="TraceRecordResult">
+        <include refid="selectTraceRecordVo"/>
+        where trace_no = #{traceNo}
+    </select>
+
+    <insert id="insertTraceRecord" parameterType="org.zajry.farm_cultivation_trace.domain.TraceRecord" useGeneratedKeys="true" keyProperty="traceId">
+        insert into trace_record(
+        <if test="traceNo != null and traceNo != ''">trace_no,</if>
+        <if test="cropId != null">crop_id,</if>
+        <if test="cropName != null and cropName != ''">crop_name,</if>
+        <if test="planId != null">plan_id,</if>
+        <if test="plotId != null">plot_id,</if>
+        <if test="startTime != null">start_time,</if>
+        <if test="endTime != null">end_time,</if>
+        <if test="traceData != null and traceData != ''">trace_data,</if>
+        <if test="remark != null and remark != ''">remark,</if>
+        create_time
+        )values(
+        <if test="traceNo != null and traceNo != ''">#{traceNo},</if>
+        <if test="cropId != null">#{cropId},</if>
+        <if test="cropName != null and cropName != ''">#{cropName},</if>
+        <if test="planId != null">#{planId},</if>
+        <if test="plotId != null">#{plotId},</if>
+        <if test="startTime != null">#{startTime},</if>
+        <if test="endTime != null">#{endTime},</if>
+        <if test="traceData != null and traceData != ''">#{traceData},</if>
+        <if test="remark != null and remark != ''">#{remark},</if>
+        sysdate()
+        )
+    </insert>
+
+    <update id="updateTraceRecord" parameterType="org.zajry.farm_cultivation_trace.domain.TraceRecord">
+        update trace_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="traceData != null and traceData != ''">trace_data = #{traceData},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            update_time = sysdate()
+        </trim>
+        where trace_id = #{traceId}
+    </update>
+
+    <delete id="deleteTraceRecordById" parameterType="Long">
+        delete from trace_record where trace_id = #{traceId}
+    </delete>
+
+</mapper>

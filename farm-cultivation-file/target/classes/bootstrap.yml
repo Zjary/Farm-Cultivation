@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: farm-cultivation-file
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      server-addr: localhost:8848
+      discovery:
+        namespace: 7e1c2b4e-1356-4677-b373-e2ae05d37378
+      config:
+        file-extension: yaml
+        namespace: 7e1c2b4e-1356-4677-b373-e2ae05d37378
+        import-check:
+          enabled: false
+  config:
+    import: optional:nacos:${spring.application.name}-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}

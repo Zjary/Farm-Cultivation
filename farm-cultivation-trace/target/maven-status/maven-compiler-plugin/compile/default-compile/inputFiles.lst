@@ -1,0 +1,11 @@
+D:\develop\java\FarmCultivation\farm-cultivation-trace\src\main\java\org\zajry\farm_cultivation_trace\controller\TraceRecordController.java
+D:\develop\java\FarmCultivation\farm-cultivation-trace\src\main\java\org\zajry\farm_cultivation_trace\controller\TraceReportController.java
+D:\develop\java\FarmCultivation\farm-cultivation-trace\src\main\java\org\zajry\farm_cultivation_trace\domain\TraceRecord.java
+D:\develop\java\FarmCultivation\farm-cultivation-trace\src\main\java\org\zajry\farm_cultivation_trace\domain\TraceReport.java
+D:\develop\java\FarmCultivation\farm-cultivation-trace\src\main\java\org\zajry\farm_cultivation_trace\FarmCultivationTraceApplication.java
+D:\develop\java\FarmCultivation\farm-cultivation-trace\src\main\java\org\zajry\farm_cultivation_trace\mapper\TraceRecordMapper.java
+D:\develop\java\FarmCultivation\farm-cultivation-trace\src\main\java\org\zajry\farm_cultivation_trace\mapper\TraceReportMapper.java
+D:\develop\java\FarmCultivation\farm-cultivation-trace\src\main\java\org\zajry\farm_cultivation_trace\service\impl\TraceRecordServiceImpl.java
+D:\develop\java\FarmCultivation\farm-cultivation-trace\src\main\java\org\zajry\farm_cultivation_trace\service\impl\TraceReportServiceImpl.java
+D:\develop\java\FarmCultivation\farm-cultivation-trace\src\main\java\org\zajry\farm_cultivation_trace\service\ITraceRecordService.java
+D:\develop\java\FarmCultivation\farm-cultivation-trace\src\main\java\org\zajry\farm_cultivation_trace\service\ITraceReportService.java

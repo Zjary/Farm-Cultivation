@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="farm-cultivation-base" />
+        <module name="farm-cultivation-trace" />
+        <module name="farm-cultivation-plant" />
+        <module name="farm-cultivation-input" />
+        <module name="farm-cultivation-task" />
+        <module name="fegin-api" />
+        <module name="farm-cultivation-gateway" />
+        <module name="farm-cultivation-common" />
+        <module name="farm-cultivation-file" />
+        <module name="farm-cultivation-user" />
+      </profile>
+    </annotationProcessing>
+  </component>
+</project>

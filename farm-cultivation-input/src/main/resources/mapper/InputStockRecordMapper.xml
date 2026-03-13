@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.zajry.farm_cultivation_input.mapper.InputStockRecordMapper">
+
+    <resultMap type="org.zajry.farm_cultivation_input.domain.InputStockRecord" id="InputStockRecordResult">
+        <result property="recordId"    column="record_id"    />
+        <result property="inventoryId" column="inventory_id" />
+        <result property="type"        column="type"        />
+        <result property="quantity"    column="quantity"    />
+        <result property="operatorId"  column="operator_id"  />
+        <result property="operatorName" column="operator_name" />
+        <result property="purpose"     column="purpose"     />
+        <result property="taskId"      column="task_id"      />
+        <result property="createTime"  column="create_time"  />
+        <result property="remark"      column="remark"      />
+        <result property="catalogName" column="catalog_name" />
+    </resultMap>
+
+    <sql id="selectInputStockRecordVo">
+        select r.record_id, r.inventory_id, r.type, r.quantity, r.operator_id, r.operator_name, r.purpose, r.task_id, r.create_time, r.remark, c.catalog_name
+        from input_stock_record r
+        left join input_inventory i on r.inventory_id = i.inventory_id
+        left join input_catalog c on i.catalog_id = c.catalog_id
+    </sql>
+
+    <select id="selectStockRecordList" parameterType="org.zajry.farm_cultivation_input.domain.InputStockRecord" resultMap="InputStockRecordResult">
+        <include refid="selectInputStockRecordVo"/>
+        <where>
+            <if test="inventoryId != null"> and r.inventory_id = #{inventoryId}</if>
+            <if test="type != null and type != ''"> and r.type = #{type}</if>
+        </where>
+        order by r.create_time desc
+    </select>
+
+    <select id="selectStockRecordById" parameterType="Long" resultMap="InputStockRecordResult">
+        <include refid="selectInputStockRecordVo"/>
+        where r.record_id = #{recordId}
+    </select>
+
+    <insert id="insertStockRecord" parameterType="org.zajry.farm_cultivation_input.domain.InputStockRecord" useGeneratedKeys="true" keyProperty="recordId">
+        insert into input_stock_record(
+        <if test="inventoryId != null">inventory_id,</if>
+        <if test="type != null and type != ''">type,</if>
+        <if test="quantity != null">quantity,</if>
+        <if test="operatorId != null">operator_id,</if>
+        <if test="operatorName != null and operatorName != ''">operator_name,</if>
+        <if test="purpose != null and purpose != ''">purpose,</if>
+        <if test="taskId != null">task_id,</if>
+        create_time
+        )values(
+        <if test="inventoryId != null">#{inventoryId},</if>
+        <if test="type != null and type != ''">#{type},</if>
+        <if test="quantity != null">#{quantity},</if>
+        <if test="operatorId != null">#{operatorId},</if>
+        <if test="operatorName != null and operatorName != ''">#{operatorName},</if>
+        <if test="purpose != null and purpose != ''">#{purpose},</if>
+        <if test="taskId != null">#{taskId},</if>
+        sysdate()
+        )
+    </insert>
+
+</mapper>

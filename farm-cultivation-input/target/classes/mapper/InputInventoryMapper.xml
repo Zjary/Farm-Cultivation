@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.zajry.farm_cultivation_input.mapper.InputInventoryMapper">
+
+    <resultMap type="org.zajry.farm_cultivation_input.domain.InputInventory" id="InputInventoryResult">
+        <result property="inventoryId" column="inventory_id" />
+        <result property="catalogId"   column="catalog_id"   />
+        <result property="supplierId"  column="supplier_id"  />
+        <result property="batchNo"     column="batch_no"     />
+        <result property="quantity"    column="quantity"    />
+        <result property="unitPrice"   column="unit_price"   />
+        <result property="expiryDate"  column="expiry_date"  />
+        <result property="createTime"  column="create_time"  />
+        <result property="updateTime"  column="update_time"  />
+        <result property="catalogName" column="catalog_name" />
+        <result property="supplierName" column="supplier_name" />
+    </resultMap>
+
+    <sql id="selectInputInventoryVo">
+        select i.inventory_id, i.catalog_id, i.supplier_id, i.batch_no, i.quantity, i.unit_price, i.expiry_date, i.create_time, i.update_time, c.catalog_name, s.supplier_name
+        from input_inventory i
+        left join input_catalog c on i.catalog_id = c.catalog_id
+        left join input_supplier s on i.supplier_id = s.supplier_id
+    </sql>
+
+    <select id="selectInventoryList" parameterType="org.zajry.farm_cultivation_input.domain.InputInventory" resultMap="InputInventoryResult">
+        <include refid="selectInputInventoryVo"/>
+        <where>
+            <if test="catalogId != null"> and i.catalog_id = #{catalogId}</if>
+            <if test="supplierId != null"> and i.supplier_id = #{supplierId}</if>
+            <if test="batchNo != null and batchNo != ''"> and i.batch_no like concat('%', #{batchNo}, '%')</if>
+        </where>
+    </select>
+
+    <select id="selectInventoryById" parameterType="Long" resultMap="InputInventoryResult">
+        <include refid="selectInputInventoryVo"/>
+        where i.inventory_id = #{inventoryId}
+    </select>
+
+    <insert id="insertInventory" parameterType="org.zajry.farm_cultivation_input.domain.InputInventory" useGeneratedKeys="true" keyProperty="inventoryId">
+        insert into input_inventory(
+        <if test="catalogId != null">catalog_id,</if>
+        <if test="supplierId != null">supplier_id,</if>
+        <if test="batchNo != null and batchNo != ''">batch_no,</if>
+        <if test="quantity != null">quantity,</if>
+        <if test="unitPrice != null">unit_price,</if>
+        <if test="expiryDate != null">expiry_date,</if>
+        create_time
+        )values(
+        <if test="catalogId != null">#{catalogId},</if>
+        <if test="supplierId != null">#{supplierId},</if>
+        <if test="batchNo != null and batchNo != ''">#{batchNo},</if>
+        <if test="quantity != null">#{quantity},</if>
+        <if test="unitPrice != null">#{unitPrice},</if>
+        <if test="expiryDate != null">#{expiryDate},</if>
+        sysdate()
+        )
+    </insert>
+
+    <update id="updateInventory" parameterType="org.zajry.farm_cultivation_input.domain.InputInventory">
+        update input_inventory
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="unitPrice != null">unit_price = #{unitPrice},</if>
+            <if test="expiryDate != null">expiry_date = #{expiryDate},</if>
+            update_time = sysdate()
+        </trim>
+        where inventory_id = #{inventoryId}
+    </update>
+
+    <delete id="deleteInventoryById" parameterType="Long">
+        delete from input_inventory where inventory_id = #{inventoryId}
+    </delete>
+
+</mapper>
