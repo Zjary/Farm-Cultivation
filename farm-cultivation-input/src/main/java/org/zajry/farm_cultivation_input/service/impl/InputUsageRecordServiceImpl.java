@@ -2,7 +2,7 @@ package org.zajry.farm_cultivation_input.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.zajry.farm_cultivation_input.domain.InputUsageRecord;
+import org.zajry.farm_cultivation_common.domain.input.InputUsageRecord;
 import org.zajry.farm_cultivation_input.mapper.InputUsageRecordMapper;
 import org.zajry.farm_cultivation_input.service.IInputUsageRecordService;
 import java.util.List;

@@ -4,7 +4,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="org.zajry.farm_cultivation_base.mapper.BaseCropMapper">
     
-    <resultMap type="org.zajry.farm_cultivation_base.domain.BaseCrop" id="BaseCropResult">
+    <resultMap type="org.zajry.farm_cultivation_common.domain.base.BaseCrop" id="BaseCropResult">
         <result property="cropId"    column="crop_id"    />
         <result property="cropName"    column="crop_name"    />
         <result property="variety"    column="variety"    />
@@ -24,7 +24,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select crop_id, crop_name, variety, growth_cycle, suitable_condition, technical_points, status, del_flag, create_by, create_time, update_by, update_time, remark from base_crop
     </sql>
 
-    <select id="selectBaseCropList" parameterType="org.zajry.farm_cultivation_base.domain.BaseCrop" resultMap="BaseCropResult">
+    <select id="selectBaseCropList" parameterType="org.zajry.farm_cultivation_common.domain.base.BaseCrop" resultMap="BaseCropResult">
         <include refid="selectBaseCropVo"/>
         <where>  
             <if test="cropName != null  and cropName != ''"> and crop_name like concat('%', #{cropName}, '%')</if>
@@ -39,7 +39,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where crop_id = #{cropId} and del_flag = '0'
     </select>
         
-    <insert id="insertBaseCrop" parameterType="org.zajry.farm_cultivation_base.domain.BaseCrop" useGeneratedKeys="true" keyProperty="cropId">
+    <insert id="insertBaseCrop" parameterType="org.zajry.farm_cultivation_common.domain.base.BaseCrop" useGeneratedKeys="true" keyProperty="cropId">
         insert into base_crop
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="cropName != null and cropName != ''">crop_name,</if>
@@ -71,7 +71,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="updateBaseCrop" parameterType="org.zajry.farm_cultivation_base.domain.BaseCrop">
+    <update id="updateBaseCrop" parameterType="org.zajry.farm_cultivation_common.domain.base.BaseCrop">
         update base_crop
         <trim prefix="SET" suffixOverrides=",">
             <if test="cropName != null and cropName != ''">crop_name = #{cropName},</if>

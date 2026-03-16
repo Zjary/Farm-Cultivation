@@ -1,8 +1,9 @@
 package org.zajry.farm_cultivation_base.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import org.zajry.farm_cultivation_base.domain.BasePlot;
+import org.zajry.farm_cultivation_common.domain.base.BasePlot;
 import org.zajry.farm_cultivation_base.service.IBasePlotService;
 import org.zajry.farm_cultivation_common.domain.Result;
 import java.util.List;
@@ -37,7 +38,7 @@ public class BasePlotController {
      * 新增地块信息
      */
     @PostMapping
-    public Result<Integer> add(@RequestBody BasePlot basePlot) {
+    public Result<Integer> add(@Validated @RequestBody BasePlot basePlot) {
         return Result.success(basePlotService.insertBasePlot(basePlot));
     }
 
@@ -45,7 +46,7 @@ public class BasePlotController {
      * 修改地块信息
      */
     @PutMapping
-    public Result<Integer> edit(@RequestBody BasePlot basePlot) {
+    public Result<Integer> edit(@Validated @RequestBody BasePlot basePlot) {
         return Result.success(basePlotService.updateBasePlot(basePlot));
     }
 

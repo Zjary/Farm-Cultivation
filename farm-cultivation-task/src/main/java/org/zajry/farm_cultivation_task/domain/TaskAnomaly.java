@@ -16,7 +16,7 @@ public class TaskAnomaly {
     private String reporterName;
     private String content;
     private String photos;
-    private String status; // 0待处理 1处理中 2已处理
+    private String status; // 0待处理1处理中2已处理
     private Date createTime;
     private Date updateTime;
 

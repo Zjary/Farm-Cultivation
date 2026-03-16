@@ -4,7 +4,7 @@ import org.zajry.farm_cultivation_user.domain.SysUser;
 import java.util.List;
 
 /**
- * 用户 业务层
+ * 用户 业务层处理
  */
 public interface ISysUserService {
     /**

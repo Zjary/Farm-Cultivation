@@ -1,6 +1,6 @@
 package org.zajry.farm_cultivation_task.service;
 
-import org.zajry.farm_cultivation_task.domain.TaskInfo;
+import org.zajry.farm_cultivation_common.domain.task.TaskInfo;
 import java.util.List;
 
 /**

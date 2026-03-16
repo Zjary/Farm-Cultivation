@@ -1,6 +1,6 @@
 package org.zajry.farm_cultivation_base.service;
 
-import org.zajry.farm_cultivation_base.domain.BaseCrop;
+import org.zajry.farm_cultivation_common.domain.base.BaseCrop;
 import java.util.List;
 
 /**

@@ -30,6 +30,6 @@ public class SysMenu implements Serializable {
     private Date updateTime;
     private String remark;
 
-    /** 子菜单 */
+    /** 子菜单列表 */
     private List<SysMenu> children;
 }

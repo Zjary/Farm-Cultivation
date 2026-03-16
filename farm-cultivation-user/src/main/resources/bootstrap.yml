@@ -1,4 +1,6 @@
 spring:
+  main:
+    allow-bean-definition-overriding: true
   application:
     name: farm-cultivation-user # 服务名称
   profiles:

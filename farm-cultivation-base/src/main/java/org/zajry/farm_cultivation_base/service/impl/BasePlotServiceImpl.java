@@ -1,8 +1,10 @@
 package org.zajry.farm_cultivation_base.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
-import org.zajry.farm_cultivation_base.domain.BasePlot;
+import org.zajry.farm_cultivation_common.domain.base.BasePlot;
 import org.zajry.farm_cultivation_base.mapper.BasePlotMapper;
 import org.zajry.farm_cultivation_base.service.IBasePlotService;
 import java.util.Date;
@@ -17,6 +19,7 @@ public class BasePlotServiceImpl implements IBasePlotService {
     private BasePlotMapper basePlotMapper;
 
     @Override
+    @Cacheable(value = "plot", key = "#plotId")
     public BasePlot selectBasePlotById(Long plotId) {
         return basePlotMapper.selectBasePlotById(plotId);
     }
@@ -33,12 +36,14 @@ public class BasePlotServiceImpl implements IBasePlotService {
     }
 
     @Override
+    @CacheEvict(value = "plot", key = "#basePlot.plotId")
     public int updateBasePlot(BasePlot basePlot) {
         basePlot.setUpdateTime(new Date());
         return basePlotMapper.updateBasePlot(basePlot);
     }
 
     @Override
+    @CacheEvict(value = "plot", key = "#plotId")
     public int deleteBasePlotById(Long plotId) {
         return basePlotMapper.deleteBasePlotById(plotId);
     }

@@ -1,14 +1,15 @@
 package org.zajry.farm_cultivation_plant.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import org.zajry.farm_cultivation_plant.domain.PlantPlan;
-import org.zajry.farm_cultivation_plant.service.IPlantPlanService;
 import org.zajry.farm_cultivation_common.domain.Result;
+import org.zajry.farm_cultivation_common.domain.plant.PlantPlan;
+import org.zajry.farm_cultivation_plant.service.IPlantPlanService;
 import java.util.List;
 
 /**
- * 种植计划 Controller
+ * 种植计划Controller
  */
 @RestController
 @RequestMapping("/plan")
@@ -37,7 +38,7 @@ public class PlantPlanController {
      * 新增种植计划
      */
     @PostMapping
-    public Result<Integer> add(@RequestBody PlantPlan plantPlan) {
+    public Result<Integer> add(@Validated @RequestBody PlantPlan plantPlan) {
         return Result.success(plantPlanService.insertPlantPlan(plantPlan));
     }
 
@@ -45,7 +46,7 @@ public class PlantPlanController {
      * 修改种植计划
      */
     @PutMapping
-    public Result<Integer> edit(@RequestBody PlantPlan plantPlan) {
+    public Result<Integer> edit(@Validated @RequestBody PlantPlan plantPlan) {
         return Result.success(plantPlanService.updatePlantPlan(plantPlan));
     }
 

@@ -4,7 +4,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="org.zajry.farm_cultivation_plant.mapper.PlantPlanMapper">
     
-    <resultMap type="org.zajry.farm_cultivation_plant.domain.PlantPlan" id="PlantPlanResult">
+    <resultMap type="org.zajry.farm_cultivation_common.domain.plant.PlantPlan" id="PlantPlanResult">
         <result property="planId"    column="plan_id"    />
         <result property="planNo"    column="plan_no"    />
         <result property="planName"    column="plan_name"    />
@@ -29,7 +29,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select plan_id, plan_no, plan_name, year, season, plot_id, crop_id, expected_area, expected_yield, start_time, end_time, status, del_flag, create_by, create_time, update_by, update_time, remark from plant_plan
     </sql>
 
-    <select id="selectPlantPlanList" parameterType="org.zajry.farm_cultivation_plant.domain.PlantPlan" resultMap="PlantPlanResult">
+    <select id="selectPlantPlanList" parameterType="org.zajry.farm_cultivation_common.domain.plant.PlantPlan" resultMap="PlantPlanResult">
         <include refid="selectPlantPlanVo"/>
         <where>  
             <if test="planNo != null  and planNo != ''"> and plan_no like concat('%', #{planNo}, '%')</if>
@@ -47,7 +47,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where plan_id = #{planId} and del_flag = '0'
     </select>
         
-    <insert id="insertPlantPlan" parameterType="org.zajry.farm_cultivation_plant.domain.PlantPlan" useGeneratedKeys="true" keyProperty="planId">
+    <insert id="insertPlantPlan" parameterType="org.zajry.farm_cultivation_common.domain.plant.PlantPlan" useGeneratedKeys="true" keyProperty="planId">
         insert into plant_plan
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="planNo != null and planNo != ''">plan_no,</if>
@@ -89,7 +89,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="updatePlantPlan" parameterType="org.zajry.farm_cultivation_plant.domain.PlantPlan">
+    <update id="updatePlantPlan" parameterType="org.zajry.farm_cultivation_common.domain.plant.PlantPlan">
         update plant_plan
         <trim prefix="SET" suffixOverrides=",">
             <if test="planNo != null and planNo != ''">plan_no = #{planNo},</if>

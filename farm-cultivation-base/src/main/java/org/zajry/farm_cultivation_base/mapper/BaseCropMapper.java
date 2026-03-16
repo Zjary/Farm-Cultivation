@@ -1,7 +1,7 @@
 package org.zajry.farm_cultivation_base.mapper;
 
 import org.apache.ibatis.annotations.Mapper;
-import org.zajry.farm_cultivation_base.domain.BaseCrop;
+import org.zajry.farm_cultivation_common.domain.base.BaseCrop;
 import java.util.List;
 
 /**

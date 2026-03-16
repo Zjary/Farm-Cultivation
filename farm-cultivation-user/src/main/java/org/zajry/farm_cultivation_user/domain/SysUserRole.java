@@ -3,7 +3,7 @@ package org.zajry.farm_cultivation_user.domain;
 import lombok.Data;
 
 /**
- * 用户和角色关联 sys_user_role
+ * 用户和角色关联表
  */
 @Data
 public class SysUserRole {

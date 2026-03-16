@@ -3,7 +3,7 @@ package org.zajry.farm_cultivation_input.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.zajry.farm_cultivation_common.domain.Result;
-import org.zajry.farm_cultivation_input.domain.InputUsageRecord;
+import org.zajry.farm_cultivation_common.domain.input.InputUsageRecord;
 import org.zajry.farm_cultivation_input.service.IInputUsageRecordService;
 import java.util.List;
 

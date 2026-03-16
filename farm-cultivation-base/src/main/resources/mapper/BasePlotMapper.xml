@@ -4,7 +4,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="org.zajry.farm_cultivation_base.mapper.BasePlotMapper">
     
-    <resultMap type="org.zajry.farm_cultivation_base.domain.BasePlot" id="BasePlotResult">
+    <resultMap type="org.zajry.farm_cultivation_common.domain.base.BasePlot" id="BasePlotResult">
         <result property="plotId"    column="plot_id"    />
         <result property="plotNo"    column="plot_no"    />
         <result property="location"    column="location"    />
@@ -24,7 +24,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select plot_id, plot_no, location, area, soil_type, fertility_level, status, del_flag, create_by, create_time, update_by, update_time, remark from base_plot
     </sql>
 
-    <select id="selectBasePlotList" parameterType="org.zajry.farm_cultivation_base.domain.BasePlot" resultMap="BasePlotResult">
+    <select id="selectBasePlotList" parameterType="org.zajry.farm_cultivation_common.domain.base.BasePlot" resultMap="BasePlotResult">
         <include refid="selectBasePlotVo"/>
         <where>  
             <if test="plotNo != null  and plotNo != ''"> and plot_no like concat('%', #{plotNo}, '%')</if>
@@ -39,7 +39,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where plot_id = #{plotId} and del_flag = '0'
     </select>
         
-    <insert id="insertBasePlot" parameterType="org.zajry.farm_cultivation_base.domain.BasePlot" useGeneratedKeys="true" keyProperty="plotId">
+    <insert id="insertBasePlot" parameterType="org.zajry.farm_cultivation_common.domain.base.BasePlot" useGeneratedKeys="true" keyProperty="plotId">
         insert into base_plot
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="plotNo != null and plotNo != ''">plot_no,</if>
@@ -71,7 +71,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="updateBasePlot" parameterType="org.zajry.farm_cultivation_base.domain.BasePlot">
+    <update id="updateBasePlot" parameterType="org.zajry.farm_cultivation_common.domain.base.BasePlot">
         update base_plot
         <trim prefix="SET" suffixOverrides=",">
             <if test="plotNo != null and plotNo != ''">plot_no = #{plotNo},</if>

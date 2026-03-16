@@ -5,12 +5,12 @@ import org.zajry.farm_cultivation_user.domain.SysUser;
 import java.util.List;
 
 /**
- * 用户表 Mapper 接口
+ * 用户�?Mapper 接口
  */
 @Mapper
 public interface SysUserMapper {
     /**
-     * 根据用户名查询用户
+     * 根据用户名查询用户信息
      */
     SysUser selectUserByUserName(String username);
 

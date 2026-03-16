@@ -31,6 +31,6 @@ public class SysUser implements Serializable {
     /** 角色对象 */
     private List<SysRole> roles;
 
-    /** 角色组 */
+    /** 角色ID列表 */
     private Long[] roleIds;
 }

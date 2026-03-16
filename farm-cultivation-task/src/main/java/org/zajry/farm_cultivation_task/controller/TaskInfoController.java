@@ -3,7 +3,7 @@ package org.zajry.farm_cultivation_task.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.zajry.farm_cultivation_common.domain.Result;
-import org.zajry.farm_cultivation_task.domain.TaskInfo;
+import org.zajry.farm_cultivation_common.domain.task.TaskInfo;
 import org.zajry.farm_cultivation_task.service.ITaskInfoService;
 import java.util.List;
 

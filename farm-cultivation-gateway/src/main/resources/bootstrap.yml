@@ -1,17 +1,49 @@
 spring:
+  main:
+    allow-bean-definition-overriding: true
   application:
     name: farm-cultivation-gateway # 服务名称
   profiles:
     active: dev #????????dev
   cloud:
+    gateway:
+      routes:
+        - id: farm-cultivation-base
+          uri: lb://farm-cultivation-base
+          predicates:
+            - Path=/base/**
+        - id: farm-cultivation-plant
+          uri: lb://farm-cultivation-plant
+          predicates:
+            - Path=/plant/**
+        - id: farm-cultivation-input
+          uri: lb://farm-cultivation-input
+          predicates:
+            - Path=/input/**
+        - id: farm-cultivation-task
+          uri: lb://farm-cultivation-task
+          predicates:
+            - Path=/task/**
+        - id: farm-cultivation-trace
+          uri: lb://farm-cultivation-trace
+          predicates:
+            - Path=/trace/**
+        - id: farm-cultivation-user
+          uri: lb://farm-cultivation-user
+          predicates:
+            - Path=/user/**
+        - id: farm-cultivation-file
+          uri: lb://farm-cultivation-file
+          predicates:
+            - Path=/file/**
     nacos:
-      server-addr: localhost:8848 # Nacos??
+      server-addr: localhost:8848 # Nacos地址
       discovery:
         namespace: 7e1c2b4e-1356-4677-b373-e2ae05d37378
       config:
-        file-extension: yaml # ?????
+        file-extension: yaml # 配置文件格式
         namespace: 7e1c2b4e-1356-4677-b373-e2ae05d37378
         import-check:
-          enabled: false  # ??????
+          enabled: false  # 是否开启配置检查
   config:
     import: optional:nacos:${spring.application.name}-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}  # ????

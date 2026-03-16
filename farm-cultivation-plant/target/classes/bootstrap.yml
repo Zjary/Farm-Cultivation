@@ -1,4 +1,6 @@
 spring:
+  main:
+    allow-bean-definition-overriding: true
   application:
     name: farm-cultivation-plant # 服务名称
   profiles:
@@ -7,11 +9,27 @@ spring:
     nacos:
       server-addr: localhost:8848 # Nacos??
       discovery:
+        server-addr: localhost:8848
         namespace: 7e1c2b4e-1356-4677-b373-e2ae05d37378
+        watch-delay: 1000  # 1秒检查一次服务变化
+        enabled: true
       config:
         file-extension: yaml # ?????
         namespace: 7e1c2b4e-1356-4677-b373-e2ae05d37378
         import-check:
           enabled: false  # ??????
+    loadbalancer:
+      ribbon:
+        enabled: false  # 禁用Ribbon
   config:
     import: optional:nacos:${spring.application.name}-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}  # ????
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 10000
+        readTimeout: 30000
+  httpclient:
+    enabled: true
+  okhttp:
+    enabled: false

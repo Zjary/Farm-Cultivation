@@ -1,7 +1,7 @@
 package org.zajry.farm_cultivation_input.mapper;
 
 import org.apache.ibatis.annotations.Mapper;
-import org.zajry.farm_cultivation_input.domain.InputUsageRecord;
+import org.zajry.farm_cultivation_common.domain.input.InputUsageRecord;
 import java.util.List;
 
 /**

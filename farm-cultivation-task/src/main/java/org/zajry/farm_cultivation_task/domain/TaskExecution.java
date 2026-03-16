@@ -18,7 +18,7 @@ public class TaskExecution {
     private String usageData; // JSON
     private String photos; // JSON
     private String videos; // JSON
-    private String status; // 0执行中 1已完成
+    private String status; // 0执行中1已完成
     private Date createTime;
     private Date updateTime;
 }

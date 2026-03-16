@@ -1,8 +1,9 @@
 package org.zajry.farm_cultivation_base.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import org.zajry.farm_cultivation_base.domain.BaseCrop;
+import org.zajry.farm_cultivation_common.domain.base.BaseCrop;
 import org.zajry.farm_cultivation_base.service.IBaseCropService;
 import org.zajry.farm_cultivation_common.domain.Result;
 import java.util.List;
@@ -37,7 +38,7 @@ public class BaseCropController {
      * 新增作物品种
      */
     @PostMapping
-    public Result<Integer> add(@RequestBody BaseCrop baseCrop) {
+    public Result<Integer> add(@Validated @RequestBody BaseCrop baseCrop) {
         return Result.success(baseCropService.insertBaseCrop(baseCrop));
     }
 
@@ -45,7 +46,7 @@ public class BaseCropController {
      * 修改作物品种
      */
     @PutMapping
-    public Result<Integer> edit(@RequestBody BaseCrop baseCrop) {
+    public Result<Integer> edit(@Validated @RequestBody BaseCrop baseCrop) {
         return Result.success(baseCropService.updateBaseCrop(baseCrop));
     }
 

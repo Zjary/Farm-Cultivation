@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 登录校验业务层
+ * 登录校验业务层处理
  */
 @Service
 public class SysLoginServiceImpl implements ISysLoginService {
@@ -41,22 +41,23 @@ public class SysLoginServiceImpl implements ISysLoginService {
     @Override
     @Transactional
     public void register(SysUser user) {
-        // 校验用户名是否重复
-        if (userMapper.selectUserByUserName(user.getUsername()) != null) {
+        // 校验用户名是否存在
+            if (userMapper.selectUserByUserName(user.getUsername()) != null) {
             throw new RuntimeException("用户名已存在");
         }
         // 设置默认属性
+        user.setPassword("123456"); // 密码默认设为 123456
         user.setStatus("0");
         user.setDelFlag("0");
         
         // 保存用户信息
         userMapper.insertUser(user);
         
-        // 默认分配普通用户角色 (ID 假设为 2，见 SQL 初始数据)
+        // 默认分配普通用户角色(ID 假设为 2，见 SQL 初始数据)
         List<SysUserRole> userRoles = new ArrayList<>();
         SysUserRole ur = new SysUserRole();
         ur.setUserId(user.getUserId());
-        ur.setRoleId(2L); // 农场主角色作为默认普通用户
+        ur.setRoleId(2L); // 农场主角色作为默认普通用户角色
         userRoles.add(ur);
         userRoleMapper.batchUserRole(userRoles);
     }

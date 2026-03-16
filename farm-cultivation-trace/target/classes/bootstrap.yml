@@ -16,6 +16,8 @@
 #  config:
 #    import: optional:nacos:${spring.application.name}-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}  # ????
 spring:
+  main:
+    allow-bean-definition-overriding: true
   application:
     name: farm-cultivation-trace # 服务名称
   profiles:

@@ -1,8 +1,10 @@
 package org.zajry.farm_cultivation_base.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
-import org.zajry.farm_cultivation_base.domain.BaseCrop;
+import org.zajry.farm_cultivation_common.domain.base.BaseCrop;
 import org.zajry.farm_cultivation_base.mapper.BaseCropMapper;
 import org.zajry.farm_cultivation_base.service.IBaseCropService;
 import java.util.Date;
@@ -17,6 +19,7 @@ public class BaseCropServiceImpl implements IBaseCropService {
     private BaseCropMapper baseCropMapper;
 
     @Override
+    @Cacheable(value = "crop", key = "#cropId")
     public BaseCrop selectBaseCropById(Long cropId) {
         return baseCropMapper.selectBaseCropById(cropId);
     }
@@ -33,12 +36,14 @@ public class BaseCropServiceImpl implements IBaseCropService {
     }
 
     @Override
+    @CacheEvict(value = "crop", key = "#baseCrop.cropId")
     public int updateBaseCrop(BaseCrop baseCrop) {
         baseCrop.setUpdateTime(new Date());
         return baseCropMapper.updateBaseCrop(baseCrop);
     }
 
     @Override
+    @CacheEvict(value = "crop", key = "#cropId")
     public int deleteBaseCropById(Long cropId) {
         return baseCropMapper.deleteBaseCropById(cropId);
     }

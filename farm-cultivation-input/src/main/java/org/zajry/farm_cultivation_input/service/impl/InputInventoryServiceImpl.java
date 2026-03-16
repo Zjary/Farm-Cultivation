@@ -9,6 +9,7 @@ import org.zajry.farm_cultivation_input.mapper.InputInventoryMapper;
 import org.zajry.farm_cultivation_input.mapper.InputStockRecordMapper;
 import org.zajry.farm_cultivation_input.service.IInputInventoryService;
 import java.math.BigDecimal;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -24,12 +25,29 @@ public class InputInventoryServiceImpl implements IInputInventoryService {
 
     @Override
     public InputInventory selectInventoryById(Long inventoryId) {
-        return inputInventoryMapper.selectInventoryById(inventoryId);
+        InputInventory inventory = inputInventoryMapper.selectInventoryById(inventoryId);
+        if (inventory != null) {
+            checkStatus(inventory);
+        }
+        return inventory;
     }
 
     @Override
     public List<InputInventory> selectInventoryList(InputInventory inventory) {
-        return inputInventoryMapper.selectInventoryList(inventory);
+        List<InputInventory> list = inputInventoryMapper.selectInventoryList(inventory);
+        for (InputInventory item : list) {
+            checkStatus(item);
+        }
+        return list;
+    }
+
+    private void checkStatus(InputInventory inventory) {
+        if (inventory.getMinStock() != null && inventory.getQuantity() != null) {
+            inventory.setIsLowStock(inventory.getQuantity().compareTo(inventory.getMinStock()) <= 0);
+        }
+        if (inventory.getExpiryDate() != null) {
+            inventory.setIsExpired(inventory.getExpiryDate().before(new Date()));
+        }
     }
 
     @Override

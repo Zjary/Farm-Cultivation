@@ -16,7 +16,7 @@ public interface SysUserRoleMapper {
     int batchUserRole(List<org.zajry.farm_cultivation_user.domain.SysUserRole> userRoleList);
 
     /**
-     * 通过用户ID删除用户和角色关联
+     * 通过用户ID删除用户和角色关联信息
      */
     int deleteUserRoleByUserId(Long userId);
 }
