@@ -39,4 +39,11 @@ public class SysLoginController {
         loginService.register(user);
         return Result.success("注册成功");
     }
+    /**
+     * 登出
+     */
+    @PostMapping("/logout")
+    public Result<String> logout(@RequestBody SysUser user) {
+        return Result.success("登出成功");
+    }
 }

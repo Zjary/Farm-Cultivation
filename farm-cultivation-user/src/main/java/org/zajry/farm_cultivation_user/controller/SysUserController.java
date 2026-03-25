@@ -25,6 +25,7 @@ public class SysUserController {
         return Result.success(list);
     }
 
+
     /**
      * 获取用户详细信息
      */
