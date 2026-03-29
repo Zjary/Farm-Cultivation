@@ -4,19 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e89acaa6-9add-43e4-96d5-763e826a20ae" name="Changes" comment="完成溯源，网关，种植计划，任务，用户，投入品，基础数据等基本功能，文件和生成溯源信息接口未完成">
-      <change afterPath="$PROJECT_DIR$/farm-cultivation-gateway/src/main/java/org/zajry/farm_cultivation_gateway/config/GatewayCorsConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/farm-cultivation-user/src/main/java/org/zajry/farm_cultivation_user/config/CorsConfig.java" afterDir="false" />
+    <list default="true" id="e89acaa6-9add-43e4-96d5-763e826a20ae" name="Changes" comment="前端页面结构基本完成，前后端链接有待完善，文件和生成溯源信息接口未完成">
       <change beforePath="$PROJECT_DIR$/.idea/MarsCodeWorkspaceAppSettings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/MarsCodeWorkspaceAppSettings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/domain/InputInventory.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/domain/InputInventory.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/impl/InputInventoryServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/impl/InputInventoryServiceImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-plant/target/classes/org/zajry/farm_cultivation_plant/FarmCultivationPlantApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-plant/target/classes/org/zajry/farm_cultivation_plant/FarmCultivationPlantApplication.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-plant/target/classes/org/zajry/farm_cultivation_plant/service/impl/PlantPlanServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-plant/target/classes/org/zajry/farm_cultivation_plant/service/impl/PlantPlanServiceImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-user/src/main/java/org/zajry/farm_cultivation_user/controller/SysLoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-user/src/main/java/org/zajry/farm_cultivation_user/controller/SysLoginController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-user/src/main/java/org/zajry/farm_cultivation_user/controller/SysUserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-user/src/main/java/org/zajry/farm_cultivation_user/controller/SysUserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-user/target/classes/org/zajry/farm_cultivation_user/controller/SysLoginController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-user/target/classes/org/zajry/farm_cultivation_user/controller/SysLoginController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-user/target/classes/org/zajry/farm_cultivation_user/controller/SysUserController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-user/target/classes/org/zajry/farm_cultivation_user/controller/SysUserController.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -78,7 +70,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.FarmCultivationBaseApplication">
+  <component name="RunManager" selected="Spring Boot.FarmCultivationInputApplication">
     <configuration name="FarmCultivationBaseApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
       <module name="farm-cultivation-base" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="org.zajry.farm_cultivation_base.FarmCultivationBaseApplication" />
@@ -112,12 +104,12 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="FarmCultivationPlantApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
-      <module name="farm-cultivation-plant" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="org.zajry.farm_cultivation_plant.FarmCultivationPlantApplication" />
+    <configuration name="FarmCultivationInputApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <module name="farm-cultivation-input" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.zajry.farm_cultivation_input.FarmCultivationInputApplication" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="org.zajry.farm_cultivation_plant.*" />
+          <option name="PATTERN" value="org.zajry.farm_cultivation_input.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -161,17 +153,17 @@
     <list>
       <item itemvalue="Spring Boot.FarmCultivationFileApplication" />
       <item itemvalue="Spring Boot.FarmCultivationTraceApplication" />
+      <item itemvalue="Spring Boot.FarmCultivationInputApplication" />
       <item itemvalue="Spring Boot.FarmCultivationBaseApplication" />
       <item itemvalue="Spring Boot.FarmCultivationGatewayApplication" />
-      <item itemvalue="Spring Boot.FarmCultivationPlantApplication" />
       <item itemvalue="Spring Boot.FarmCultivationTaskApplication" />
       <item itemvalue="Spring Boot.FarmCultivationUserApplication" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Spring Boot.FarmCultivationInputApplication" />
         <item itemvalue="Spring Boot.FarmCultivationGatewayApplication" />
         <item itemvalue="Spring Boot.FarmCultivationBaseApplication" />
-        <item itemvalue="Spring Boot.FarmCultivationPlantApplication" />
         <item itemvalue="Spring Boot.FarmCultivationUserApplication" />
         <item itemvalue="Spring Boot.FarmCultivationTaskApplication" />
       </list>
@@ -198,7 +190,8 @@
       <workItem from="1773658459423" duration="13042000" />
       <workItem from="1773731805123" duration="7506000" />
       <workItem from="1774177602235" duration="7446000" />
-      <workItem from="1774451297663" duration="3359000" />
+      <workItem from="1774451297663" duration="6478000" />
+      <workItem from="1774794288445" duration="64000" />
     </task>
     <task id="LOCAL-00001" summary="完成溯源，网关，种植计划，任务，用户，投入品，基础数据等基本功能，文件和生成溯源信息接口未完成">
       <option name="closed" value="true" />
@@ -208,7 +201,15 @@
       <option name="project" value="LOCAL" />
       <updated>1773676691428</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="前端页面结构基本完成，前后端链接有待完善，文件和生成溯源信息接口未完成">
+      <option name="closed" value="true" />
+      <created>1774456384195</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1774456384195</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -217,6 +218,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="第一次提交" />
     <MESSAGE value="完成溯源，网关，种植计划，任务，用户，投入品，基础数据等基本功能，文件和生成溯源信息接口未完成" />
-    <option name="LAST_COMMIT_MESSAGE" value="完成溯源，网关，种植计划，任务，用户，投入品，基础数据等基本功能，文件和生成溯源信息接口未完成" />
+    <MESSAGE value="前端页面结构基本完成，前后端链接有待完善，文件和生成溯源信息接口未完成" />
+    <option name="LAST_COMMIT_MESSAGE" value="前端页面结构基本完成，前后端链接有待完善，文件和生成溯源信息接口未完成" />
   </component>
 </project>
