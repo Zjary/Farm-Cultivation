@@ -1,0 +1,89 @@
+import request from '@/utils/request'
+
+/**
+ * 基地概况统计信息
+ */
+//获取地块统计信息 -地块数量
+export function getPlotStatistics() {
+  return request({
+    url: '/base/plot/list',
+    method: 'get'
+  })
+}
+
+//获取种植作物统计信息 -种植种类
+export function getCropStatistics() {
+  return request({
+    url: '/base/crop/list',
+    method: 'get'
+  })
+}
+
+//获取人员统计信息 -人员总数
+export function getPersonStatistics() {
+  return request({
+    //还存在管理员
+    url: '/user/user/list',
+    method: 'get'
+  })
+}
+
+//获取农事任务统计信息 -任务总数
+export function getTaskStatistics() {
+  return request({
+    url: '/task/info/list',
+    method: 'get'
+  })
+}
+
+//获取文件统计信息 -文件总数
+export function getFileStatistics() {
+  return request({
+    url: '/trace/record/list',
+    method: 'get'
+  })
+}
+
+/**
+ * 协作任务统计信息
+ */
+export function getCollaborationTaskStatistics() {
+  return request({
+    url: '/task/info/list',
+    method: 'get'
+  })
+}
+
+
+/**
+ * 投入品统计信息
+ */
+export function getInputStatistics() {
+  return request({
+    url: '/input/category/list',
+    method: 'get'
+  })
+}
+
+/**
+ * 溯源分析统计信息
+ */
+//溯源明细列表
+//溯源报告列表
+export function getTraceStatistics() {
+  return request({
+    url: '/trace/record/list',
+    method: 'get'
+  })
+}
+
+/**
+ * 种植计划统计信息
+ */
+//种植计划列表
+export function getPlantStatistics() {
+  return request({
+    url: '/task/info/list',
+    method: 'get'
+  })
+}

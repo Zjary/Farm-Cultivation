@@ -39,7 +39,9 @@ spring:
     nacos:
       server-addr: localhost:8848 # Nacos地址
       discovery:
+        server-addr: localhost:8848
         namespace: 7e1c2b4e-1356-4677-b373-e2ae05d37378
+        enabled: true
       config:
         file-extension: yaml # 配置文件格式
         namespace: 7e1c2b4e-1356-4677-b373-e2ae05d37378
