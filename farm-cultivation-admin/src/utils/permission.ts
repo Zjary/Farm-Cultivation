@@ -8,26 +8,20 @@ import type { App, DirectiveBinding } from 'vue'
 export default (app: App) => {
   app.directive('hasPermi', {
     mounted(el: HTMLElement, binding: DirectiveBinding) {
-      const { value } = binding
-      const userStore = useUserStore()
-      const all_permission = "*:*:*" // 万能权限标识
-      const permissions = userStore.permissions || []
-
-      if (value && value instanceof Array && value.length > 0) {
-        const permissionFlag = value
-
-        // 检查用户是否具有权限：匹配 permissions 列表中的标识
-        const hasPermissions = permissions.some(permission => {
-          return all_permission === permission || permissionFlag.includes(permission)
-        })
-
-        // 如果没有权限，则从 DOM 中移除该元素
-        if (!hasPermissions) {
-          el.parentNode && el.parentNode.removeChild(el)
-        }
-      } else {
-        throw new Error(`请指定权限标识，如 v-hasPermi="['system:user:add']"`)
-      }
+      checkPermission(el, binding)
+    },
+    updated(el: HTMLElement, binding: DirectiveBinding) {
+      checkPermission(el, binding)
     }
   })
+}
+
+/**
+ * 检查权限并控制元素显示
+ * 已禁用权限检查，所有按钮都将显示
+ */
+function checkPermission(el: HTMLElement, binding: DirectiveBinding) {
+  // 权限校验已禁用，所有元素都显示
+  console.log('权限校验已禁用，所有按钮都将显示')
+  return
 }

@@ -60,7 +60,7 @@ export function getCollaborationTaskStatistics() {
  */
 export function getInputStatistics() {
   return request({
-    url: '/input/category/list',
+    url: '/input/inventory/list',
     method: 'get'
   })
 }

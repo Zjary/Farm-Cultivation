@@ -1,7 +1,7 @@
 package org.zajry.farm_cultivation_plant.service.impl;
 
-import org.hibernate.validator.internal.util.stereotypes.Lazy;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.zajry.example.client.BaseCropClient;
 import org.zajry.example.client.BasePlotClient;
@@ -9,18 +9,20 @@ import org.zajry.farm_cultivation_common.domain.Result;
 import org.zajry.farm_cultivation_common.domain.plant.PlantPlan;
 import org.zajry.farm_cultivation_plant.mapper.PlantPlanMapper;
 import org.zajry.farm_cultivation_plant.service.IPlantPlanService;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
-/**
- * 种植计划 Service 业务层处理
- */
 @Service
 public class PlantPlanServiceImpl implements IPlantPlanService {
+
     @Autowired
     private PlantPlanMapper plantPlanMapper;
 
-    @Lazy  // 延迟加载，避免启动时立即调用
+    @Lazy
     @Autowired
     private BasePlotClient basePlotClient;
 
@@ -31,24 +33,7 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
     public PlantPlan selectPlantPlanById(Long planId) {
         PlantPlan plantPlan = plantPlanMapper.selectPlantPlanById(planId);
         if (plantPlan != null) {
-            try {
-                if (plantPlan.getPlotId() != null) {
-                    Result plotResult = basePlotClient.getInfo(plantPlan.getPlotId());
-                    if (plotResult != null && plotResult.getCode() == 200) {
-                        plantPlan.setPlot((org.zajry.farm_cultivation_common.domain.base.BasePlot) plotResult.getData());
-                    }
-                }
-            }
-            catch (Exception e) {
-                System.out.println("查询种植计划时，获取地块信息失败：" + e.getMessage());
-            }
-
-            if (plantPlan.getCropId() != null) {
-                Result cropResult = baseCropClient.getInfo(plantPlan.getCropId());
-                if (cropResult != null && cropResult.getCode() == 200) {
-                    plantPlan.setCrop((org.zajry.farm_cultivation_common.domain.base.BaseCrop) cropResult.getData());
-                }
-            }
+            fillPlotCrop(plantPlan);
         }
         return plantPlan;
     }
@@ -57,32 +42,51 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
     public List<PlantPlan> selectPlantPlanList(PlantPlan plantPlan) {
         List<PlantPlan> list = plantPlanMapper.selectPlantPlanList(plantPlan);
         for (PlantPlan plan : list) {
-            if (plan.getPlotId() != null) {
-                try {
-                    Result plotResult = basePlotClient.getInfo(plan.getPlotId());
-                    if (plotResult != null && plotResult.getCode() == 200) {
-                        plan.setPlot((org.zajry.farm_cultivation_common.domain.base.BasePlot) plotResult.getData());
-                    }else {
-                        System.out.println("无法获取地块信息，跳过: " + plan.getPlotId());
-                    }
-                }catch (Exception e) {
-                    System.out.println("查询种植计划时，获取地块信息失败：" + e.getMessage());
-                }
-
-            }
-            if (plan.getCropId() != null) {
-
-                Result cropResult = baseCropClient.getInfo(plan.getCropId());
-                if (cropResult != null && cropResult.getCode() == 200) {
-                    plan.setCrop((org.zajry.farm_cultivation_common.domain.base.BaseCrop) cropResult.getData());
-                }
-            }
+            fillPlotCrop(plan);
         }
         return list;
     }
 
+    private void fillPlotCrop(PlantPlan plan) {
+        if (plan.getPlotId() != null) {
+            try {
+                Result<?> plotResult = basePlotClient.getInfo(plan.getPlotId());
+                if (plotResult != null && plotResult.getCode() == 200 && plotResult.getData() != null) {
+                    plan.setPlot((org.zajry.farm_cultivation_common.domain.base.BasePlot) plotResult.getData());
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        if (plan.getCropId() != null) {
+            try {
+                Result<?> cropResult = baseCropClient.getInfo(plan.getCropId());
+                if (cropResult != null && cropResult.getCode() == 200 && cropResult.getData() != null) {
+                    plan.setCrop((org.zajry.farm_cultivation_common.domain.base.BaseCrop) cropResult.getData());
+                }
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
     @Override
     public int insertPlantPlan(PlantPlan plantPlan) {
+        if (plantPlan.getPlanNo() == null || plantPlan.getPlanNo().isBlank()) {
+            String suffix = LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE)
+                    + ThreadLocalRandom.current().nextInt(1000, 9999);
+            plantPlan.setPlanNo("PP" + suffix);
+        }
+        if (plantPlan.getStatus() == null || plantPlan.getStatus().isBlank()) {
+            plantPlan.setStatus("0");
+        }
+        if (plantPlan.getDelFlag() == null || plantPlan.getDelFlag().isBlank()) {
+            plantPlan.setDelFlag("0");
+        }
+        if (plantPlan.getYear() == null) {
+            plantPlan.setYear(LocalDate.now().getYear());
+        }
+        if (plantPlan.getSeason() == null) {
+            plantPlan.setSeason("");
+        }
         plantPlan.setCreateTime(new Date());
         return plantPlanMapper.insertPlantPlan(plantPlan);
     }
@@ -96,5 +100,14 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
     @Override
     public int deletePlantPlanById(Long planId) {
         return plantPlanMapper.deletePlantPlanById(planId);
+    }
+
+    @Override
+    public int updatePlanStatus(Long planId, String status) {
+        PlantPlan p = new PlantPlan();
+        p.setPlanId(planId);
+        p.setStatus(status);
+        p.setUpdateTime(new Date());
+        return plantPlanMapper.updatePlantPlan(p);
     }
 }

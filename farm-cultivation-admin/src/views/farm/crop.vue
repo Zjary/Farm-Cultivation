@@ -6,8 +6,14 @@
           <el-form-item label="作物名称">
             <el-input v-model="searchForm.cropName" placeholder="请输入作物名称" clearable />
           </el-form-item>
-          <el-form-item label="作物编码">
-            <el-input v-model="searchForm.cropCode" placeholder="请输入作物编码" clearable />
+          <el-form-item label="品种">
+            <el-input v-model="searchForm.variety" placeholder="请输入品种" clearable />
+          </el-form-item>
+          <el-form-item label="状态">
+            <el-select v-model="searchForm.status" placeholder="选择状态" clearable style="width: 150px">
+              <el-option label="启用" value="0" />
+              <el-option label="禁用" value="1" />
+            </el-select>
           </el-form-item>
           <el-form-item>
             <el-button type="primary" icon="Search" @click="handleSearch">查询</el-button>
@@ -21,11 +27,18 @@
 
       <el-table v-loading="loading" :data="cropList" border style="width: 100%">
         <el-table-column type="index" label="序号" width="60" align="center" />
-        <el-table-column prop="cropCode" label="作物编码" width="120" align="center" />
-        <el-table-column prop="cropName" label="作物名称" min-width="150" align="center" />
-        <el-table-column prop="category" label="分类" width="120" align="center" />
-        <el-table-column prop="cycle" label="生长周期 (天)" width="120" align="center" />
-        <el-table-column prop="remark" label="备注" min-width="200" align="center" show-overflow-tooltip />
+        <el-table-column prop="cropName" label="作物名称" min-width="120" align="center" />
+        <el-table-column prop="variety" label="品种" min-width="120" align="center" />
+        <el-table-column prop="growthCycle" label="生长周期(天)" width="120" align="center" />
+        <el-table-column prop="suitableCondition" label="适宜条件" min-width="150" align="center" show-overflow-tooltip />
+        <el-table-column prop="status" label="状态" width="100" align="center">
+          <template #default="scope">
+            <el-tag :type="scope.row.status === '0' ? 'success' : 'danger'">
+              {{ scope.row.status === '0' ? '启用' : '禁用' }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column prop="remark" label="备注" min-width="150" align="center" show-overflow-tooltip />
         <el-table-column label="操作" width="180" fixed="right" align="center">
           <template #default="scope">
             <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)">编辑</el-button>
@@ -52,22 +65,26 @@
         <el-form-item label="作物名称" prop="cropName">
           <el-input v-model="cropForm.cropName" placeholder="请输入作物名称" />
         </el-form-item>
-        <el-form-item label="作物编码" prop="cropCode">
-          <el-input v-model="cropForm.cropCode" placeholder="请输入作物编码" />
+        <el-form-item label="品种" prop="variety">
+          <el-input v-model="cropForm.variety" placeholder="请输入品种" />
         </el-form-item>
-        <el-form-item label="作物分类" prop="category">
-          <el-select v-model="cropForm.category" placeholder="请选择分类" style="width: 100%">
-            <el-option label="谷物" value="谷物" />
-            <el-option label="蔬菜" value="蔬菜" />
-            <el-option label="水果" value="水果" />
-            <el-option label="油料" value="油料" />
-          </el-select>
+        <el-form-item label="生长周期" prop="growthCycle">
+          <el-input-number v-model="cropForm.growthCycle" :min="1" style="width: 100%" />
         </el-form-item>
-        <el-form-item label="生长周期" prop="cycle">
-          <el-input-number v-model="cropForm.cycle" :min="1" style="width: 100%" />
+        <el-form-item label="适宜条件" prop="suitableCondition">
+          <el-input v-model="cropForm.suitableCondition" type="textarea" placeholder="请输入适宜条件" />
         </el-form-item>
-        <el-form-item label="备注说明" prop="remark">
-          <el-input v-model="cropForm.remark" type="textarea" placeholder="请输入备注说明" />
+        <el-form-item label="技术要点" prop="technicalPoints">
+          <el-input v-model="cropForm.technicalPoints" type="textarea" :rows="3" placeholder="请输入技术要点" />
+        </el-form-item>
+        <el-form-item label="状态" prop="status">
+          <el-radio-group v-model="cropForm.status">
+            <el-radio value="0">启用</el-radio>
+            <el-radio value="1">禁用</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="备注" prop="remark">
+          <el-input v-model="cropForm.remark" type="textarea" placeholder="请输入备注" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -91,7 +108,8 @@ const cropList = ref<any[]>([])
 
 const searchForm = reactive({
   cropName: '',
-  cropCode: ''
+  variety: '',
+  status: ''
 })
 
 const queryParams = reactive({
@@ -107,16 +125,18 @@ const cropFormRef = ref()
 const cropForm = reactive({
   cropId: undefined,
   cropName: '',
-  cropCode: '',
-  category: '',
-  cycle: 90,
+  variety: '',
+  growthCycle: 90,
+  suitableCondition: '',
+  technicalPoints: '',
+  status: '0',
   remark: ''
 })
 
 const cropRules = {
   cropName: [{ required: true, message: '请输入作物名称', trigger: 'blur' }],
-  cropCode: [{ required: true, message: '请输入作物编码', trigger: 'blur' }],
-  category: [{ required: true, message: '请选择分类', trigger: 'change' }]
+  variety: [{ required: true, message: '请输入品种', trigger: 'blur' }],
+  growthCycle: [{ required: true, message: '请输入生长周期', trigger: 'blur' }]
 }
 
 const getList = () => {
@@ -137,7 +157,8 @@ const handleSearch = () => {
 
 const resetSearch = () => {
   searchForm.cropName = ''
-  searchForm.cropCode = ''
+  searchForm.variety = ''
+  searchForm.status = ''
   handleSearch()
 }
 
@@ -189,9 +210,11 @@ const resetForm = () => {
   Object.assign(cropForm, {
     cropId: undefined,
     cropName: '',
-    cropCode: '',
-    category: '',
-    cycle: 90,
+    variety: '',
+    growthCycle: 90,
+    suitableCondition: '',
+    technicalPoints: '',
+    status: '0',
     remark: ''
   })
   if (cropFormRef.value) cropFormRef.value.clearValidate()

@@ -1,7 +1,7 @@
 <template>
   <div class="data-box" :style="boxStyle">
     <div v-if="isIcon" class="icon-wrapper" :style="{ backgroundColor: backgroundColor }">
-      <el-icon :size="24" color="#fff"><component :is="icon" /></el-icon>
+      <el-icon :size="24" color="#fff"><component :is="iconComponent" /></el-icon>
     </div>
     <div class="info-wrapper">
       <div class="text">{{ text }}</div>
@@ -12,6 +12,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
 const props = withDefaults(defineProps<{
   icon?: string
@@ -24,6 +25,11 @@ const props = withDefaults(defineProps<{
   isBorder: true,
   isIcon: true,
   backgroundColor: '#409EFF'
+})
+
+const iconComponent = computed(() => {
+  if (!props.icon) return null
+  return ElementPlusIconsVue[props.icon as keyof typeof ElementPlusIconsVue]
 })
 
 const boxStyle = computed(() => {

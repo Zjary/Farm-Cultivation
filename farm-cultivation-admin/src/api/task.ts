@@ -1,8 +1,6 @@
 import request from '@/utils/request'
 
-/**
- * 分页查询任务列表
- */
+/** 分页查询农事任务列表 */
 export function listTask(query: any) {
   return request({
     url: '/task/info/list',
@@ -11,9 +9,7 @@ export function listTask(query: any) {
   })
 }
 
-/**
- * 获取任务详情
- */
+/** 任务详情 */
 export function getTask(taskId: number) {
   return request({
     url: '/task/info/' + taskId,
@@ -21,9 +17,7 @@ export function getTask(taskId: number) {
   })
 }
 
-/**
- * 发布新任务
- */
+/** 发布任务 */
 export function addTask(data: any) {
   return request({
     url: '/task/info',
@@ -32,9 +26,7 @@ export function addTask(data: any) {
   })
 }
 
-/**
- * 修改任务信息
- */
+/** 修改任务 */
 export function updateTask(data: any) {
   return request({
     url: '/task/info',
@@ -43,9 +35,7 @@ export function updateTask(data: any) {
   })
 }
 
-/**
- * 删除任务
- */
+/** 删除任务 */
 export function delTask(taskId: number | string) {
   return request({
     url: '/task/info/' + taskId,
@@ -53,20 +43,15 @@ export function delTask(taskId: number | string) {
   })
 }
 
-/**
- * 提交任务执行情况（包含图片附件）
- */
-export function executeTask(data: any) {
+/** 执行反馈列表 */
+export function listExecution(query: any) {
   return request({
-    url: '/task/execution',
-    method: 'post',
-    data: data
+    url: '/task/execution/list',
+    method: 'get',
+    params: query
   })
 }
 
-/**
- * 查询任务执行详情
- */
 export function getExecution(executionId: number) {
   return request({
     url: '/task/execution/' + executionId,
@@ -74,10 +59,41 @@ export function getExecution(executionId: number) {
   })
 }
 
-/**
- * 任务巡检/验收
- */
-export function inspectTask(data: any) {
+/** 新增/更新执行反馈 */
+export function addExecution(data: any) {
+  return request({
+    url: '/task/execution',
+    method: 'post',
+    data: data
+  })
+}
+
+export function updateExecution(data: any) {
+  return request({
+    url: '/task/execution',
+    method: 'put',
+    data: data
+  })
+}
+
+/** 验收记录列表 */
+export function listInspection(query: any) {
+  return request({
+    url: '/task/inspection/list',
+    method: 'get',
+    params: query
+  })
+}
+
+export function getInspection(inspectionId: number) {
+  return request({
+    url: '/task/inspection/' + inspectionId,
+    method: 'get'
+  })
+}
+
+/** 提交验收（会同步更新任务状态：通过→已完成，不通过→验收不通过） */
+export function addInspection(data: any) {
   return request({
     url: '/task/inspection',
     method: 'post',
@@ -85,13 +101,34 @@ export function inspectTask(data: any) {
   })
 }
 
-/**
- * 记录任务异常情况
- */
-export function reportAnomaly(data: any) {
+/** 异常上报列表 */
+export function listAnomaly(query: any) {
+  return request({
+    url: '/task/anomaly/list',
+    method: 'get',
+    params: query
+  })
+}
+
+export function getAnomaly(anomalyId: number) {
+  return request({
+    url: '/task/anomaly/' + anomalyId,
+    method: 'get'
+  })
+}
+
+export function addAnomaly(data: any) {
   return request({
     url: '/task/anomaly',
     method: 'post',
+    data: data
+  })
+}
+
+export function updateAnomaly(data: any) {
+  return request({
+    url: '/task/anomaly',
+    method: 'put',
     data: data
   })
 }

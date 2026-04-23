@@ -4,13 +4,17 @@
       <!-- 搜索栏：支持按地块名称、地块编号或负责人进行过滤 -->
       <div class="table-header">
         <el-form :inline="true" :model="searchForm" class="demo-form-inline">
-          <el-form-item label="地块名称">
-            <el-input v-model="searchForm.plotName" placeholder="请输入地块名称" clearable />
+          <el-form-item label="地块编号">
+            <el-input v-model="searchForm.plotNo" placeholder="请输入地块编号" clearable />
           </el-form-item>
-          <el-form-item label="所属农场">
-            <el-select v-model="searchForm.farmId" placeholder="选择农场" clearable style="width: 150px">
-              <el-option label="示范农场 A" value="1" />
-              <el-option label="现代农业园区 B" value="2" />
+          <el-form-item label="位置">
+            <el-input v-model="searchForm.location" placeholder="请输入位置" clearable />
+          </el-form-item>
+          <el-form-item label="状态">
+            <el-select v-model="searchForm.status" placeholder="选择状态" clearable style="width: 150px">
+              <el-option label="空闲" value="0" />
+              <el-option label="种植中" value="1" />
+              <el-option label="休耕" value="2" />
             </el-select>
           </el-form-item>
           <el-form-item>
@@ -32,18 +36,18 @@
         style="width: 100%"
       >
         <el-table-column type="index" label="序号" width="60" align="center" />
-        <el-table-column prop="plotCode" label="地块编号" width="120" align="center" />
-        <el-table-column prop="plotName" label="地块名称" min-width="150" align="center" />
-        <el-table-column prop="area" label="面积 (亩)" width="100" align="center" />
+        <el-table-column prop="plotNo" label="地块编号" width="120" align="center" />
+        <el-table-column prop="location" label="位置" min-width="150" align="center" />
+        <el-table-column prop="area" label="面积(亩)" width="100" align="center" />
         <el-table-column prop="soilType" label="土壤类型" width="120" align="center" />
-        <el-table-column prop="status" label="当前状态" width="100" align="center">
+        <el-table-column prop="fertilityLevel" label="肥力等级" width="100" align="center" />
+        <el-table-column prop="status" label="状态" width="100" align="center">
           <template #default="scope">
-            <el-tag :type="scope.row.status === '0' ? 'success' : 'warning'">
-              {{ scope.row.status === '0' ? '闲置' : '种植中' }}
+            <el-tag :type="scope.row.status === '0' ? 'success' : scope.row.status === '1' ? 'warning' : 'info'">
+              {{ scope.row.status === '0' ? '空闲' : scope.row.status === '1' ? '种植中' : '休耕' }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="manager" label="负责人" width="100" align="center" />
         <el-table-column label="操作" width="180" fixed="right" align="center">
           <template #default="scope">
             <el-button link type="primary" icon="Edit" v-hasPermi="['base:plot:edit']" @click="handleEdit(scope.row)">编辑</el-button>
@@ -76,22 +80,17 @@
       <el-form ref="plotFormRef" :model="plotForm" :rules="plotRules" label-width="100px">
         <el-row>
           <el-col :span="12">
-            <el-form-item label="地块名称" prop="plotName">
-              <el-input v-model="plotForm.plotName" placeholder="请输入地块名称" />
+            <el-form-item label="地块编号" prop="plotNo">
+              <el-input v-model="plotForm.plotNo" placeholder="请输入地块编号" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="地块编号" prop="plotCode">
-              <el-input v-model="plotForm.plotCode" placeholder="请输入地块编号" />
+            <el-form-item label="面积(亩)" prop="area">
+              <el-input-number v-model="plotForm.area" :min="0" :precision="2" style="width: 100%" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
-          <el-col :span="12">
-            <el-form-item label="面积 (亩)" prop="area">
-              <el-input-number v-model="plotForm.area" :min="0" :precision="2" style="width: 100%" />
-            </el-form-item>
-          </el-col>
           <el-col :span="12">
             <el-form-item label="土壤类型" prop="soilType">
               <el-select v-model="plotForm.soilType" placeholder="请选择土壤类型" style="width: 100%">
@@ -102,10 +101,33 @@
               </el-select>
             </el-form-item>
           </el-col>
+          <el-col :span="12">
+            <el-form-item label="肥力等级" prop="fertilityLevel">
+              <el-select v-model="plotForm.fertilityLevel" placeholder="请选择肥力等级" style="width: 100%">
+                <el-option label="一级" value="一级" />
+                <el-option label="二级" value="二级" />
+                <el-option label="三级" value="三级" />
+                <el-option label="四级" value="四级" />
+              </el-select>
+            </el-form-item>
+          </el-col>
         </el-row>
-        <el-form-item label="地理位置" prop="location">
-          <el-input v-model="plotForm.location" placeholder="请输入地理坐标或详细地址" />
-        </el-form-item>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="位置" prop="location">
+              <el-input v-model="plotForm.location" placeholder="请输入位置" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="状态" prop="status">
+              <el-select v-model="plotForm.status" placeholder="请选择状态" style="width: 100%">
+                <el-option label="空闲" value="0" />
+                <el-option label="种植中" value="1" />
+                <el-option label="休耕" value="2" />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
         <el-form-item label="备注说明" prop="remark">
           <el-input v-model="plotForm.remark" type="textarea" placeholder="请输入地块相关备注说明" />
         </el-form-item>
@@ -130,8 +152,9 @@ const total = ref(0)
 const plotList = ref<any[]>([])
 
 const searchForm = reactive({
-  plotName: '',
-  farmId: ''
+  plotNo: '',
+  location: '',
+  status: ''
 })
 
 const queryParams = reactive({
@@ -146,20 +169,20 @@ const plotFormRef = ref()
 
 const plotForm = reactive({
   plotId: undefined,
-  plotName: '',
-  plotCode: '',
+  plotNo: '',
+  location: '',
   area: 0,
   soilType: '',
-  location: '',
-  remark: '',
-  status: '0'
+  fertilityLevel: '',
+  status: '0',
+  remark: ''
 })
 
 const plotRules = {
-  plotName: [{ required: true, message: '请输入地块名称', trigger: 'blur' }],
-  plotCode: [{ required: true, message: '请输入地块编号', trigger: 'blur' }],
+  plotNo: [{ required: true, message: '请输入地块编号', trigger: 'blur' }],
   area: [{ required: true, message: '请输入面积', trigger: 'blur' }],
-  soilType: [{ required: true, message: '请选择土壤类型', trigger: 'change' }]
+  soilType: [{ required: true, message: '请选择土壤类型', trigger: 'change' }],
+  fertilityLevel: [{ required: true, message: '请选择肥力等级', trigger: 'change' }]
 }
 
 /**
@@ -182,8 +205,9 @@ const handleSearch = () => {
 }
 
 const resetSearch = () => {
-  searchForm.plotName = ''
-  searchForm.farmId = ''
+  searchForm.plotNo = ''
+  searchForm.location = ''
+  searchForm.status = ''
   handleSearch()
 }
 
@@ -244,13 +268,13 @@ const cancel = () => {
 const resetForm = () => {
   Object.assign(plotForm, {
     plotId: undefined,
-    plotName: '',
-    plotCode: '',
+    plotNo: '',
+    location: '',
     area: 0,
     soilType: '',
-    location: '',
-    remark: '',
-    status: '0'
+    fertilityLevel: '',
+    status: '0',
+    remark: ''
   })
   if (plotFormRef.value) plotFormRef.value.clearValidate()
 }

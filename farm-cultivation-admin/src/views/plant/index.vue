@@ -1,42 +1,58 @@
 <template>
   <div class="card-container">
     <el-card shadow="never">
-      <!-- 种植计划管理：支持按计划名称、地块名称、作物种类搜索 -->
       <div class="table-header">
         <el-form :inline="true" :model="searchForm" class="demo-form-inline">
           <el-form-item label="计划名称">
-            <el-input v-model="searchForm.planName" placeholder="请输入计划名称" clearable />
+            <el-input v-model="searchForm.planName" placeholder="计划名称" clearable />
           </el-form-item>
-          <el-form-item label="计划状态">
-            <el-select v-model="searchForm.status" placeholder="全部状态" clearable style="width: 120px">
-              <el-option label="待启动" value="0" />
-              <el-option label="进行中" value="1" />
-              <el-option label="已完成" value="2" />
-              <el-option label="已中止" value="3" />
+          <el-form-item label="计划编号">
+            <el-input v-model="searchForm.planNo" placeholder="计划编号" clearable />
+          </el-form-item>
+          <el-form-item label="状态">
+            <el-select v-model="searchForm.status" placeholder="全部" clearable style="width: 130px">
+              <el-option v-for="(label, key) in statusOptions" :key="key" :label="label" :value="key" />
             </el-select>
           </el-form-item>
           <el-form-item>
             <el-button type="primary" icon="Search" @click="handleSearch">查询</el-button>
+            <el-button icon="Refresh" @click="resetSearch">重置</el-button>
           </el-form-item>
         </el-form>
         <div class="table-actions">
-          <el-button type="primary" icon="Plus" @click="handleAdd">制定计划</el-button>
+          <el-button type="primary" icon="Plus" @click="handleAdd">新建计划</el-button>
         </div>
       </div>
 
-      <!-- 种植计划表格 -->
-      <el-table
-        v-loading="loading"
-        :data="planList"
-        border
-        style="width: 100%"
-      >
-        <el-table-column prop="planCode" label="计划编号" width="120" align="center" />
-        <el-table-column prop="planName" label="计划名称" min-width="180" align="center" />
-        <el-table-column prop="cropName" label="种植作物" width="120" align="center" />
-        <el-table-column prop="plotName" label="地块名称" width="120" align="center" />
-        <el-table-column prop="startTime" label="计划开始" width="120" align="center" />
-        <el-table-column prop="endTime" label="计划结束" width="120" align="center" />
+      <el-table v-loading="loading" :data="planList" border style="width: 100%">
+        <el-table-column prop="planNo" label="计划编号" width="150" align="center" show-overflow-tooltip />
+        <el-table-column prop="planName" label="计划名称" min-width="160" align="center" show-overflow-tooltip />
+        <el-table-column label="年度/季次" width="110" align="center">
+          <template #default="scope">
+            {{ scope.row.year ?? '-' }} / {{ scope.row.season || '-' }}
+          </template>
+        </el-table-column>
+        <el-table-column label="作物" width="120" align="center" show-overflow-tooltip>
+          <template #default="scope">
+            {{ cropLabel(scope.row) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="地块" width="130" align="center" show-overflow-tooltip>
+          <template #default="scope">
+            {{ plotLabel(scope.row) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="预计面积(亩)" width="120" align="center">
+          <template #default="scope">{{ scope.row.expectedArea ?? '-' }}</template>
+        </el-table-column>
+        <el-table-column label="预计产量(kg)" width="120" align="center">
+          <template #default="scope">{{ scope.row.expectedYield ?? '-' }}</template>
+        </el-table-column>
+        <el-table-column label="起止日期" width="200" align="center">
+          <template #default="scope">
+            {{ fmtDate(scope.row.startTime) }} ~ {{ fmtDate(scope.row.endTime) }}
+          </template>
+        </el-table-column>
         <el-table-column prop="status" label="状态" width="100" align="center">
           <template #default="scope">
             <el-tag :type="getStatusType(scope.row.status)">
@@ -44,43 +60,85 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="180" fixed="right" align="center">
+        <el-table-column label="操作" width="260" fixed="right" align="center">
           <template #default="scope">
-            <el-button link type="primary" @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button link type="success" v-if="scope.row.status === '0'" @click="handleStatusChange(scope.row, '1')">启动</el-button>
-            <el-button link type="info" v-if="scope.row.status === '1'" @click="handleStatusChange(scope.row, '2')">完成</el-button>
-            <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button link type="primary" @click="handleEdit(scope.row)" v-if="canEdit(scope.row)">编辑</el-button>
+            <el-button link type="warning" v-if="scope.row.status === '0' || scope.row.status === '4'" @click="submitAudit(scope.row)">
+              {{ scope.row.status === '4' ? '重新提交审核' : '提交审核' }}
+            </el-button>
+            <el-button link type="success" v-if="scope.row.status === '2'" @click="patchStatus(scope.row, '3')">完成</el-button>
+            <el-button link type="danger" v-if="scope.row.status === '2'" @click="patchStatus(scope.row, '6')">终止</el-button>
+            <el-button link type="info" v-if="scope.row.status === '3'" @click="patchStatus(scope.row, '5')">归档</el-button>
+            <el-button link type="danger" v-if="canDelete(scope.row)" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
+
+      <div class="pagination-container">
+        <el-pagination
+          v-model:current-page="queryParams.pageNum"
+          v-model:page-size="queryParams.pageSize"
+          :page-sizes="[10, 20, 50, 100]"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="total"
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+        />
+      </div>
     </el-card>
 
-    <!-- 制定/修改计划对话框 -->
-    <el-dialog
-      v-model="dialogVisible"
-      :title="dialogTitle"
-      width="650px"
-      append-to-body
-    >
-      <el-form ref="planFormRef" :model="planForm" :rules="planRules" label-width="100px">
+    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="680px" append-to-body>
+      <el-form ref="planFormRef" :model="planForm" :rules="planRules" label-width="110px">
         <el-form-item label="计划名称" prop="planName">
-          <el-input v-model="planForm.planName" placeholder="如：2024年春季红富士种植计划" />
+          <el-input v-model="planForm.planName" placeholder="如：2026 春季小麦种植计划" />
         </el-form-item>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="选择地块" prop="plotId">
-              <el-select v-model="planForm.plotId" placeholder="选择地块" style="width: 100%">
-                <el-option label="一号试验田" value="1" />
-                <el-option label="南坡果园" value="2" />
+            <el-form-item label="年度" prop="year">
+              <el-input-number v-model="planForm.year" :min="2000" :max="2100" style="width: 100%" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="季次/批次" prop="season">
+              <el-input v-model="planForm.season" placeholder="如春播、夏收批次等" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="地块" prop="plotId">
+              <el-select v-model="planForm.plotId" placeholder="选择地块" style="width: 100%" filterable>
+                <el-option
+                  v-for="p in plotOptions"
+                  :key="p.plotId"
+                  :label="`${p.plotNo || ''} ${p.location || ''}`"
+                  :value="p.plotId"
+                />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="种植作物" prop="cropId">
-              <el-select v-model="planForm.cropId" placeholder="选择作物" style="width: 100%">
-                <el-option label="红富士苹果" value="1" />
-                <el-option label="阳光玫瑰葡萄" value="2" />
+            <el-form-item label="作物" prop="cropId">
+              <el-select v-model="planForm.cropId" placeholder="选择作物" style="width: 100%" filterable>
+                <el-option
+                  v-for="c in cropOptions"
+                  :key="c.cropId"
+                  :label="`${c.cropName || ''}（${c.variety || ''}）`"
+                  :value="c.cropId"
+                />
               </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="预计面积(亩)" prop="expectedArea">
+              <el-input-number v-model="planForm.expectedArea" :min="0" :precision="2" style="width: 100%" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="预计产量(kg)" prop="expectedYield">
+              <el-input-number v-model="planForm.expectedYield" :min="0" :precision="2" style="width: 100%" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -89,26 +147,19 @@
             v-model="planForm.dateRange"
             type="daterange"
             range-separator="至"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
+            start-placeholder="开始"
+            end-placeholder="结束"
             value-format="YYYY-MM-DD"
             style="width: 100%"
           />
         </el-form-item>
-        <el-form-item label="预期产量" prop="expectedYield">
-          <el-input v-model="planForm.expectedYield" placeholder="请输入预期产量">
-            <template #append>吨</template>
-          </el-input>
-        </el-form-item>
-        <el-form-item label="计划描述" prop="remark">
-          <el-input v-model="planForm.remark" type="textarea" placeholder="详细说明种植计划的核心要求、标准等" />
+        <el-form-item label="备注" prop="remark">
+          <el-input v-model="planForm.remark" type="textarea" :rows="3" placeholder="补充说明" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <span class="dialog-footer">
-          <el-button @click="dialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="submitForm">确定</el-button>
-        </span>
+        <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="submitForm">确定</el-button>
       </template>
     </el-dialog>
   </div>
@@ -117,14 +168,28 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { listPlan, delPlan, changePlanStatus } from '@/api/plant'
+import { listPlan, getPlan, addPlan, updatePlan, delPlan, changePlanStatus } from '@/api/plant'
+import { listPlot, listCrop } from '@/api/base'
+
+const statusOptions: Record<string, string> = {
+  '0': '草稿',
+  '1': '审核中',
+  '2': '执行中',
+  '3': '已完成',
+  '4': '已驳回',
+  '5': '已归档',
+  '6': '已终止'
+}
 
 const loading = ref(false)
 const total = ref(0)
 const planList = ref<any[]>([])
+const plotOptions = ref<any[]>([])
+const cropOptions = ref<any[]>([])
 
 const searchForm = reactive({
   planName: '',
+  planNo: '',
   status: ''
 })
 
@@ -135,14 +200,20 @@ const queryParams = reactive({
 
 const dialogVisible = ref(false)
 const dialogTitle = ref('')
+const isEdit = ref(false)
 const planFormRef = ref()
+
 const planForm = reactive({
-  planId: undefined,
+  planId: undefined as number | undefined,
+  planNo: '',
   planName: '',
-  plotId: '',
-  cropId: '',
-  dateRange: [],
-  expectedYield: '',
+  year: new Date().getFullYear(),
+  season: '',
+  plotId: undefined as number | undefined,
+  cropId: undefined as number | undefined,
+  expectedArea: undefined as number | undefined,
+  expectedYield: undefined as number | undefined,
+  dateRange: [] as string[],
   remark: '',
   status: '0'
 })
@@ -154,39 +225,86 @@ const planRules = {
   dateRange: [{ required: true, message: '请选择计划周期', trigger: 'change' }]
 }
 
-const getList = () => {
-  loading.value = true
-  listPlan({ ...searchForm, ...queryParams }).then((res: any) => {
-    planList.value = Array.isArray(res) ? res : []
-    total.value = planList.value.length
-    loading.value = false
-  }).catch(() => {
-    loading.value = false
-  })
+const fmtDate = (v: any) => {
+  if (v == null || v === '') return ''
+  const s = typeof v === 'string' ? v : String(v)
+  return s.length >= 10 ? s.slice(0, 10) : s
 }
 
-const getStatusLabel = (status: string) => {
-  const map: any = { '0': '待启动', '1': '进行中', '2': '已完成', '3': '已中止' }
-  return map[status] || '未知'
+const cropLabel = (row: any) => {
+  if (row.crop && row.crop.cropName) {
+    return row.crop.variety ? `${row.crop.cropName}（${row.crop.variety}）` : row.crop.cropName
+  }
+  return row.cropName || '-'
 }
+
+const plotLabel = (row: any) => {
+  if (row.plot) {
+    const a = row.plot.plotNo || ''
+    const b = row.plot.location || ''
+    return `${a} ${b}`.trim() || '-'
+  }
+  return row.plotName || '-'
+}
+
+const getStatusLabel = (status: string) => statusOptions[status] || '未知'
 
 const getStatusType = (status: string) => {
-  const map: any = { '0': 'info', '1': 'success', '2': 'primary', '3': 'danger' }
+  const map: Record<string, string> = {
+    '0': 'info',
+    '1': 'warning',
+    '2': 'success',
+    '3': 'primary',
+    '4': 'danger',
+    '5': '',
+    '6': 'danger'
+  }
   return map[status] || 'info'
 }
 
-const handleStatusChange = (row: any, status: string) => {
-  const action = status === '1' ? '启动' : '完成'
-  ElMessageBox.confirm(`确定要${action}该种植计划吗？`, '系统提示', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
-    type: 'warning'
-  }).then(() => {
-    changePlanStatus(row.planId, status).then(() => {
-      ElMessage.success(`${action}成功`)
-      getList()
+const canEdit = (row: any) => ['0', '2', '4'].includes(String(row.status))
+
+const canDelete = (row: any) => ['0', '4'].includes(String(row.status))
+
+const getList = () => {
+  loading.value = true
+  listPlan({ ...searchForm, ...queryParams })
+    .then((res: any) => {
+      const arr = Array.isArray(res) ? res : []
+      planList.value = arr
+      total.value = arr.length
+      loading.value = false
     })
+    .catch(() => {
+      loading.value = false
+    })
+}
+
+const loadOptions = () => {
+  listPlot({ pageNum: 1, pageSize: 500 }).then((res: any) => {
+    plotOptions.value = Array.isArray(res) ? res : []
   })
+  listCrop({ pageNum: 1, pageSize: 500 }).then((res: any) => {
+    cropOptions.value = Array.isArray(res) ? res : []
+  })
+}
+
+const resetFormModel = () => {
+  Object.assign(planForm, {
+    planId: undefined,
+    planNo: '',
+    planName: '',
+    year: new Date().getFullYear(),
+    season: '',
+    plotId: undefined,
+    cropId: undefined,
+    expectedArea: undefined,
+    expectedYield: undefined,
+    dateRange: [],
+    remark: '',
+    status: '0'
+  })
+  planFormRef.value?.clearValidate?.()
 }
 
 const handleSearch = () => {
@@ -194,42 +312,140 @@ const handleSearch = () => {
   getList()
 }
 
+const resetSearch = () => {
+  searchForm.planName = ''
+  searchForm.planNo = ''
+  searchForm.status = ''
+  handleSearch()
+}
+
 const handleAdd = () => {
-  dialogTitle.value = '制定种植计划'
-  Object.assign(planForm, { planId: undefined, planName: '', plotId: '', cropId: '', dateRange: [], expectedYield: '', remark: '', status: '0' })
+  isEdit.value = false
+  dialogTitle.value = '新建种植计划'
+  resetFormModel()
   dialogVisible.value = true
 }
 
 const handleEdit = (row: any) => {
+  isEdit.value = true
   dialogTitle.value = '修改种植计划'
-  Object.assign(planForm, row, { dateRange: [row.startTime, row.endTime] })
-  dialogVisible.value = true
+  resetFormModel()
+  getPlan(row.planId)
+    .then((res: any) => {
+      const data = res && typeof res === 'object' ? res : row
+      fillFormFromRow(data)
+      dialogVisible.value = true
+    })
+    .catch(() => {
+      fillFormFromRow(row)
+      dialogVisible.value = true
+    })
 }
 
-const handleDelete = (row: any) => {
-  ElMessageBox.confirm(`确定要删除计划 "${row.planName}" 吗？`, '警告', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
-    type: 'warning'
-  }).then(() => {
-    delPlan(row.planId).then(() => {
-      ElMessage.success('删除成功')
+const fillFormFromRow = (data: any) => {
+  Object.assign(planForm, {
+    planId: data.planId,
+    planNo: data.planNo || '',
+    planName: data.planName || '',
+    year: data.year ?? new Date().getFullYear(),
+    season: data.season || '',
+    plotId: data.plotId,
+    cropId: data.cropId,
+    expectedArea: data.expectedArea != null ? Number(data.expectedArea) : undefined,
+    expectedYield: data.expectedYield != null ? Number(data.expectedYield) : undefined,
+    remark: data.remark || '',
+    status: data.status || '0',
+    dateRange: data.startTime && data.endTime ? [fmtDate(data.startTime), fmtDate(data.endTime)] : []
+  })
+}
+
+const buildPayload = () => {
+  const payload: any = {
+    planName: planForm.planName,
+    year: planForm.year,
+    season: planForm.season || undefined,
+    plotId: planForm.plotId,
+    cropId: planForm.cropId,
+    expectedArea: planForm.expectedArea,
+    expectedYield: planForm.expectedYield,
+    remark: planForm.remark
+  }
+  if (planForm.dateRange && planForm.dateRange.length === 2) {
+    payload.startTime = planForm.dateRange[0]
+    payload.endTime = planForm.dateRange[1]
+  }
+  if (isEdit.value && planForm.planId) {
+    payload.planId = planForm.planId
+    if (planForm.planNo) payload.planNo = planForm.planNo
+  }
+  return payload
+}
+
+const submitForm = () => {
+  planFormRef.value.validate((valid: boolean) => {
+    if (!valid) return
+    const data = buildPayload()
+    if (isEdit.value) {
+      updatePlan(data).then(() => {
+        ElMessage.success('修改成功')
+        dialogVisible.value = false
+        getList()
+      })
+    } else {
+      addPlan(data).then(() => {
+        ElMessage.success('新增成功')
+        dialogVisible.value = false
+        getList()
+      })
+    }
+  })
+}
+
+const patchStatus = (row: any, status: string) => {
+  const labels: Record<string, string> = {
+    '1': '提交审核',
+    '3': '标记为已完成',
+    '5': '归档该计划',
+    '6': '终止该计划'
+  }
+  ElMessageBox.confirm(labels[status] || '确认更新状态？', '提示', { type: 'warning' }).then(() => {
+    changePlanStatus(row.planId, status).then(() => {
+      ElMessage.success('状态已更新')
       getList()
     })
   })
 }
 
-const submitForm = () => {
-  planFormRef.value.validate((valid: boolean) => {
-    if (valid) {
-      ElMessage.success('操作成功')
-      dialogVisible.value = false
+const submitAudit = (row: any) => {
+  ElMessageBox.confirm('提交后计划将进入「审核中」，请在「计划审核」菜单中处理。', '提交审核', { type: 'info' }).then(() => {
+    changePlanStatus(row.planId, '1').then(() => {
+      ElMessage.success('已提交审核')
       getList()
-    }
+    })
   })
 }
 
+const handleDelete = (row: any) => {
+  ElMessageBox.confirm(`确定删除计划「${row.planName}」吗？`, '警告', { type: 'warning' }).then(() => {
+    delPlan(row.planId).then(() => {
+      ElMessage.success('已删除')
+      getList()
+    })
+  })
+}
+
+const handleSizeChange = (val: number) => {
+  queryParams.pageSize = val
+  getList()
+}
+
+const handleCurrentChange = (val: number) => {
+  queryParams.pageNum = val
+  getList()
+}
+
 onMounted(() => {
+  loadOptions()
   getList()
 })
 </script>

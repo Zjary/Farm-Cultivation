@@ -1,15 +1,16 @@
 package org.zajry.farm_cultivation_plant.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.zajry.farm_cultivation_common.domain.Result;
 import org.zajry.farm_cultivation_common.domain.plant.PlantPlan;
 import org.zajry.farm_cultivation_plant.service.IPlantPlanService;
+
 import java.util.List;
+import java.util.Map;
 
 /**
- * 种植计划Controller
+ * 种植计划 Controller（plant_plan）
  */
 @RestController
 @RequestMapping("/plan")
@@ -17,48 +18,42 @@ public class PlantPlanController {
     @Autowired
     private IPlantPlanService plantPlanService;
 
-    /**
-     * 查询种植计划列表
-     */
     @GetMapping("/list")
     public Result<List<PlantPlan>> list(PlantPlan plantPlan) {
-        List<PlantPlan> list = plantPlanService.selectPlantPlanList(plantPlan);
-        return Result.success(list);
+        return Result.success(plantPlanService.selectPlantPlanList(plantPlan));
     }
 
-    /**
-     * 获取种植计划详细信息
-     */
-    @GetMapping("/{planId}")
+    /** 仅匹配数字 id，避免与 /plan/change、/plan/audit 等路径混淆 */
+    @GetMapping("/{planId:\\d+}")
     public Result<PlantPlan> getInfo(@PathVariable("planId") Long planId) {
         return Result.success(plantPlanService.selectPlantPlanById(planId));
     }
 
-    /**
-     * 新增种植计划
-     */
     @PostMapping
-    public Result<Integer> add(@Validated @RequestBody PlantPlan plantPlan) {
+    public Result<Integer> add(@RequestBody PlantPlan plantPlan) {
         return Result.success(plantPlanService.insertPlantPlan(plantPlan));
     }
 
-    /**
-     * 修改种植计划
-     */
     @PutMapping
-    public Result<Integer> edit(@Validated @RequestBody PlantPlan plantPlan) {
+    public Result<Integer> edit(@RequestBody PlantPlan plantPlan) {
         return Result.success(plantPlanService.updatePlantPlan(plantPlan));
     }
 
+    @DeleteMapping("/{planId:\\d+}")
+    public Result<Integer> remove(@PathVariable Long planId) {
+        return Result.success(plantPlanService.deletePlantPlanById(planId));
+    }
+
     /**
-     * 删除种植计划
+     * 更新计划状态：提交审核(0→1)、执行中、已完成、终止等
      */
-    @DeleteMapping("/{planIds}")
-    public Result<Integer> remove(@PathVariable Long[] planIds) {
-        int rows = 0;
-        for (Long planId : planIds) {
-            rows += plantPlanService.deletePlantPlanById(planId);
+    @PutMapping("/changeStatus")
+    public Result<Integer> changeStatus(@RequestBody Map<String, Object> body) {
+        if (body == null || body.get("planId") == null || body.get("status") == null) {
+            return Result.error("planId、status 不能为空");
         }
-        return Result.success(rows);
+        Long planId = body.get("planId") instanceof Number ? ((Number) body.get("planId")).longValue() : Long.parseLong(body.get("planId").toString());
+        String status = body.get("status").toString();
+        return Result.success(plantPlanService.updatePlanStatus(planId, status));
     }
 }

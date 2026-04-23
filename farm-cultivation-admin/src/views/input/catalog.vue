@@ -4,7 +4,13 @@
       <div class="table-header">
         <el-form :inline="true" :model="searchForm" class="demo-form-inline">
           <el-form-item label="投入品名称">
-            <el-input v-model="searchForm.inputName" placeholder="请输入名称" clearable />
+            <el-input v-model="searchForm.catalogName" placeholder="请输入名称" clearable />
+          </el-form-item>
+          <el-form-item label="状态">
+            <el-select v-model="searchForm.status" placeholder="选择状态" clearable style="width: 120px">
+              <el-option label="启用" value="0" />
+              <el-option label="停用" value="1" />
+            </el-select>
           </el-form-item>
           <el-form-item>
             <el-button type="primary" icon="Search" @click="handleSearch">查询</el-button>
@@ -18,10 +24,19 @@
 
       <el-table v-loading="loading" :data="catalogList" border style="width: 100%">
         <el-table-column type="index" label="序号" width="60" align="center" />
-        <el-table-column prop="inputName" label="投入品名称" min-width="150" align="center" />
-        <el-table-column prop="category" label="分类" width="120" align="center" />
-        <el-table-column prop="unit" label="单位" width="100" align="center" />
-        <el-table-column prop="remark" label="备注" min-width="200" align="center" show-overflow-tooltip />
+        <el-table-column prop="catalogName" label="投入品名称" min-width="140" align="center" />
+        <el-table-column prop="categoryName" label="所属分类" width="120" align="center" />
+        <el-table-column prop="spec" label="规格" width="100" align="center" />
+        <el-table-column prop="unit" label="单位" width="80" align="center" />
+        <el-table-column prop="manufacturer" label="生产厂家" min-width="120" align="center" show-overflow-tooltip />
+        <el-table-column prop="shelfLife" label="保质期(天)" width="110" align="center" />
+        <el-table-column prop="status" label="状态" width="90" align="center">
+          <template #default="scope">
+            <el-tag :type="scope.row.status === '0' ? 'success' : 'info'">
+              {{ scope.row.status === '0' ? '启用' : '停用' }}
+            </el-tag>
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="180" fixed="right" align="center">
           <template #default="scope">
             <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)">编辑</el-button>
@@ -43,26 +58,67 @@
       </div>
     </el-card>
 
-    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="500px" append-to-body>
-      <el-form ref="catalogFormRef" :model="catalogForm" :rules="catalogRules" label-width="100px">
-        <el-form-item label="投入品名称" prop="inputName">
-          <el-input v-model="catalogForm.inputName" placeholder="请输入名称" />
+    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="620px" append-to-body>
+      <el-form ref="catalogFormRef" :model="catalogForm" :rules="catalogRules" label-width="110px">
+        <el-form-item label="投入品名称" prop="catalogName">
+          <el-input v-model="catalogForm.catalogName" placeholder="请输入投入品名称" />
         </el-form-item>
-        <el-form-item label="分类" prop="category">
-          <el-input v-model="catalogForm.category" placeholder="请输入分类" />
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="所属分类" prop="categoryId">
+              <el-select v-model="catalogForm.categoryId" placeholder="请选择分类" style="width: 100%" clearable filterable>
+                <el-option
+                  v-for="item in categoryOptions"
+                  :key="item.categoryId"
+                  :label="item.categoryName"
+                  :value="item.categoryId"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="状态" prop="status">
+              <el-radio-group v-model="catalogForm.status">
+                <el-radio value="0">启用</el-radio>
+                <el-radio value="1">停用</el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="规格" prop="spec">
+              <el-input v-model="catalogForm.spec" placeholder="规格型号" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="单位" prop="unit">
+              <el-input v-model="catalogForm.unit" placeholder="如：kg、袋" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-form-item label="生产厂家" prop="manufacturer">
+          <el-input v-model="catalogForm.manufacturer" placeholder="生产厂家" />
         </el-form-item>
-        <el-form-item label="单位" prop="unit">
-          <el-input v-model="catalogForm.unit" placeholder="如：kg, L, 袋" />
-        </el-form-item>
-        <el-form-item label="备注说明" prop="remark">
-          <el-input v-model="catalogForm.remark" type="textarea" placeholder="请输入备注说明" />
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="保质期(天)" prop="shelfLife">
+              <el-input-number v-model="catalogForm.shelfLife" :min="0" style="width: 100%" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="安全标准" prop="safetyStandard">
+              <el-input v-model="catalogForm.safetyStandard" placeholder="如国标号" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-form-item label="备注" prop="remark">
+          <el-input v-model="catalogForm.remark" type="textarea" placeholder="备注" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <span class="dialog-footer">
-          <el-button @click="dialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="submitForm">确定</el-button>
-        </span>
+        <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="submitForm">确定</el-button>
       </template>
     </el-dialog>
   </div>
@@ -71,14 +127,16 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { listInput, getInput, addInput, updateInput, delInput } from '@/api/input'
+import { listCatalog, getCatalog, addCatalog, updateCatalog, delCatalog, listCategory } from '@/api/input'
 
 const loading = ref(false)
 const total = ref(0)
 const catalogList = ref<any[]>([])
+const categoryOptions = ref<any[]>([])
 
 const searchForm = reactive({
-  inputName: ''
+  catalogName: '',
+  status: ''
 })
 
 const queryParams = reactive({
@@ -92,21 +150,32 @@ const isEdit = ref(false)
 const catalogFormRef = ref()
 
 const catalogForm = reactive({
-  catalogId: undefined,
-  inputName: '',
-  category: '',
+  catalogId: undefined as number | undefined,
+  catalogName: '',
+  categoryId: undefined as number | undefined,
+  spec: '',
   unit: '',
+  manufacturer: '',
+  shelfLife: undefined as number | undefined,
+  safetyStandard: '',
+  status: '0',
   remark: ''
 })
 
 const catalogRules = {
-  inputName: [{ required: true, message: '请输入名称', trigger: 'blur' }],
-  unit: [{ required: true, message: '请输入单位', trigger: 'blur' }]
+  catalogName: [{ required: true, message: '请输入投入品名称', trigger: 'blur' }],
+  categoryId: [{ required: true, message: '请选择分类', trigger: 'change' }]
+}
+
+const loadCategories = () => {
+  listCategory({ status: '0' }).then((res: any) => {
+    categoryOptions.value = Array.isArray(res) ? res : []
+  })
 }
 
 const getList = () => {
   loading.value = true
-  listInput({ ...searchForm, ...queryParams }).then((res: any) => {
+  listCatalog({ ...searchForm, ...queryParams }).then((res: any) => {
     catalogList.value = Array.isArray(res) ? res : []
     total.value = catalogList.value.length
     loading.value = false
@@ -121,24 +190,41 @@ const handleSearch = () => {
 }
 
 const resetSearch = () => {
-  searchForm.inputName = ''
+  searchForm.catalogName = ''
+  searchForm.status = ''
   handleSearch()
+}
+
+const resetForm = () => {
+  Object.assign(catalogForm, {
+    catalogId: undefined,
+    catalogName: '',
+    categoryId: undefined,
+    spec: '',
+    unit: '',
+    manufacturer: '',
+    shelfLife: undefined,
+    safetyStandard: '',
+    status: '0',
+    remark: ''
+  })
+  if (catalogFormRef.value) catalogFormRef.value.clearValidate()
 }
 
 const handleAdd = () => {
   isEdit.value = false
-  dialogTitle.value = '新增目录'
+  dialogTitle.value = '新增投入品目录'
   resetForm()
   dialogVisible.value = true
 }
 
 const handleEdit = (row: any) => {
   isEdit.value = true
-  dialogTitle.value = '修改目录'
+  dialogTitle.value = '修改投入品目录'
   resetForm()
-  getInput(row.catalogId).then((res: any) => {
-    const catalogData = Array.isArray(res) ? (res[0] || {}) : (res || {})
-    Object.assign(catalogForm, catalogData || row)
+  getCatalog(row.catalogId).then((res: any) => {
+    const data = res || {}
+    Object.assign(catalogForm, data)
     dialogVisible.value = true
   }).catch(() => {
     Object.assign(catalogForm, row)
@@ -147,12 +233,10 @@ const handleEdit = (row: any) => {
 }
 
 const handleDelete = (row: any) => {
-  ElMessageBox.confirm(`确定要删除目录 "${row.inputName}" 吗？`, '警告', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
+  ElMessageBox.confirm(`确定删除目录「${row.catalogName}」吗？`, '提示', {
     type: 'warning'
   }).then(() => {
-    delInput(row.catalogId).then(() => {
+    delCatalog(row.catalogId).then(() => {
       ElMessage.success('删除成功')
       getList()
     })
@@ -169,38 +253,28 @@ const handleCurrentChange = (val: number) => {
   getList()
 }
 
-const resetForm = () => {
-  Object.assign(catalogForm, {
-    catalogId: undefined,
-    inputName: '',
-    category: '',
-    unit: '',
-    remark: ''
-  })
-  if (catalogFormRef.value) catalogFormRef.value.clearValidate()
-}
-
 const submitForm = () => {
   catalogFormRef.value.validate((valid: boolean) => {
-    if (valid) {
-      if (isEdit.value) {
-        updateInput(catalogForm).then(() => {
-          ElMessage.success('修改成功')
-          dialogVisible.value = false
-          getList()
-        })
-      } else {
-        addInput(catalogForm).then(() => {
-          ElMessage.success('新增成功')
-          dialogVisible.value = false
-          getList()
-        })
-      }
+    if (!valid) return
+    const payload = { ...catalogForm }
+    if (isEdit.value) {
+      updateCatalog(payload).then(() => {
+        ElMessage.success('修改成功')
+        dialogVisible.value = false
+        getList()
+      })
+    } else {
+      addCatalog(payload).then(() => {
+        ElMessage.success('新增成功')
+        dialogVisible.value = false
+        getList()
+      })
     }
   })
 }
 
 onMounted(() => {
+  loadCategories()
   getList()
 })
 </script>

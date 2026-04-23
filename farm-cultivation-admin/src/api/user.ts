@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 
 /**
- * 登录接口：通过用户名和密码登录并获取 JWT Token
+ * 登录接口：通过用户名和密码登录并获取 JWT Token--using
  * @param data 登录表单数据
  */
 export function login(data: any) {
@@ -13,11 +13,11 @@ export function login(data: any) {
 }
 
 /**
- * 获取当前登录用户信息：包括用户详情、角色和权限标识
+ * 获取当前登录用户信息：包括用户详情、角色和权限标识--using
  */
-export function getInfo() {
+export function getInfo(params: any) {
   return request({
-    url: '/user/info' ,
+    url: '/user/user/' + params.userId,
     method: 'get'
   })
 }
@@ -38,7 +38,7 @@ export function logout() {
  */
 export function register(data: any) {
   return request({
-    url: '/user/register',
+    url: '/user/user/register',
     method: 'post',
     data: data
   })
@@ -55,7 +55,7 @@ export function getCaptcha() {
 }
 
 /**
- * 分页查询用户列表
+ * 分页查询用户列表--using
  * @param query 查询参数（用户名、手机号、状态、分页等）
  */
 export function listUser(query: any) {
@@ -67,7 +67,7 @@ export function listUser(query: any) {
 }
 
 /**
- * 获取用户详细信息
+ * 获取用户详细信息--using
  * @param userId 用户ID
  */
 export function getUser(userId: number) {
@@ -78,7 +78,7 @@ export function getUser(userId: number) {
 }
 
 /**
- * 新增用户
+ * 新增用户--using
  * @param data 用户表单数据
  */
 export function addUser(data: any) {
@@ -90,7 +90,7 @@ export function addUser(data: any) {
 }
 
 /**
- * 修改用户
+ * 修改用户--using
  * @param data 用户表单数据
  */
 export function updateUser(data: any) {
@@ -102,7 +102,7 @@ export function updateUser(data: any) {
 }
 
 /**
- * 删除用户
+ * 删除用户--using
  * @param userId 用户ID
  */
 export function delUser(userId: number | string) {
@@ -130,7 +130,7 @@ export function resetUserPwd(userId: number, password: string) {
 }
 
 /**
- * 修改用户状态
+ * 修改用户状态--using
  * @param userId 用户ID
  * @param status 状态（0正常 1停用）
  */
@@ -140,8 +140,62 @@ export function updateUserStatus(userId: number, status: string) {
     status
   }
   return request({
-    url: '/user/changeStatus',
+    url: '/user/user/',
     method: 'put',
     data: data
+  })
+}
+
+/**
+ * 按菜单 ID 查询菜单详情（后台菜单维护）
+ */
+export function getMenuById(menuId: number) {
+  return request({
+    url: '/user/menu/' + menuId,
+    method: 'get'
+  })
+}
+
+/**
+ * 用户已勾选菜单 ID 列表（其所有角色在 sys_role_menu 中的并集）
+ */
+export function getUserCheckedMenuIds(userId: number) {
+  return request({
+    url: '/user/menu/checkedByUser/' + userId,
+    method: 'get'
+  })
+}
+
+/**
+ * 菜单树（treeselect，无 menu:list 也可用于分配权限页）
+ */
+export function getMenuTreeselect() {
+  return request({
+    url: '/user/menu/treeselect',
+    method: 'get'
+  })
+}
+
+/**
+ * 获取所有可用菜单（需 menu:list）
+ */
+export function getAllMenus() {
+  return request({
+    url: '/user/menu/list',
+    method: 'get'
+  })
+}
+
+/**
+ * 将菜单权限同步到用户关联的各角色
+ */
+export function updateUserMenuPermissions(data: { userId: number; menuIds: number[] }) {
+  return request({
+    url: '/user/menu/assignUser',
+    method: 'put',
+    data: {
+      userId: data.userId,
+      menuIds: data.menuIds
+    }
   })
 }

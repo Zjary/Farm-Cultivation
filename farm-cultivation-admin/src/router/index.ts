@@ -32,12 +32,19 @@ export const constantRoutes: RouteRecordRaw[] = [
   {
     path: '/user',
     component: Layout,
+    meta: { title: '用户与权限管理', icon: 'DataAnalysis' },
     children: [
       {
         path: 'index',
         name: 'UserManagement',
         component: () => import('@/views/user/index.vue'),
-        meta: { title: '用户与权限管理', icon: 'UserFilled' }
+        meta: { title: '用户权限管理', icon: 'UserFilled' }
+      },
+      {
+        path: 'menu/:userId',
+        name: 'UserMenuPermission',
+        component: () => import('@/views/user/menu-permission.vue'),
+        meta: { title: '用户菜单权限', icon: 'Menu', hidden: true }
       }
     ]
   },
@@ -56,19 +63,39 @@ export const constantRoutes: RouteRecordRaw[] = [
         path: 'crop',
         name: 'CropManagement',
         component: () => import('@/views/farm/crop.vue'),
-        meta: { title: '作物种类维护', icon: 'Grape' }
+        meta: { title: '作物品种维护', icon: 'Grape' }
+      },
+      {
+        path: 'employee',
+        name: 'EmployeeManagement',
+        component: () => import('@/views/user/index.vue'),
+        meta: { title: '员工信息管理', icon: 'User' }
       }
     ]
   },
   {
     path: '/plant',
     component: Layout,
+    redirect: '/plant/index',
+    meta: { title: '种植计划', icon: 'Calendar' },
     children: [
       {
         path: 'index',
         name: 'PlantManagement',
         component: () => import('@/views/plant/index.vue'),
-        meta: { title: '种植计划管理', icon: 'Calendar' }
+        meta: { title: '计划编制', icon: 'List' }
+      },
+      {
+        path: 'audit',
+        name: 'PlantPlanAudit',
+        component: () => import('@/views/plant/audit.vue'),
+        meta: { title: '计划审核', icon: 'CircleCheck' }
+      },
+      {
+        path: 'change',
+        name: 'PlantPlanChange',
+        component: () => import('@/views/plant/change.vue'),
+        meta: { title: '计划变更', icon: 'EditPen' }
       }
     ]
   },
@@ -78,10 +105,22 @@ export const constantRoutes: RouteRecordRaw[] = [
     meta: { title: '投入品管理', icon: 'Box' },
     children: [
       {
+        path: 'category',
+        name: 'InputCategory',
+        component: () => import('@/views/input/category.vue'),
+        meta: { title: '投入品分类', icon: 'Folder' }
+      },
+      {
         path: 'catalog',
         name: 'InputCatalog',
         component: () => import('@/views/input/catalog.vue'),
         meta: { title: '投入品目录', icon: 'Memo' }
+      },
+      {
+        path: 'supplier',
+        name: 'InputSupplier',
+        component: () => import('@/views/input/supplier.vue'),
+        meta: { title: '供应商管理', icon: 'Truck' }
       },
       {
         path: 'inventory',
@@ -90,28 +129,48 @@ export const constantRoutes: RouteRecordRaw[] = [
         meta: { title: '库存管理', icon: 'House' }
       },
       {
-        path: 'usage',
-        name: 'InputUsage',
-        component: () => import('@/views/input/usage.vue'),
-        meta: { title: '领用记录', icon: 'Notebook' }
+        path: 'stock-record',
+        name: 'StockRecord',
+        component: () => import('@/views/input/stock-record.vue'),
+        meta: { title: '库存流水', icon: 'Document' }
       },
       {
-        path: 'supplier',
-        name: 'InputSupplier',
-        component: () => import('@/views/input/supplier.vue'),
-        meta: { title: '供应商管理', icon: 'Truck' }
+        path: 'usage-record',
+        name: 'UsageRecord',
+        component: () => import('@/views/input/usage.vue'),
+        meta: { title: '使用记录', icon: 'Notebook' }
       }
     ]
   },
   {
     path: '/task',
     component: Layout,
+    redirect: '/task/index',
+    meta: { title: '任务协作', icon: 'Checked' },
     children: [
       {
         path: 'index',
         name: 'TaskManagement',
         component: () => import('@/views/task/index.vue'),
-        meta: { title: '任务协作管理', icon: 'Checked' }
+        meta: { title: '农事任务', icon: 'List' }
+      },
+      {
+        path: 'execution',
+        name: 'TaskExecution',
+        component: () => import('@/views/task/execution.vue'),
+        meta: { title: '执行反馈', icon: 'EditPen' }
+      },
+      {
+        path: 'inspection',
+        name: 'TaskInspection',
+        component: () => import('@/views/task/inspection.vue'),
+        meta: { title: '任务验收', icon: 'CircleCheck' }
+      },
+      {
+        path: 'anomaly',
+        name: 'TaskAnomaly',
+        component: () => import('@/views/task/anomaly.vue'),
+        meta: { title: '异常上报', icon: 'Warning' }
       }
     ]
   },

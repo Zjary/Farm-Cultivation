@@ -25,4 +25,9 @@ public class InputStockRecordController {
     public Result<InputStockRecord> getInfo(@PathVariable("recordId") Long recordId) {
         return Result.success(inputStockRecordService.selectStockRecordById(recordId));
     }
+
+    @PostMapping
+    public Result<Integer> add(@RequestBody InputStockRecord stockRecord) {
+        return Result.success(inputStockRecordService.insertStockRecord(stockRecord));
+    }
 }

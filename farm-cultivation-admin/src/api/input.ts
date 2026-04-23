@@ -1,9 +1,44 @@
 import request from '@/utils/request'
 
-/**
- * 分页查询投入品（肥料、农药、种子等）列表
- */
-export function listInput(query: any) {
+export function listCategory(query: any) {
+  return request({
+    url: '/input/category/list',
+    method: 'get',
+    params: query
+  })
+}
+
+export function getCategory(categoryId: number) {
+  return request({
+    url: '/input/category/' + categoryId,
+    method: 'get'
+  })
+}
+
+export function addCategory(data: any) {
+  return request({
+    url: '/input/category',
+    method: 'post',
+    data: data
+  })
+}
+
+export function updateCategory(data: any) {
+  return request({
+    url: '/input/category',
+    method: 'put',
+    data: data
+  })
+}
+
+export function delCategory(categoryId: number) {
+  return request({
+    url: '/input/category/' + categoryId,
+    method: 'delete'
+  })
+}
+
+export function listCatalog(query: any) {
   return request({
     url: '/input/catalog/list',
     method: 'get',
@@ -11,20 +46,14 @@ export function listInput(query: any) {
   })
 }
 
-/**
- * 获取投入品详情
- */
-export function getInput(inputId: number) {
+export function getCatalog(catalogId: number) {
   return request({
-    url: '/input/catalog/' + inputId,
+    url: '/input/catalog/' + catalogId,
     method: 'get'
   })
 }
 
-/**
- * 新增投入品信息
- */
-export function addInput(data: any) {
+export function addCatalog(data: any) {
   return request({
     url: '/input/catalog',
     method: 'post',
@@ -32,10 +61,7 @@ export function addInput(data: any) {
   })
 }
 
-/**
- * 修改投入品信息
- */
-export function updateInput(data: any) {
+export function updateCatalog(data: any) {
   return request({
     url: '/input/catalog',
     method: 'put',
@@ -43,19 +69,51 @@ export function updateInput(data: any) {
   })
 }
 
-/**
- * 删除投入品
- */
-export function delInput(inputId: number) {
+export function delCatalog(catalogId: number) {
   return request({
-    url: '/input/catalog/' + inputId,
+    url: '/input/catalog/' + catalogId,
     method: 'delete'
   })
 }
 
-/**
- * 查询投入品库存情况
- */
+export function listSupplier(query: any) {
+  return request({
+    url: '/input/supplier/list',
+    method: 'get',
+    params: query
+  })
+}
+
+export function getSupplier(supplierId: number) {
+  return request({
+    url: '/input/supplier/' + supplierId,
+    method: 'get'
+  })
+}
+
+export function addSupplier(data: any) {
+  return request({
+    url: '/input/supplier',
+    method: 'post',
+    data: data
+  })
+}
+
+export function updateSupplier(data: any) {
+  return request({
+    url: '/input/supplier',
+    method: 'put',
+    data: data
+  })
+}
+
+export function delSupplier(supplierId: number) {
+  return request({
+    url: '/input/supplier/' + supplierId,
+    method: 'delete'
+  })
+}
+
 export function listInventory(query: any) {
   return request({
     url: '/input/inventory/list',
@@ -64,24 +122,64 @@ export function listInventory(query: any) {
   })
 }
 
-/**
- * 记录投入品使用记录
- */
-export function addUsageRecord(data: any) {
+export function getInventory(inventoryId: number) {
   return request({
-    url: '/input/usage/record',
+    url: '/input/inventory/' + inventoryId,
+    method: 'get'
+  })
+}
+
+export function addInventory(data: any) {
+  return request({
+    url: '/input/inventory',
     method: 'post',
     data: data
   })
 }
 
-/**
- * 查询供应商列表
- */
-export function listSupplier(query: any) {
+export function updateInventory(data: any) {
   return request({
-    url: '/input/supplier/list',
+    url: '/input/inventory',
+    method: 'put',
+    data: data
+  })
+}
+
+export function delInventory(inventoryId: number) {
+  return request({
+    url: '/input/inventory/' + inventoryId,
+    method: 'delete'
+  })
+}
+
+export function listStockRecord(query: any) {
+  return request({
+    url: '/input/stockRecord/list',
     method: 'get',
     params: query
+  })
+}
+
+export function addStockRecord(data: any) {
+  return request({
+    url: '/input/stockRecord',
+    method: 'post',
+    data: data
+  })
+}
+
+export function listUsageRecord(query: any) {
+  return request({
+    url: '/input/usage/list',
+    method: 'get',
+    params: query
+  })
+}
+
+export function addUsageRecord(data: any) {
+  return request({
+    url: '/input/usage',
+    method: 'post',
+    data: data
   })
 }

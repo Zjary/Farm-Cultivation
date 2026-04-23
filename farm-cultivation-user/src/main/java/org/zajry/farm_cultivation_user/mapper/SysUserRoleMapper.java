@@ -19,4 +19,9 @@ public interface SysUserRoleMapper {
      * 通过用户ID删除用户和角色关联信息
      */
     int deleteUserRoleByUserId(Long userId);
+
+    /**
+     * 查询用户关联的角色 ID 列表
+     */
+    java.util.List<Long> selectRoleIdsByUserId(@Param("userId") Long userId);
 }

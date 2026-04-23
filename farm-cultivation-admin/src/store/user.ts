@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { login as loginApi, logout as logoutApi, getInfo as getInfoApi } from '@/api/user'
+import { login as loginApi, getInfo as getInfoApi } from '@/api/user'
 
 /**
  * 用户状态存储仓库，管理登录 Token 和用户信息
@@ -8,6 +8,7 @@ import { login as loginApi, logout as logoutApi, getInfo as getInfoApi } from '@
 export const useUserStore = defineStore('user', () => {
   // 从本地存储中初始化 Token，实现刷新页面后依然保持登录状态
   const token = ref<string>(localStorage.getItem('token') || '')
+  const userId = ref<number>(0)
   const name = ref<string>('')
   const avatar = ref<string>('')
   const roles = ref<string[]>([])
@@ -21,12 +22,33 @@ export const useUserStore = defineStore('user', () => {
     try {
       // 调用后端登录接口，后端应返回包含 token 的数据
       const response: any = await loginApi(loginForm)
+      console.log('登录接口返回数据:', response)
+      console.log('response类型:', typeof response)
+      console.log('response.data:', response.data)
+      
       // 成功登录后保存 Token 到内存和本地存储
-      const newToken = response.token || response.data?.token || ''
+      const newToken = response.token || response.data?.token || response.data?.data?.token || ''
       token.value = newToken
       localStorage.setItem('token', newToken)
+      console.log('保存token:', newToken)
+      
+      // 保存用户ID，支持多种数据结构
+      const userData = response.data || response.data?.data || response
+      console.log('userData:', userData)
+      const savedUserId = userData.userId || userData.user_id || userData.id || userData.data?.userId
+      console.log('尝试保存userId:', savedUserId)
+      
+      if (savedUserId) {
+        userId.value = savedUserId
+        localStorage.setItem('userId', savedUserId.toString())
+        console.log('成功保存用户ID:', savedUserId)
+      } else {
+        console.warn('无法从登录响应中获取userId，将在getInfo中获取')
+      }
+      
       return response
     } catch (error) {
+      console.error('登录失败:', error)
       return Promise.reject(error)
     }
   }
@@ -36,32 +58,80 @@ export const useUserStore = defineStore('user', () => {
    */
   async function getInfo() {
     try {
-      const res: any = await getInfoApi()
+      // 如果 userId 为 0，说明登录时没有保存 userId，需要从 localStorage 获取
+      if (userId.value === 0) {
+        const storedUserId = localStorage.getItem('userId')
+        if (storedUserId) {
+          userId.value = parseInt(storedUserId)
+        }
+      }
+      
+      const res: any = await getInfoApi({ userId: userId.value })
       const user = res.user || {}
       name.value = user.username || user.userName || ''
       avatar.value = user.avatar || ''
-      roles.value = res.roles || []
-      permissions.value = res.permissions || []
+      
+      // 保存 userId
+      if (user.userId) {
+        userId.value = user.userId
+        localStorage.setItem('userId', user.userId.toString())
+      }
+      
+      // 解析角色数据
+      let roleData = res.roles || []
+      
+      // 如果 API 没有返回角色数据，根据用户名或备注判断角色
+      if (roleData.length === 0) {
+        const username = user.username || ''
+        const remark = user.remark || ''
+        
+        // 优先使用用户名判断角色，避免备注误判
+        if (username === 'admin' || username === 'admin' || remark.includes('超级管理员')) {
+          roleData = ['admin']
+        } else if (remark.includes('农场主')) {
+          roleData = ['owner']
+        } else if (remark.includes('农事员')) {
+          roleData = ['worker']
+        } else if (remark.includes('质检员')) {
+          roleData = ['inspector']
+        } else {
+          roleData = ['worker'] // 默认为农事员
+        }
+      } else {
+        roleData = roleData.map((r: any) => r.roleKey || r.role_name || r)
+      }
+      
+      roles.value = roleData
+      
+      // 根据角色生成权限列表
+      permissions.value = generatePermissionsByRole(roles.value)
+      
+      console.log('用户信息:', { name: name.value, roles: roles.value, permissions: permissions.value })
       return res
     } catch (error) {
       return Promise.reject(error)
     }
+  }
+  
+  /**
+   * 根据角色生成权限列表
+   */
+  function generatePermissionsByRole(roleList: string[]) {
+    // 所有角色都拥有完全访问权限
+    return ['*:*:*']
   }
 
   /**
    * 退出登录：清除本地存储和内存中的 Token
    */
   async function logout() {
-    try {
-      // 通知后端注销 Token（如有必要）
-      await logoutApi()
-    } finally {
-      // 无论后端是否成功注销，前端都应清除本地 Token 信息
-      token.value = ''
-      roles.value = []
-      permissions.value = []
-      localStorage.removeItem('token')
-    }
+    // 清除本地存储和内存中的 Token 信息
+    token.value = ''
+    userId.value = 0
+    roles.value = []
+    permissions.value = []
+    localStorage.removeItem('token')
+    localStorage.removeItem('userId')
   }
 
   /**
@@ -69,6 +139,7 @@ export const useUserStore = defineStore('user', () => {
    */
   function resetToken() {
     token.value = ''
+    userId.value = 0
     roles.value = []
     permissions.value = []
     localStorage.removeItem('token')
@@ -76,6 +147,7 @@ export const useUserStore = defineStore('user', () => {
 
   return {
     token,
+    userId,
     name,
     avatar,
     roles,

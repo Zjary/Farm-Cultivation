@@ -105,3 +105,56 @@ export function delCrop(cropId: number | string) {
     method: 'delete'
   })
 }
+
+/**
+ * 获取员工列表
+ */
+export function listEmployee(query: any) {
+  return request({
+    url: '/base/employee/list',
+    method: 'get',
+    params: query
+  })
+}
+
+/**
+ * 获取员工详情
+ */
+export function getEmployee(employeeId: number) {
+  return request({
+    url: '/base/employee/' + employeeId,
+    method: 'get'
+  })
+}
+
+/**
+ * 新增员工
+ */
+export function addEmployee(data: any) {
+  return request({
+    url: '/base/employee',
+    method: 'post',
+    data: data
+  })
+}
+
+/**
+ * 修改员工
+ */
+export function updateEmployee(data: any) {
+  return request({
+    url: '/base/employee',
+    method: 'put',
+    data: data
+  })
+}
+
+/**
+ * 删除员工
+ */
+export function delEmployee(employeeId: number | string) {
+  return request({
+    url: '/base/employee/' + employeeId,
+    method: 'delete'
+  })
+}

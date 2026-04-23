@@ -7,6 +7,12 @@
           <el-form-item label="用户名">
             <el-input v-model="searchForm.username" placeholder="请输入用户名" clearable />
           </el-form-item>
+          <el-form-item label="昵称">
+            <el-input v-model="searchForm.nickname" placeholder="请输入昵称" clearable />
+          </el-form-item>
+          <el-form-item label="手机号">
+            <el-input v-model="searchForm.phone" placeholder="请输入手机号" clearable />
+          </el-form-item>
           <el-form-item label="状态">
             <el-select v-model="searchForm.status" placeholder="用户状态" clearable style="width: 120px">
               <el-option label="正常" value="0" />
@@ -17,6 +23,7 @@
             <el-button type="primary" icon="Search" @click="handleSearch">查询</el-button>
             <el-button icon="Refresh" @click="resetSearch">重置</el-button>
           </el-form-item>
+          
         </el-form>
         <div class="table-actions">
           <el-button type="primary" icon="Plus" v-hasPermi="['system:user:add']" @click="handleAdd">新增用户</el-button>
@@ -35,9 +42,12 @@
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column prop="userId" label="用户ID" width="80" align="center" />
         <el-table-column prop="username" label="用户名" width="120" align="center" />
-        <el-table-column prop="nickName" label="昵称" width="120" align="center" />
-        <el-table-column prop="phonenumber" label="手机号" width="120" align="center" />
-        <el-table-column prop="email" label="邮箱" min-width="150" align="center" />
+        <el-table-column prop="nickname" label="昵称" width="120" align="center" />
+        <el-table-column prop="phone" label="手机号" width="130" align="center" />
+        <el-table-column prop="email" label="邮箱" min-width="160" align="center" />
+        <el-table-column prop="loginDate" label="最后登录时间" width="160" align="center" />
+        <el-table-column prop="createTime" label="创建时间" width="160" align="center" />
+        <el-table-column prop="remark" label="备注" min-width="120" align="center" show-overflow-tooltip />
         <el-table-column prop="status" label="状态" width="100" align="center">
           <template #default="scope">
             <el-switch
@@ -48,10 +58,10 @@
             />
           </template>
         </el-table-column>
-        <el-table-column prop="createTime" label="创建时间" width="180" align="center" />
-        <el-table-column label="操作" width="180" fixed="right" align="center">
+        <el-table-column label="操作" width="240" fixed="right" align="center">
           <template #default="scope">
             <el-button link type="primary" icon="Edit" v-hasPermi="['system:user:edit']" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button link type="success" icon="Menu" @click="handleMenuPermission(scope.row)">菜单权限</el-button>
             <el-button link type="danger" icon="Delete" v-hasPermi="['system:user:remove']" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
@@ -82,14 +92,23 @@
         <el-form-item label="用户名" prop="username">
           <el-input v-model="userForm.username" placeholder="请输入用户名" :disabled="isEdit" />
         </el-form-item>
-        <el-form-item label="昵称" prop="nickName">
-          <el-input v-model="userForm.nickName" placeholder="请输入昵称" />
+        <el-form-item label="密码" prop="password" v-if="!isEdit">
+          <el-input v-model="userForm.password" type="password" placeholder="请输入密码" show-password />
         </el-form-item>
-        <el-form-item label="手机号" prop="phonenumber">
-          <el-input v-model="userForm.phonenumber" placeholder="请输入手机号" />
+        <el-form-item label="昵称" prop="nickname">
+          <el-input v-model="userForm.nickname" placeholder="请输入昵称" />
+        </el-form-item>
+        <el-form-item label="手机号" prop="phone">
+          <el-input v-model="userForm.phone" placeholder="请输入手机号" />
         </el-form-item>
         <el-form-item label="邮箱" prop="email">
           <el-input v-model="userForm.email" placeholder="请输入邮箱" />
+        </el-form-item>
+        <el-form-item label="状态" prop="status">
+          <el-radio-group v-model="userForm.status">
+            <el-radio label="0">正常</el-radio>
+            <el-radio label="1">停用</el-radio>
+          </el-radio-group>
         </el-form-item>
         <el-form-item label="备注" prop="remark">
           <el-input v-model="userForm.remark" type="textarea" placeholder="请输入备注" />
@@ -107,8 +126,11 @@
 
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { listUser, getUser, addUser, updateUser, delUser, updateUserStatus } from '@/api/user'
+
+const router = useRouter()
 
 const loading = ref(false)
 const total = ref(0)
@@ -117,6 +139,8 @@ const selectedRows = ref<any[]>([])
 
 const searchForm = reactive({
   username: '',
+  nickname: '',
+  phone: '',
   status: ''
 })
 
@@ -132,8 +156,9 @@ const userFormRef = ref()
 const userForm = reactive({
   userId: undefined,
   username: '',
-  nickName: '',
-  phonenumber: '',
+  password: '',
+  nickname: '',
+  phone: '',
   email: '',
   status: '0',
   remark: ''
@@ -141,8 +166,12 @@ const userForm = reactive({
 
 const userRules = {
   username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
-  nickName: [{ required: true, message: '请输入昵称', trigger: 'blur' }],
-  phonenumber: [
+  password: [
+    { required: true, message: '请输入密码', trigger: 'blur' },
+    { min: 6, max: 20, message: '密码长度在 6 到 20 个字符', trigger: 'blur' }
+  ],
+  nickname: [{ required: true, message: '请输入昵称', trigger: 'blur' }],
+  phone: [
     { pattern: /^1[3-9]\d{9}$/, message: '请输入正确的手机号', trigger: 'blur' }
   ],
   email: [
@@ -153,10 +182,14 @@ const userRules = {
 const getList = () => {
   loading.value = true
   listUser({ ...searchForm, ...queryParams }).then((res: any) => {
-    userList.value = Array.isArray(res) ? res : []
+    console.log('用户列表API返回数据:', res)
+    const data = Array.isArray(res) ? res : (res.data || res.rows || [])
+    userList.value = Array.isArray(data) ? data : []
     total.value = userList.value.length
+    console.log('处理后的用户列表:', userList.value)
     loading.value = false
-  }).catch(() => {
+  }).catch((error) => {
+    console.error('获取用户列表失败:', error)
     loading.value = false
   })
 }
@@ -183,6 +216,8 @@ const handleSearch = () => {
 
 const resetSearch = () => {
   searchForm.username = ''
+  searchForm.nickname = ''
+  searchForm.phone = ''
   searchForm.status = ''
   handleSearch()
 }
@@ -190,7 +225,7 @@ const resetSearch = () => {
 const handleAdd = () => {
   isEdit.value = false
   dialogTitle.value = '新增用户'
-  Object.assign(userForm, { userId: undefined, username: '', nickName: '', phonenumber: '', email: '', status: '0', remark: '' })
+  Object.assign(userForm, { userId: undefined, username: '', password: '', nickname: '', phone: '', email: '', status: '0', remark: '' })
   dialogVisible.value = true
 }
 
@@ -198,12 +233,40 @@ const handleEdit = (row: any) => {
   isEdit.value = true
   dialogTitle.value = '编辑用户'
   getUser(row.userId).then((res: any) => {
-    const userData = Array.isArray(res) ? (res[0] || {}) : (res || {})
-    Object.assign(userForm, userData || row)
+    const userData = res.data || res || row
+    Object.assign(userForm, {
+      userId: userData.userId,
+      username: userData.username,
+      nickname: userData.nickname,
+      phone: userData.phone,
+      email: userData.email,
+      status: userData.status,
+      remark: userData.remark
+    })
     dialogVisible.value = true
   }).catch(() => {
-    Object.assign(userForm, row)
+    Object.assign(userForm, {
+      userId: row.userId,
+      username: row.username,
+      nickname: row.nickname,
+      phone: row.phone,
+      email: row.email,
+      status: row.status,
+      remark: row.remark
+    })
     dialogVisible.value = true
+  })
+}
+
+const handleMenuPermission = (row: any) => {
+  console.log('点击菜单权限按钮，row数据:', JSON.stringify(row, null, 2))
+  console.log('row.userId:', row.userId)
+  console.log('row.userId类型:', typeof row.userId)
+  
+  router.push({
+    name: 'UserMenuPermission',
+    params: { userId: row.userId },
+    query: { username: row.username, nickname: row.nickname }
   })
 }
 
@@ -272,3 +335,37 @@ onMounted(() => {
   getList()
 })
 </script>
+
+<style lang="scss" scoped>
+.card-container {
+  padding: 20px;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.demo-form-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.table-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pagination-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+</style>

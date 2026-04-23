@@ -1,5 +1,5 @@
 <template>
-  <template v-if="!item.hidden">
+  <template v-if="!item.hidden && !(item.meta && item.meta.hidden)">
     <!-- Single Menu Item (no children or one hidden child) -->
     <template v-if="hasOneShowingChild(item.children, item) && (!onlyOneChild.children || onlyOneChild.noShowingChildren) && !item.alwaysShow">
       <el-menu-item :index="resolvePath(onlyOneChild.path)" v-if="onlyOneChild.meta">
@@ -49,7 +49,7 @@ const onlyOneChild = ref<any>(null)
 
 function hasOneShowingChild(children = [], parent: any) {
   const showingChildren = children.filter((item: any) => {
-    if (item.hidden) {
+    if (item.hidden || (item.meta && item.meta.hidden)) {
       return false
     } else {
       onlyOneChild.value = item
@@ -73,6 +73,12 @@ function resolvePath(routePath: string) {
   if (/^(https?:|mailto:|tel:)/.test(routePath)) {
     return routePath
   }
-  return path.resolve(props.basePath, routePath)
+  if (props.basePath) {
+    return path.resolve(props.basePath, routePath)
+  }
+  if (routePath && !routePath.startsWith('/')) {
+    return '/' + routePath
+  }
+  return routePath
 }
 </script>

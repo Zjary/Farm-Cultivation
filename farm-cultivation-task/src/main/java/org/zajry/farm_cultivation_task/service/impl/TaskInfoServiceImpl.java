@@ -5,10 +5,14 @@ import org.springframework.stereotype.Service;
 import org.zajry.farm_cultivation_common.domain.task.TaskInfo;
 import org.zajry.farm_cultivation_task.mapper.TaskInfoMapper;
 import org.zajry.farm_cultivation_task.service.ITaskInfoService;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * 农事任务Service业务层处理
+ * 农事任务Service业务层处理（与 farm_task.sql 中 task_info 一致）
  */
 @Service
 public class TaskInfoServiceImpl implements ITaskInfoService {
@@ -27,21 +31,19 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
 
     @Override
     public int insertTaskInfo(TaskInfo taskInfo) {
+        if (taskInfo.getTaskNo() == null || taskInfo.getTaskNo().isBlank()) {
+            String suffix = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"))
+                    + ThreadLocalRandom.current().nextInt(100, 999);
+            taskInfo.setTaskNo("RW" + suffix);
+        }
+        if (taskInfo.getStatus() == null || taskInfo.getStatus().isBlank()) {
+            taskInfo.setStatus("0");
+        }
         return taskInfoMapper.insertTaskInfo(taskInfo);
     }
 
     @Override
     public int updateTaskInfo(TaskInfo taskInfo) {
-        // 如果任务状态变为"1" (执行中)，检查父任务是否已完成
-        if ("1".equals(taskInfo.getStatus())) {
-            TaskInfo currentTask = taskInfoMapper.selectTaskInfoById(taskInfo.getTaskId());
-            if (currentTask != null && currentTask.getParentTaskId() != null) {
-                TaskInfo parentTask = taskInfoMapper.selectTaskInfoById(currentTask.getParentTaskId());
-                if (parentTask != null && !"2".equals(parentTask.getStatus())) {
-                    throw new RuntimeException("父任务未完成，无法开始当前任务");
-                }
-            }
-        }
         return taskInfoMapper.updateTaskInfo(taskInfo);
     }
 

@@ -3,16 +3,20 @@
     <el-card shadow="never">
       <div class="table-header">
         <el-form :inline="true" :model="searchForm" class="demo-form-inline">
-          <el-form-item label="任务名称">
-            <el-input v-model="searchForm.taskName" placeholder="请输入任务名称" clearable />
+          <el-form-item label="任务编号">
+            <el-input v-model="searchForm.taskNo" placeholder="任务编号" clearable />
           </el-form-item>
-          <el-form-item label="任务类型">
-            <el-select v-model="searchForm.taskType" placeholder="全部类型" clearable style="width: 150px">
-              <el-option label="播种" value="播种" />
-              <el-option label="施肥" value="施肥" />
-              <el-option label="除草" value="除草" />
-              <el-option label="喷药" value="喷药" />
-              <el-option label="收割" value="收割" />
+          <el-form-item label="任务名称">
+            <el-input v-model="searchForm.taskName" placeholder="任务名称" clearable />
+          </el-form-item>
+          <el-form-item label="类型">
+            <el-select v-model="searchForm.taskType" placeholder="全部" clearable style="width: 140px">
+              <el-option v-for="t in taskTypes" :key="t" :label="t" :value="t" />
+            </el-select>
+          </el-form-item>
+          <el-form-item label="状态">
+            <el-select v-model="searchForm.status" placeholder="全部" clearable style="width: 130px">
+              <el-option v-for="(label, key) in statusOptions" :key="key" :label="label" :value="key" />
             </el-select>
           </el-form-item>
           <el-form-item>
@@ -26,26 +30,27 @@
       </div>
 
       <el-table v-loading="loading" :data="taskList" border style="width: 100%">
-        <el-table-column type="index" label="序号" width="60" align="center" />
-        <el-table-column prop="taskName" label="任务名称" min-width="150" align="center" />
-        <el-table-column prop="taskType" label="任务类型" width="120" align="center" />
-        <el-table-column prop="plotName" label="关联地块" width="150" align="center" />
-        <el-table-column prop="executor" label="执行人" width="120" align="center" />
-        <el-table-column prop="startTime" label="开始时间" width="160" align="center" />
-        <el-table-column prop="endTime" label="结束时间" width="160" align="center" />
-        <el-table-column prop="status" label="状态" width="100" align="center">
+        <el-table-column prop="taskNo" label="任务编号" width="170" align="center" />
+        <el-table-column prop="taskName" label="任务名称" min-width="140" align="center" />
+        <el-table-column prop="taskType" label="类型" width="100" align="center" />
+        <el-table-column prop="planName" label="种植计划" width="120" align="center" show-overflow-tooltip />
+        <el-table-column prop="plotName" label="地块" width="110" align="center" show-overflow-tooltip />
+        <el-table-column prop="executorName" label="执行人" width="100" align="center" />
+        <el-table-column prop="deadline" label="截止时间" width="170" align="center" />
+        <el-table-column prop="status" label="状态" width="110" align="center">
           <template #default="scope">
             <el-tag :type="getStatusType(scope.row.status)">
               {{ getStatusLabel(scope.row.status) }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="220" fixed="right" align="center">
+        <el-table-column label="操作" width="280" fixed="right" align="center">
           <template #default="scope">
             <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button link type="success" v-if="scope.row.status === '0'" icon="VideoPlay" @click="handleStatusChange(scope.row, '1')">执行</el-button>
-            <el-button link type="warning" v-if="scope.row.status === '1'" icon="CircleCheck" @click="handleStatusChange(scope.row, '2')">巡检</el-button>
-            <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button link type="success" v-if="scope.row.status === '0'" @click="patchStatus(scope.row, '1')">领取</el-button>
+            <el-button link type="warning" v-if="scope.row.status === '1'" @click="patchStatus(scope.row, '4')">提交验收</el-button>
+            <el-button link type="info" @click="goExecution(scope.row)">反馈</el-button>
+            <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -63,67 +68,62 @@
       </div>
     </el-card>
 
-    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="600px" append-to-body>
+    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="640px" append-to-body>
       <el-form ref="taskFormRef" :model="taskForm" :rules="taskRules" label-width="100px">
         <el-form-item label="任务名称" prop="taskName">
-          <el-input v-model="taskForm.taskName" placeholder="请输入任务名称" />
+          <el-input v-model="taskForm.taskName" placeholder="任务名称" />
         </el-form-item>
         <el-row>
           <el-col :span="12">
             <el-form-item label="任务类型" prop="taskType">
               <el-select v-model="taskForm.taskType" placeholder="选择类型" style="width: 100%">
-                <el-option label="播种" value="播种" />
-                <el-option label="施肥" value="施肥" />
-                <el-option label="除草" value="除草" />
-                <el-option label="喷药" value="喷药" />
-                <el-option label="收割" value="收割" />
+                <el-option v-for="t in taskTypes" :key="t" :label="t" :value="t" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="关联地块" prop="plotId">
-              <el-select v-model="taskForm.plotId" placeholder="选择地块" style="width: 100%">
-                <el-option v-for="item in plotOptions" :key="item.plotId" :label="item.plotName" :value="item.plotId" />
-              </el-select>
+            <el-form-item label="截止时间" prop="deadline">
+              <el-date-picker
+                v-model="taskForm.deadline"
+                type="datetime"
+                placeholder="截止时间"
+                style="width: 100%"
+                value-format="YYYY-MM-DD HH:mm:ss"
+              />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="执行人" prop="executorId">
-              <el-select v-model="taskForm.executorId" placeholder="选择执行人" style="width: 100%">
-                <el-option v-for="item in userOptions" :key="item.userId" :label="item.nickName" :value="item.userId" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
             <el-form-item label="关联计划" prop="planId">
-              <el-select v-model="taskForm.planId" placeholder="选择计划" style="width: 100%">
+              <el-select v-model="taskForm.planId" placeholder="选择计划" style="width: 100%" filterable>
                 <el-option v-for="item in planOptions" :key="item.planId" :label="item.planName" :value="item.planId" />
               </el-select>
             </el-form-item>
           </el-col>
+          <el-col :span="12">
+            <el-form-item label="关联地块" prop="plotId">
+              <el-select v-model="taskForm.plotId" placeholder="选择地块" style="width: 100%" filterable>
+                <el-option v-for="item in plotOptions" :key="item.plotId" :label="item.plotName" :value="item.plotId" />
+              </el-select>
+            </el-form-item>
+          </el-col>
         </el-row>
-        <el-form-item label="任务周期" prop="dateRange">
-          <el-date-picker
-            v-model="taskForm.dateRange"
-            type="datetimerange"
-            range-separator="至"
-            start-placeholder="开始时间"
-            end-placeholder="结束时间"
-            value-format="YYYY-MM-DD HH:mm:ss"
-            style="width: 100%"
-          />
+        <el-form-item label="执行人" prop="executorId">
+          <el-select v-model="taskForm.executorId" placeholder="选择执行人" style="width: 100%" filterable @change="onExecutorChange">
+            <el-option v-for="item in userOptions" :key="item.userId" :label="item.nickname || item.username" :value="item.userId" />
+          </el-select>
         </el-form-item>
-        <el-form-item label="任务描述" prop="remark">
-          <el-input v-model="taskForm.remark" type="textarea" placeholder="详细说明任务要求" />
+        <el-form-item label="质量标准" prop="qualityStandard">
+          <el-input v-model="taskForm.qualityStandard" type="textarea" :rows="3" placeholder="作业规范、验收要点等" />
+        </el-form-item>
+        <el-form-item label="备注" prop="remark">
+          <el-input v-model="taskForm.remark" type="textarea" placeholder="补充说明" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <span class="dialog-footer">
-          <el-button @click="dialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="submitForm">确定</el-button>
-        </span>
+        <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="submitForm">确定</el-button>
       </template>
     </el-dialog>
   </div>
@@ -131,11 +131,25 @@
 
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { listTask, getTask, addTask, updateTask, delTask } from '@/api/task'
 import { listPlot } from '@/api/base'
 import { listUser } from '@/api/user'
 import { listPlan } from '@/api/plant'
+
+const router = useRouter()
+
+const taskTypes = ['播种', '施肥', '灌溉', '除草', '喷药', '采收']
+
+const statusOptions: Record<string, string> = {
+  '0': '待领取',
+  '1': '执行中',
+  '2': '已完成',
+  '3': '已逾期',
+  '4': '待验收',
+  '5': '验收不通过'
+}
 
 const loading = ref(false)
 const total = ref(0)
@@ -145,8 +159,10 @@ const userOptions = ref<any[]>([])
 const planOptions = ref<any[]>([])
 
 const searchForm = reactive({
+  taskNo: '',
   taskName: '',
-  taskType: ''
+  taskType: '',
+  status: ''
 })
 
 const queryParams = reactive({
@@ -160,13 +176,16 @@ const isEdit = ref(false)
 const taskFormRef = ref()
 
 const taskForm = reactive({
-  taskId: undefined,
+  taskId: undefined as number | undefined,
+  taskNo: '',
   taskName: '',
   taskType: '',
-  plotId: undefined,
-  planId: undefined,
-  executorId: undefined,
-  dateRange: [],
+  planId: undefined as number | undefined,
+  plotId: undefined as number | undefined,
+  executorId: undefined as number | undefined,
+  executorName: '',
+  deadline: '',
+  qualityStandard: '',
   remark: '',
   status: '0'
 })
@@ -174,25 +193,29 @@ const taskForm = reactive({
 const taskRules = {
   taskName: [{ required: true, message: '请输入任务名称', trigger: 'blur' }],
   taskType: [{ required: true, message: '请选择任务类型', trigger: 'change' }],
+  planId: [{ required: true, message: '请选择种植计划', trigger: 'change' }],
   plotId: [{ required: true, message: '请选择地块', trigger: 'change' }],
-  executorId: [{ required: true, message: '请选择执行人', trigger: 'change' }]
+  executorId: [{ required: true, message: '请选择执行人', trigger: 'change' }],
+  deadline: [{ required: true, message: '请选择截止时间', trigger: 'change' }]
 }
 
-// const getList = () => {
-//   loading.value = true
-//   listTask({ ...searchForm, ...queryParams }).then((res: any) => {
-//     taskList.value = res.data || res.rows || []
-//     total.value = res.total || taskList.value.length
-//     loading.value = false
-//   }).catch(() => {
-//     loading.value = false
-//   })
-// }
+const getStatusLabel = (status: string) => statusOptions[status] || '未知'
+
+const getStatusType = (status: string) => {
+  const map: Record<string, string> = {
+    '0': 'info',
+    '1': 'primary',
+    '2': 'success',
+    '3': 'danger',
+    '4': 'warning',
+    '5': 'danger'
+  }
+  return map[status] || 'info'
+}
 
 const getList = () => {
   loading.value = true
   listTask({ ...searchForm, ...queryParams }).then((res: any) => {
-    // 直接使用返回的数组
     taskList.value = Array.isArray(res) ? res : []
     total.value = taskList.value.length
     loading.value = false
@@ -201,52 +224,37 @@ const getList = () => {
   })
 }
 
-// const getOptions = () => {
-//   listPlot({ pageNum: 1, pageSize: 100 }).then((res: any) => {
-//     plotOptions.value = res.data || res.rows || []
-//   })
-//   listUser({ pageNum: 1, pageSize: 100 }).then((res: any) => {
-//     userOptions.value = res.data || res.rows || []
-//   })
-//   listPlan({ pageNum: 1, pageSize: 100 }).then((res: any) => {
-//     planOptions.value = res.data || res.rows || []
-//   })
-// }
-
 const getOptions = () => {
-  listPlot({ pageNum: 1, pageSize: 100 }).then((res: any) => {
+  listPlot({ pageNum: 1, pageSize: 200 }).then((res: any) => {
     plotOptions.value = Array.isArray(res) ? res : []
   })
-  listUser({ pageNum: 1, pageSize: 100 }).then((res: any) => {
+  listUser({ pageNum: 1, pageSize: 200 }).then((res: any) => {
     userOptions.value = Array.isArray(res) ? res : []
   })
-  listPlan({ pageNum: 1, pageSize: 100 }).then((res: any) => {
+  listPlan({ pageNum: 1, pageSize: 200 }).then((res: any) => {
     planOptions.value = Array.isArray(res) ? res : []
   })
 }
 
-const getStatusLabel = (status: string) => {
-  const map: any = { '0': '待执行', '1': '进行中', '2': '已巡检', '3': '已完成', '4': '异常' }
-  return map[status] || '未知'
+const onExecutorChange = (userId: number) => {
+  const u = userOptions.value.find((x: any) => x.userId === userId)
+  taskForm.executorName = u ? (u.nickname || u.username || '') : ''
 }
 
-const getStatusType = (status: string) => {
-  const map: any = { '0': 'info', '1': 'primary', '2': 'warning', '3': 'success', '4': 'danger' }
-  return map[status] || 'info'
-}
-
-const handleStatusChange = (row: any, status: string) => {
-  const action = status === '1' ? '开始执行' : '进行巡检'
-  ElMessageBox.confirm(`确定要对任务 "${row.taskName}" ${action}吗？`, '系统提示', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
+const patchStatus = (row: any, status: string) => {
+  const labels: Record<string, string> = { '1': '领取任务并开始执行', '4': '确认现场作业完成，进入待验收' }
+  ElMessageBox.confirm(labels[status] || '确认操作？', '提示', {
     type: 'warning'
   }).then(() => {
-    updateTask({ ...row, status }).then(() => {
-      ElMessage.success(`${action}操作成功`)
+    updateTask({ taskId: row.taskId, status }).then(() => {
+      ElMessage.success('状态已更新')
       getList()
     })
   })
+}
+
+const goExecution = (row: any) => {
+  router.push({ path: '/task/execution', query: { taskId: String(row.taskId) } })
 }
 
 const handleSearch = () => {
@@ -255,8 +263,10 @@ const handleSearch = () => {
 }
 
 const resetSearch = () => {
+  searchForm.taskNo = ''
   searchForm.taskName = ''
   searchForm.taskType = ''
+  searchForm.status = ''
   handleSearch()
 }
 
@@ -272,10 +282,9 @@ const handleEdit = (row: any) => {
   dialogTitle.value = '修改任务'
   resetForm()
   getTask(row.taskId).then((res: any) => {
-    Object.assign(taskForm, res.data || row)
-    if (taskForm.startTime && taskForm.endTime) {
-      taskForm.dateRange = [taskForm.startTime, taskForm.endTime]
-    }
+    const data = res && typeof res === 'object' ? res : row
+    Object.assign(taskForm, data)
+    onExecutorChange(taskForm.executorId as number)
     dialogVisible.value = true
   }).catch(() => {
     Object.assign(taskForm, row)
@@ -284,13 +293,9 @@ const handleEdit = (row: any) => {
 }
 
 const handleDelete = (row: any) => {
-  ElMessageBox.confirm(`确定要删除任务 "${row.taskName}" 吗？`, '警告', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
-    type: 'warning'
-  }).then(() => {
+  ElMessageBox.confirm(`确定删除任务「${row.taskName}」吗？`, '警告', { type: 'warning' }).then(() => {
     delTask(row.taskId).then(() => {
-      ElMessage.success('删除成功')
+      ElMessage.success('已删除')
       getList()
     })
   })
@@ -309,12 +314,15 @@ const handleCurrentChange = (val: number) => {
 const resetForm = () => {
   Object.assign(taskForm, {
     taskId: undefined,
+    taskNo: '',
     taskName: '',
     taskType: '',
-    plotId: undefined,
     planId: undefined,
+    plotId: undefined,
     executorId: undefined,
-    dateRange: [],
+    executorName: '',
+    deadline: '',
+    qualityStandard: '',
     remark: '',
     status: '0'
   })
@@ -323,31 +331,27 @@ const resetForm = () => {
 
 const submitForm = () => {
   taskFormRef.value.validate((valid: boolean) => {
-    if (valid) {
-      const data = { ...taskForm }
-      if (data.dateRange && data.dateRange.length === 2) {
-        data.startTime = data.dateRange[0]
-        data.endTime = data.dateRange[1]
-      }
-      if (isEdit.value) {
-        updateTask(data).then(() => {
-          ElMessage.success('修改成功')
-          dialogVisible.value = false
-          getList()
-        })
-      } else {
-        addTask(data).then(() => {
-          ElMessage.success('发布成功')
-          dialogVisible.value = false
-          getList()
-        })
-      }
+    if (!valid) return
+    const data: any = { ...taskForm }
+    if (isEdit.value) {
+      updateTask(data).then(() => {
+        ElMessage.success('修改成功')
+        dialogVisible.value = false
+        getList()
+      })
+    } else {
+      delete data.taskId
+      addTask(data).then(() => {
+        ElMessage.success('发布成功')
+        dialogVisible.value = false
+        getList()
+      })
     }
   })
 }
 
 onMounted(() => {
-  getList()
   getOptions()
+  getList()
 })
 </script>

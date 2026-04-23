@@ -15,7 +15,7 @@
         active-text-color="#409EFF"
         router
       >
-        <sidebar-item v-for="route in routes" :key="route.path" :item="route" />
+        <sidebar-item v-for="route in routes" :key="route.path" :item="route" :base-path="route.path" />
       </el-menu>
     </el-aside>
 
