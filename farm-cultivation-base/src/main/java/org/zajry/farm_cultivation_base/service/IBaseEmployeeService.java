@@ -13,6 +13,7 @@ public interface IBaseEmployeeService {
      * 查询员工信息列表
      */
     List<BaseEmployee> selectBaseEmployeeList(BaseEmployee employee);
+    long countBaseEmployeeList(BaseEmployee employee);
 
     /**
      * 根据员工ID查询员工信息

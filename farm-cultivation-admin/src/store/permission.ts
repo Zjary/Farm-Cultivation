@@ -16,7 +16,7 @@ export const usePermissionStore = defineStore('permission', () => {
    * 生成路由：通常根据后端返回的角色或权限标识过滤动态路由
    * @param roles 角色列表
    */
-  function generateRoutes(roles: string[]) {
+  function generateRoutes(_roles: string[]) {
     return new Promise<RouteRecordRaw[]>((resolve) => {
       // 示例演示：如果用户是 admin，则授予所有权限（这里通常需要从后端获取动态路由列表）
       let accessedRoutes: RouteRecordRaw[] = []

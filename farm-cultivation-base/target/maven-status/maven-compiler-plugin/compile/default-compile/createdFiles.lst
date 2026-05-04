@@ -1,0 +1,16 @@
+org\zajry\farm_cultivation_base\controller\BaseEmployeeController.class
+org\zajry\farm_cultivation_base\service\IBaseCropService.class
+org\zajry\farm_cultivation_base\service\impl\BaseCropServiceImpl.class
+org\zajry\farm_cultivation_base\service\IBasePlotService.class
+org\zajry\farm_cultivation_base\controller\BasePlotController.class
+org\zajry\farm_cultivation_base\domain\BaseEmployee.class
+org\zajry\farm_cultivation_base\service\impl\BaseEmployeeServiceImpl.class
+org\zajry\farm_cultivation_base\mapper\BaseEmployeeMapper.class
+org\zajry\farm_cultivation_base\controller\BasePlotController$1.class
+org\zajry\farm_cultivation_base\service\IBaseEmployeeService.class
+org\zajry\farm_cultivation_base\service\impl\BasePlotServiceImpl.class
+org\zajry\farm_cultivation_base\controller\TestController.class
+org\zajry\farm_cultivation_base\mapper\BaseCropMapper.class
+org\zajry\farm_cultivation_base\controller\BaseCropController.class
+org\zajry\farm_cultivation_base\FarmCultivationBaseApplication.class
+org\zajry\farm_cultivation_base\mapper\BasePlotMapper.class

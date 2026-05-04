@@ -52,4 +52,22 @@
         )
     </insert>
 
+    <update id="updateTaskInspection" parameterType="org.zajry.farm_cultivation_task.domain.TaskInspection">
+        update task_inspection
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="taskId != null">task_id = #{taskId},</if>
+            <if test="inspectorId != null">inspector_id = #{inspectorId},</if>
+            <if test="inspectorName != null">inspector_name = #{inspectorName},</if>
+            <if test="score != null">score = #{score},</if>
+            <if test="inspectionOpinion != null">inspection_opinion = #{inspectionOpinion},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="inspectionTime != null">inspection_time = #{inspectionTime},</if>
+        </trim>
+        where inspection_id = #{inspectionId}
+    </update>
+
+    <delete id="deleteTaskInspectionById" parameterType="Long">
+        delete from task_inspection where inspection_id = #{inspectionId}
+    </delete>
+
 </mapper>

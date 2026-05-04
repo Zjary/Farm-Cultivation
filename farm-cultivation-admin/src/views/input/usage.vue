@@ -15,7 +15,7 @@
           </el-form-item>
         </el-form>
         <div class="table-actions">
-          <el-button type="primary" icon="Plus" @click="handleAdd">新增使用记录</el-button>
+          <el-button type="primary" icon="Plus" @click="handleAdd">手动添加使用记录</el-button>
         </div>
       </div>
 
@@ -28,6 +28,13 @@
         <el-table-column prop="unit" label="单位" width="80" align="center" />
         <el-table-column prop="operatorName" label="操作人" width="100" align="center" />
         <el-table-column prop="usageTime" label="使用时间" width="180" align="center" />
+        <el-table-column label="操作" width="220" fixed="right" align="center">
+          <template #default="scope">
+            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)">修改</el-button>
+            <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button link type="success" @click="goAttachments(scope.row)">附件</el-button>
+          </template>
+        </el-table-column>
       </el-table>
 
       <div class="pagination-container">
@@ -43,15 +50,15 @@
       </div>
     </el-card>
 
-    <el-dialog v-model="dialogVisible" title="新增使用记录" width="600px" append-to-body>
+    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="600px" append-to-body>
       <el-form ref="usageFormRef" :model="usageForm" :rules="usageRules" label-width="100px">
         <el-form-item label="地块" prop="plotId">
-          <el-select v-model="usageForm.plotId" placeholder="请选择地块" style="width: 100%">
+          <el-select v-model="usageForm.plotId" placeholder="请选择地块" style="width: 100%" filterable>
             <el-option v-for="item in plotOptions" :key="item.plotId" :label="item.plotName" :value="item.plotId" />
           </el-select>
         </el-form-item>
         <el-form-item label="作物" prop="cropId">
-          <el-select v-model="usageForm.cropId" placeholder="请选择作物" style="width: 100%">
+          <el-select v-model="usageForm.cropId" placeholder="请选择作物" style="width: 100%" filterable>
             <el-option v-for="item in cropOptions" :key="item.cropId" :label="item.cropName" :value="item.cropId" />
           </el-select>
         </el-form-item>
@@ -66,7 +73,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="投入品" prop="inventoryId">
-          <el-select v-model="usageForm.inventoryId" placeholder="请选择投入品" style="width: 100%">
+          <el-select v-model="usageForm.inventoryId" placeholder="请选择投入品" style="width: 100%" filterable>
             <el-option v-for="item in inventoryOptions" :key="item.inventoryId" :label="`${item.catalogName} - ${item.batchNo}`" :value="item.inventoryId" />
           </el-select>
         </el-form-item>
@@ -95,12 +102,16 @@
 
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
-import { ElMessage } from 'element-plus'
-import { listUsageRecord, addUsageRecord, listInventory } from '@/api/input'
+import { useRouter } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { listUsageRecord, addUsageRecord, getUsageRecord, updateUsageRecord, delUsageRecord, listInventory } from '@/api/input'
 import { listPlot, listCrop } from '@/api/base'
 import { listPlan } from '@/api/plant'
 import { listTask } from '@/api/task'
+import { useUserStore } from '@/store/user'
 
+const router = useRouter()
+const userStore = useUserStore()
 const loading = ref(false)
 const total = ref(0)
 const usageList = ref<any[]>([])
@@ -121,15 +132,20 @@ const queryParams = reactive({
 })
 
 const dialogVisible = ref(false)
+const dialogTitle = ref('新增使用记录')
+const isEdit = ref(false)
 const usageFormRef = ref()
 const usageForm = reactive({
+  usageId: undefined as number | undefined,
   plotId: undefined as number | undefined,
   cropId: undefined as number | undefined,
   planId: undefined as number | undefined,
   taskId: undefined as number | undefined,
   inventoryId: undefined as number | undefined,
   usageQuantity: 0,
-  usageTime: ''
+  usageTime: '',
+  operatorId: undefined as number | undefined,
+  operatorName: ''
 })
 
 const usageRules = {
@@ -144,8 +160,8 @@ const usageRules = {
 const getList = () => {
   loading.value = true
   listUsageRecord({ ...searchForm, ...queryParams }).then((res: any) => {
-    usageList.value = Array.isArray(res) ? res : []
-    total.value = usageList.value.length
+    usageList.value = Array.isArray(res.rows) ? res.rows : []
+    total.value = Number(res.total || 0)
     loading.value = false
   }).catch(() => {
     loading.value = false
@@ -154,19 +170,19 @@ const getList = () => {
 
 const getOptions = () => {
   listPlot({ pageNum: 1, pageSize: 100 }).then((res: any) => {
-    plotOptions.value = Array.isArray(res) ? res : []
+    plotOptions.value = Array.isArray(res.rows) ? res.rows : []
   })
-  listCrop({ pageNum: 1, pageSize: 100 }).then((res: any) => {
-    cropOptions.value = Array.isArray(res) ? res : []
+  listCrop({ cropType: '0', pageNum: 1, pageSize: 100 }).then((res: any) => {
+    cropOptions.value = Array.isArray(res.rows) ? res.rows : []
   })
   listPlan({ pageNum: 1, pageSize: 200 }).then((res: any) => {
-    planOptions.value = Array.isArray(res) ? res : []
+    planOptions.value = Array.isArray(res.rows) ? res.rows : []
   })
   listTask({ pageNum: 1, pageSize: 200 }).then((res: any) => {
-    taskOptions.value = Array.isArray(res) ? res : []
+    taskOptions.value = Array.isArray(res?.rows) ? res.rows : (Array.isArray(res) ? res : [])
   })
   listInventory({ pageNum: 1, pageSize: 100 }).then((res: any) => {
-    inventoryOptions.value = Array.isArray(res) ? res : []
+    inventoryOptions.value = Array.isArray(res.rows) ? res.rows : []
   })
 }
 
@@ -182,23 +198,71 @@ const resetSearch = () => {
 }
 
 const handleAdd = () => {
+  isEdit.value = false
+  dialogTitle.value = '新增使用记录'
+  resetForm()
+  dialogVisible.value = true
+}
+
+const handleEdit = (row: any) => {
+  isEdit.value = true
+  dialogTitle.value = '修改使用记录'
+  resetForm()
+  getUsageRecord(row.usageId).then((res: any) => {
+    Object.assign(usageForm, res || row)
+    dialogVisible.value = true
+  }).catch(() => {
+    Object.assign(usageForm, row)
+    dialogVisible.value = true
+  })
+}
+
+const handleDelete = (row: any) => {
+  ElMessageBox.confirm('确定删除该使用记录吗？删除后会同步回补库存数量。', '提示', {
+    type: 'warning'
+  }).then(() => {
+    delUsageRecord(row.usageId).then(() => {
+      ElMessage.success('删除成功')
+      getList()
+      getOptions()
+    })
+  })
+}
+
+const resetForm = () => {
   Object.assign(usageForm, {
+    usageId: undefined,
     plotId: undefined,
     cropId: undefined,
     planId: undefined,
     taskId: undefined,
     inventoryId: undefined,
     usageQuantity: 0,
-    usageTime: ''
+    usageTime: '',
+    operatorId: userStore.userId || undefined,
+    operatorName: userStore.name || ''
   })
-  dialogVisible.value = true
+  usageFormRef.value?.clearValidate()
 }
 
 const submitForm = () => {
   usageFormRef.value.validate((valid: boolean) => {
     if (valid) {
-      addUsageRecord(usageForm).then(() => {
-        ElMessage.success('新增成功')
+      const payload = {
+        usageId: usageForm.usageId,
+        plotId: usageForm.plotId,
+        cropId: usageForm.cropId,
+        planId: usageForm.planId,
+        taskId: usageForm.taskId,
+        inventoryId: usageForm.inventoryId,
+        usageQuantity: usageForm.usageQuantity,
+        usageTime: usageForm.usageTime,
+        operatorId: usageForm.operatorId,
+        operatorName: usageForm.operatorName
+      }
+      const request = isEdit.value ? updateUsageRecord(payload) : addUsageRecord(payload)
+      request.then(() => {
+        ElMessage.success(isEdit.value ? '修改成功' : '新增成功')
         dialogVisible.value = false
         getList()
       })
@@ -206,8 +270,16 @@ const submitForm = () => {
   })
 }
 
+const goAttachments = (row: any) => {
+  router.push({
+    path: '/process/attachments',
+    query: { bizType: 'input_usage', bizId: String(row.usageId) }
+  })
+}
+
 const handleSizeChange = (val: number) => {
   queryParams.pageSize = val
+  queryParams.pageNum = 1
   getList()
 }
 

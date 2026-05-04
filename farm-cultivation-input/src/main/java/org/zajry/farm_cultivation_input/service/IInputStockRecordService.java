@@ -9,5 +9,8 @@ import java.util.List;
 public interface IInputStockRecordService {
     InputStockRecord selectStockRecordById(Long recordId);
     List<InputStockRecord> selectStockRecordList(InputStockRecord stockRecord);
+    long countStockRecordList(InputStockRecord stockRecord);
     int insertStockRecord(InputStockRecord stockRecord);
+    int updateStockRecord(InputStockRecord stockRecord);
+    int deleteStockRecordById(Long recordId);
 }

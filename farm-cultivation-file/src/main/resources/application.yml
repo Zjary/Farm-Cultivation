@@ -1,0 +1,15 @@
+# server:
+#   port: 8097
+
+# spring:
+#   datasource:
+#     driver-class-name: com.mysql.cj.jdbc.Driver
+#     url: jdbc:mysql://localhost:3306/farm_file?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=Asia/Shanghai
+#     username: root
+#     password: 123123
+
+# mybatis:
+#   mapper-locations: classpath:mapper/*.xml
+#   type-aliases-package: org.zajry.farm_cultivation_file.domain
+#   configuration:
+#     map-underscore-to-camel-case: true

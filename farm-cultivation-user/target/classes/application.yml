@@ -1,0 +1,9 @@
+# 推荐：与网关 Path=/user/** 一致，配置 context-path=/user，此时菜单接口在容器内路径为 /menu/**。
+# 若 Nacos 未带 context-path：SysMenuController 已双映射 /menu 与 /user/menu，仍可直接匹配 /user/menu/**。
+server:
+  servlet:
+    context-path: /user
+
+spring:
+  application:
+    name: farm-cultivation-user

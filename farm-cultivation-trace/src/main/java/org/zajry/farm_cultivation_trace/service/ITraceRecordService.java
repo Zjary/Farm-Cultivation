@@ -1,6 +1,7 @@
 package org.zajry.farm_cultivation_trace.service;
 
 import org.zajry.farm_cultivation_trace.domain.TraceRecord;
+import org.zajry.farm_cultivation_trace.domain.TraceGenerateResult;
 import java.util.List;
 
 /**
@@ -17,5 +18,5 @@ public interface ITraceRecordService {
     /**
      * 生成溯源数据
      */
-    String generateTraceData(Long planId);
+    TraceGenerateResult generateTraceData(Long planId);
 }

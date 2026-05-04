@@ -1,0 +1,5 @@
+org\zajry\example\client\TaskExecutionClient.class
+org\zajry\example\client\BaseEmployeeClient.class
+org\zajry\example\client\TaskInspectionClient.class
+org\zajry\example\client\FileRecordClient.class
+org\zajry\example\client\TaskAnomalyClient.class

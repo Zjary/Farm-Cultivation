@@ -37,9 +37,9 @@ import { reactive } from 'vue'
 import { ElMessage } from 'element-plus'
 
 const settingsForm = reactive({
-  systemName: '农业种植溯源系统',
+  systemName: '基于Spring Cloud的农场耕种作业管理系统',
   logoUrl: '/vite.svg',
-  copyright: 'Copyright © 2024 农业种植溯源系统. All Rights Reserved.',
+  copyright: 'Copyright © 2026 基于Spring Cloud的农场耕种作业管理系统. All Rights Reserved.',
   captchaEnabled: true,
   registerEnabled: false,
   tokenExpire: 720,
@@ -52,9 +52,9 @@ const handleSave = () => {
 
 const resetForm = () => {
   Object.assign(settingsForm, {
-    systemName: '农业种植溯源系统',
+    systemName: '基于Spring Cloud的农场耕种作业管理系统',
     logoUrl: '/vite.svg',
-    copyright: 'Copyright © 2024 农业种植溯源系统. All Rights Reserved.',
+    copyright: 'Copyright © 2026 基于Spring Cloud的农场耕种作业管理系统. All Rights Reserved.',
     captchaEnabled: true,
     registerEnabled: false,
     tokenExpire: 720,

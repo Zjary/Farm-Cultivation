@@ -18,6 +18,7 @@ public interface BasePlotMapper {
      * 查询地块信息列表
      */
     List<BasePlot> selectBasePlotList(BasePlot basePlot);
+    long countBasePlotList(BasePlot basePlot);
 
     /**
      * 新增地块信息

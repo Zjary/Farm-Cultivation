@@ -24,6 +24,11 @@ public class BaseEmployeeServiceImpl implements IBaseEmployeeService {
     }
 
     @Override
+    public long countBaseEmployeeList(BaseEmployee employee) {
+        return baseEmployeeMapper.countBaseEmployeeList(employee);
+    }
+
+    @Override
     public BaseEmployee selectBaseEmployeeById(Long employeeId) {
         return baseEmployeeMapper.selectBaseEmployeeById(employeeId);
     }

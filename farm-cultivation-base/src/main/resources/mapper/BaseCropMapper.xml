@@ -9,6 +9,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="cropName"    column="crop_name"    />
         <result property="variety"    column="variety"    />
         <result property="growthCycle"    column="growth_cycle"    />
+        <result property="cropType"    column="crop_type"    />
+        <result property="seedBatchNo"    column="seed_batch_no"    />
+        <result property="supplierName"    column="supplier_name"    />
+        <result property="sourceType"    column="source_type"    />
+        <result property="purchaseDate"    column="purchase_date"    />
+        <result property="purchaseQuantity"    column="purchase_quantity"    />
+        <result property="unit"    column="unit"    />
+        <result property="certificateNo"    column="certificate_no"    />
+        <result property="quarantineNo"    column="quarantine_no"    />
         <result property="suitableCondition"    column="suitable_condition"    />
         <result property="technicalPoints"    column="technical_points"    />
         <result property="status"    column="status"    />
@@ -21,17 +30,33 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectBaseCropVo">
-        select crop_id, crop_name, variety, growth_cycle, suitable_condition, technical_points, status, del_flag, create_by, create_time, update_by, update_time, remark from base_crop
+        select crop_id, crop_name, variety, growth_cycle, crop_type, seed_batch_no, supplier_name, source_type, purchase_date, purchase_quantity, unit, certificate_no, quarantine_no, suitable_condition, technical_points, status, del_flag, create_by, create_time, update_by, update_time, remark from base_crop
+    </sql>
+
+    <sql id="baseCropWhere">
+        <where>
+            <if test="cropName != null  and cropName != ''"> and crop_name like concat('%', #{cropName}, '%')</if>
+            <if test="variety != null  and variety != ''"> and variety like concat('%', #{variety}, '%')</if>
+            <if test="cropType != null  and cropType != ''"> and crop_type = #{cropType}</if>
+            <if test="seedBatchNo != null  and seedBatchNo != ''"> and seed_batch_no like concat('%', #{seedBatchNo}, '%')</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            and del_flag = '0'
+        </where>
     </sql>
 
     <select id="selectBaseCropList" parameterType="org.zajry.farm_cultivation_common.domain.base.BaseCrop" resultMap="BaseCropResult">
         <include refid="selectBaseCropVo"/>
-        <where>  
-            <if test="cropName != null  and cropName != ''"> and crop_name like concat('%', #{cropName}, '%')</if>
-            <if test="variety != null  and variety != ''"> and variety like concat('%', #{variety}, '%')</if>
-            <if test="status != null  and status != ''"> and status = #{status}</if>
-            and del_flag = '0'
-        </where>
+        <include refid="baseCropWhere"/>
+        order by crop_id desc
+        <if test="pageNum != null and pageSize != null">
+            <bind name="offset" value="(pageNum - 1) * pageSize"/>
+            limit #{pageSize} offset #{offset}
+        </if>
+    </select>
+
+    <select id="countBaseCropList" parameterType="org.zajry.farm_cultivation_common.domain.base.BaseCrop" resultType="long">
+        select count(1) from base_crop
+        <include refid="baseCropWhere"/>
     </select>
     
     <select id="selectBaseCropById" parameterType="Long" resultMap="BaseCropResult">
@@ -45,6 +70,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="cropName != null and cropName != ''">crop_name,</if>
             <if test="variety != null">variety,</if>
             <if test="growthCycle != null">growth_cycle,</if>
+            <if test="cropType != null">crop_type,</if>
+            <if test="seedBatchNo != null">seed_batch_no,</if>
+            <if test="supplierName != null">supplier_name,</if>
+            <if test="sourceType != null">source_type,</if>
+            <if test="purchaseDate != null">purchase_date,</if>
+            <if test="purchaseQuantity != null">purchase_quantity,</if>
+            <if test="unit != null">unit,</if>
+            <if test="certificateNo != null">certificate_no,</if>
+            <if test="quarantineNo != null">quarantine_no,</if>
             <if test="suitableCondition != null">suitable_condition,</if>
             <if test="technicalPoints != null">technical_points,</if>
             <if test="status != null">status,</if>
@@ -59,6 +93,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="cropName != null and cropName != ''">#{cropName},</if>
             <if test="variety != null">#{variety},</if>
             <if test="growthCycle != null">#{growthCycle},</if>
+            <if test="cropType != null">#{cropType},</if>
+            <if test="seedBatchNo != null">#{seedBatchNo},</if>
+            <if test="supplierName != null">#{supplierName},</if>
+            <if test="sourceType != null">#{sourceType},</if>
+            <if test="purchaseDate != null">#{purchaseDate},</if>
+            <if test="purchaseQuantity != null">#{purchaseQuantity},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="certificateNo != null">#{certificateNo},</if>
+            <if test="quarantineNo != null">#{quarantineNo},</if>
             <if test="suitableCondition != null">#{suitableCondition},</if>
             <if test="technicalPoints != null">#{technicalPoints},</if>
             <if test="status != null">#{status},</if>
@@ -77,6 +120,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="cropName != null and cropName != ''">crop_name = #{cropName},</if>
             <if test="variety != null">variety = #{variety},</if>
             <if test="growthCycle != null">growth_cycle = #{growthCycle},</if>
+            <if test="cropType != null">crop_type = #{cropType},</if>
+            <if test="seedBatchNo != null">seed_batch_no = #{seedBatchNo},</if>
+            <if test="supplierName != null">supplier_name = #{supplierName},</if>
+            <if test="sourceType != null">source_type = #{sourceType},</if>
+            <if test="purchaseDate != null">purchase_date = #{purchaseDate},</if>
+            <if test="purchaseQuantity != null">purchase_quantity = #{purchaseQuantity},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="certificateNo != null">certificate_no = #{certificateNo},</if>
+            <if test="quarantineNo != null">quarantine_no = #{quarantineNo},</if>
             <if test="suitableCondition != null">suitable_condition = #{suitableCondition},</if>
             <if test="technicalPoints != null">technical_points = #{technicalPoints},</if>
             <if test="status != null">status = #{status},</if>

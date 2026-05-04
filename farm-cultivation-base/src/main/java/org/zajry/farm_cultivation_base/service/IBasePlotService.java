@@ -9,6 +9,7 @@ import java.util.List;
 public interface IBasePlotService {
     BasePlot selectBasePlotById(Long plotId);
     List<BasePlot> selectBasePlotList(BasePlot basePlot);
+    long countBasePlotList(BasePlot basePlot);
     int insertBasePlot(BasePlot basePlot);
     int updateBasePlot(BasePlot basePlot);
     int deleteBasePlotById(Long plotId);

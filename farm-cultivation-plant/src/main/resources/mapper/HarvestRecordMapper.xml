@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.zajry.farm_cultivation_plant.mapper.HarvestRecordMapper">
+
+    <resultMap type="org.zajry.farm_cultivation_plant.domain.HarvestRecord" id="HarvestRecordResult">
+        <result property="harvestId" column="harvest_id"/>
+        <result property="harvestNo" column="harvest_no"/>
+        <result property="planId" column="plan_id"/>
+        <result property="planName" column="plan_name"/>
+        <result property="plotId" column="plot_id"/>
+        <result property="plotName" column="plot_name"/>
+        <result property="cropId" column="crop_id"/>
+        <result property="cropName" column="crop_name"/>
+        <result property="seedCropId" column="seed_crop_id"/>
+        <result property="seedCropName" column="seed_crop_name"/>
+        <result property="seedBatchNo" column="seed_batch_no"/>
+        <result property="harvestDate" column="harvest_date"/>
+        <result property="harvesterId" column="harvester_id"/>
+        <result property="harvesterName" column="harvester_name"/>
+        <result property="harvestQuantity" column="harvest_quantity"/>
+        <result property="unit" column="unit"/>
+        <result property="batchNo" column="batch_no"/>
+        <result property="qualityStatus" column="quality_status"/>
+        <result property="status" column="status"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="remark" column="remark"/>
+    </resultMap>
+
+    <sql id="selectHarvestRecordVo">
+        select
+            h.harvest_id,
+            h.harvest_no,
+            h.plan_id,
+            p.plan_name,
+            h.plot_id,
+            concat(ifnull(bp.plot_no, ''), ' ', ifnull(bp.location, '')) as plot_name,
+            h.crop_id,
+            bc.crop_name,
+            h.seed_crop_id,
+            sbc.crop_name as seed_crop_name,
+            sbc.seed_batch_no,
+            h.harvest_date,
+            h.harvester_id,
+            h.harvester_name,
+            h.harvest_quantity,
+            h.unit,
+            h.batch_no,
+            h.quality_status,
+            h.status,
+            h.del_flag,
+            h.create_by,
+            h.create_time,
+            h.update_by,
+            h.update_time,
+            h.remark
+        from harvest_record h
+        left join plant_plan p on h.plan_id = p.plan_id
+        left join farm_base.base_plot bp on h.plot_id = bp.plot_id
+        left join farm_base.base_crop bc on h.crop_id = bc.crop_id
+        left join farm_base.base_crop sbc on h.seed_crop_id = sbc.crop_id
+    </sql>
+
+    <sql id="harvestWhere">
+        <where>
+            <if test="harvestNo != null and harvestNo != ''">and h.harvest_no like concat('%', #{harvestNo}, '%')</if>
+            <if test="planId != null">and h.plan_id = #{planId}</if>
+            <if test="planName != null and planName != ''">and p.plan_name like concat('%', #{planName}, '%')</if>
+            <if test="status != null and status != ''">and h.status = #{status}</if>
+            and h.del_flag = '0'
+        </where>
+    </sql>
+
+    <select id="selectHarvestRecordList" parameterType="org.zajry.farm_cultivation_plant.domain.HarvestRecord" resultMap="HarvestRecordResult">
+        <include refid="selectHarvestRecordVo"/>
+        <include refid="harvestWhere"/>
+        order by h.create_time desc, h.harvest_id desc
+        <if test="pageNum != null and pageSize != null">
+            <bind name="offset" value="(pageNum - 1) * pageSize"/>
+            limit #{pageSize} offset #{offset}
+        </if>
+    </select>
+
+    <select id="countHarvestRecordList" parameterType="org.zajry.farm_cultivation_plant.domain.HarvestRecord" resultType="long">
+        select count(1)
+        from harvest_record h
+        left join plant_plan p on h.plan_id = p.plan_id
+        <include refid="harvestWhere"/>
+    </select>
+
+    <select id="selectHarvestRecordById" parameterType="Long" resultMap="HarvestRecordResult">
+        <include refid="selectHarvestRecordVo"/>
+        where h.harvest_id = #{harvestId} and h.del_flag = '0'
+    </select>
+
+    <insert id="insertHarvestRecord" parameterType="org.zajry.farm_cultivation_plant.domain.HarvestRecord" useGeneratedKeys="true" keyProperty="harvestId">
+        insert into harvest_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="harvestNo != null and harvestNo != ''">harvest_no,</if>
+            <if test="planId != null">plan_id,</if>
+            <if test="plotId != null">plot_id,</if>
+            <if test="cropId != null">crop_id,</if>
+            <if test="seedCropId != null">seed_crop_id,</if>
+            <if test="harvestDate != null">harvest_date,</if>
+            <if test="harvesterId != null">harvester_id,</if>
+            <if test="harvesterName != null and harvesterName != ''">harvester_name,</if>
+            <if test="harvestQuantity != null">harvest_quantity,</if>
+            <if test="unit != null and unit != ''">unit,</if>
+            <if test="batchNo != null and batchNo != ''">batch_no,</if>
+            <if test="qualityStatus != null and qualityStatus != ''">quality_status,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="delFlag != null and delFlag != ''">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="harvestNo != null and harvestNo != ''">#{harvestNo},</if>
+            <if test="planId != null">#{planId},</if>
+            <if test="plotId != null">#{plotId},</if>
+            <if test="cropId != null">#{cropId},</if>
+            <if test="seedCropId != null">#{seedCropId},</if>
+            <if test="harvestDate != null">#{harvestDate},</if>
+            <if test="harvesterId != null">#{harvesterId},</if>
+            <if test="harvesterName != null and harvesterName != ''">#{harvesterName},</if>
+            <if test="harvestQuantity != null">#{harvestQuantity},</if>
+            <if test="unit != null and unit != ''">#{unit},</if>
+            <if test="batchNo != null and batchNo != ''">#{batchNo},</if>
+            <if test="qualityStatus != null and qualityStatus != ''">#{qualityStatus},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateHarvestRecord" parameterType="org.zajry.farm_cultivation_plant.domain.HarvestRecord">
+        update harvest_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="harvestNo != null and harvestNo != ''">harvest_no = #{harvestNo},</if>
+            <if test="planId != null">plan_id = #{planId},</if>
+            <if test="plotId != null">plot_id = #{plotId},</if>
+            <if test="cropId != null">crop_id = #{cropId},</if>
+            <if test="seedCropId != null">seed_crop_id = #{seedCropId},</if>
+            <if test="harvestDate != null">harvest_date = #{harvestDate},</if>
+            <if test="harvesterId != null">harvester_id = #{harvesterId},</if>
+            <if test="harvesterName != null and harvesterName != ''">harvester_name = #{harvesterName},</if>
+            <if test="harvestQuantity != null">harvest_quantity = #{harvestQuantity},</if>
+            <if test="unit != null and unit != ''">unit = #{unit},</if>
+            <if test="batchNo != null and batchNo != ''">batch_no = #{batchNo},</if>
+            <if test="qualityStatus != null">quality_status = #{qualityStatus},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where harvest_id = #{harvestId}
+    </update>
+
+    <delete id="deleteHarvestRecordById" parameterType="Long">
+        update harvest_record set del_flag = '2' where harvest_id = #{harvestId}
+    </delete>
+</mapper>

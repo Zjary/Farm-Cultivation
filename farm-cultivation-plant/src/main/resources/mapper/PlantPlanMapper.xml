@@ -12,6 +12,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="season"    column="season"    />
         <result property="plotId"    column="plot_id"    />
         <result property="cropId"    column="crop_id"    />
+        <result property="seedCropId"    column="seed_crop_id"    />
         <result property="expectedArea"    column="expected_area"    />
         <result property="expectedYield"    column="expected_yield"    />
         <result property="startTime"    column="start_time"    />
@@ -26,20 +27,35 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectPlantPlanVo">
-        select plan_id, plan_no, plan_name, year, season, plot_id, crop_id, expected_area, expected_yield, start_time, end_time, status, del_flag, create_by, create_time, update_by, update_time, remark from plant_plan
+        select plan_id, plan_no, plan_name, year, season, plot_id, crop_id, seed_crop_id, expected_area, expected_yield, start_time, end_time, status, del_flag, create_by, create_time, update_by, update_time, remark from plant_plan
     </sql>
 
-    <select id="selectPlantPlanList" parameterType="org.zajry.farm_cultivation_common.domain.plant.PlantPlan" resultMap="PlantPlanResult">
-        <include refid="selectPlantPlanVo"/>
-        <where>  
+    <sql id="plantPlanWhere">
+        <where>
             <if test="planNo != null  and planNo != ''"> and plan_no like concat('%', #{planNo}, '%')</if>
             <if test="planName != null  and planName != ''"> and plan_name like concat('%', #{planName}, '%')</if>
             <if test="year != null "> and year = #{year}</if>
             <if test="plotId != null "> and plot_id = #{plotId}</if>
             <if test="cropId != null "> and crop_id = #{cropId}</if>
+            <if test="seedCropId != null "> and seed_crop_id = #{seedCropId}</if>
             <if test="status != null  and status != ''"> and status = #{status}</if>
             and del_flag = '0'
         </where>
+    </sql>
+
+    <select id="selectPlantPlanList" parameterType="org.zajry.farm_cultivation_common.domain.plant.PlantPlan" resultMap="PlantPlanResult">
+        <include refid="selectPlantPlanVo"/>
+        <include refid="plantPlanWhere"/>
+        order by create_time desc, plan_id desc
+        <if test="pageNum != null and pageSize != null">
+            <bind name="offset" value="(pageNum - 1) * pageSize"/>
+            limit #{pageSize} offset #{offset}
+        </if>
+    </select>
+
+    <select id="countPlantPlanList" parameterType="org.zajry.farm_cultivation_common.domain.plant.PlantPlan" resultType="long">
+        select count(1) from plant_plan
+        <include refid="plantPlanWhere"/>
     </select>
     
     <select id="selectPlantPlanById" parameterType="Long" resultMap="PlantPlanResult">
@@ -56,6 +72,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="season != null">season,</if>
             <if test="plotId != null">plot_id,</if>
             <if test="cropId != null">crop_id,</if>
+            <if test="seedCropId != null">seed_crop_id,</if>
             <if test="expectedArea != null">expected_area,</if>
             <if test="expectedYield != null">expected_yield,</if>
             <if test="startTime != null">start_time,</if>
@@ -75,6 +92,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="season != null">#{season},</if>
             <if test="plotId != null">#{plotId},</if>
             <if test="cropId != null">#{cropId},</if>
+            <if test="seedCropId != null">#{seedCropId},</if>
             <if test="expectedArea != null">#{expectedArea},</if>
             <if test="expectedYield != null">#{expectedYield},</if>
             <if test="startTime != null">#{startTime},</if>
@@ -98,6 +116,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="season != null">season = #{season},</if>
             <if test="plotId != null">plot_id = #{plotId},</if>
             <if test="cropId != null">crop_id = #{cropId},</if>
+            <if test="seedCropId != null">seed_crop_id = #{seedCropId},</if>
             <if test="expectedArea != null">expected_area = #{expectedArea},</if>
             <if test="expectedYield != null">expected_yield = #{expectedYield},</if>
             <if test="startTime != null">start_time = #{startTime},</if>

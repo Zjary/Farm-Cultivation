@@ -18,6 +18,7 @@ public interface BaseCropMapper {
      * 查询作物品种列表
      */
     List<BaseCrop> selectBaseCropList(BaseCrop baseCrop);
+    long countBaseCropList(BaseCrop baseCrop);
 
     /**
      * 新增作物品种

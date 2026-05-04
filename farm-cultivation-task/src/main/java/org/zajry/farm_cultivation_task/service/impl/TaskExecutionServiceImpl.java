@@ -34,4 +34,9 @@ public class TaskExecutionServiceImpl implements ITaskExecutionService {
     public int updateTaskExecution(TaskExecution taskExecution) {
         return taskExecutionMapper.updateTaskExecution(taskExecution);
     }
+
+    @Override
+    public int deleteTaskExecutionById(Long executionId) {
+        return taskExecutionMapper.deleteTaskExecutionById(executionId);
+    }
 }

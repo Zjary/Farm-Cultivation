@@ -23,4 +23,6 @@ public class BaseEmployee implements Serializable {
     private Date createTime;
     private String updateBy;
     private Date updateTime;
+    private Integer pageNum;
+    private Integer pageSize;
 }

@@ -48,8 +48,10 @@ public class SysUserServiceImpl implements ISysUserService {
     @Override
     @Transactional
     public int updateUser(SysUser user) {
-        userRoleMapper.deleteUserRoleByUserId(user.getUserId());
-        insertUserRole(user);
+        if (user.getRoleIds() != null) {
+            userRoleMapper.deleteUserRoleByUserId(user.getUserId());
+            insertUserRole(user);
+        }
         return userMapper.updateUser(user);
     }
 

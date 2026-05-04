@@ -1,0 +1,13 @@
+package org.zajry.example.client;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.zajry.farm_cultivation_common.domain.Result;
+import org.zajry.farm_cultivation_common.domain.base.BasePlot;
+
+@FeignClient(name = "farm-cultivation-base", contextId = "basePlotClient", path = "/base")
+public interface BasePlotClient {
+    @GetMapping("/plot/{plotId}")
+    Result<BasePlot> getInfo(@PathVariable("plotId") Long plotId);
+}

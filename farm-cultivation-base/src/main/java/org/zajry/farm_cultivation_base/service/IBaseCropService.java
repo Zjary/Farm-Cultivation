@@ -9,6 +9,7 @@ import java.util.List;
 public interface IBaseCropService {
     BaseCrop selectBaseCropById(Long cropId);
     List<BaseCrop> selectBaseCropList(BaseCrop baseCrop);
+    long countBaseCropList(BaseCrop baseCrop);
     int insertBaseCrop(BaseCrop baseCrop);
     int updateBaseCrop(BaseCrop baseCrop);
     int deleteBaseCropById(Long cropId);

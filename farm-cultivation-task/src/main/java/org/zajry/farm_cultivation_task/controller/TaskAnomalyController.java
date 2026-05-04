@@ -35,4 +35,9 @@ public class TaskAnomalyController {
     public Result<Integer> edit(@RequestBody TaskAnomaly taskAnomaly) {
         return Result.success(taskAnomalyService.updateTaskAnomaly(taskAnomaly));
     }
+
+    @DeleteMapping("/{anomalyId}")
+    public Result<Integer> remove(@PathVariable("anomalyId") Long anomalyId) {
+        return Result.success(taskAnomalyService.deleteTaskAnomalyById(anomalyId));
+    }
 }

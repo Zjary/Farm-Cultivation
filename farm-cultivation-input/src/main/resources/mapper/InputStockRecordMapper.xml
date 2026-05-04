@@ -16,22 +16,40 @@
         <result property="createTime"  column="create_time"  />
         <result property="remark"      column="remark"      />
         <result property="catalogName" column="catalog_name" />
+        <result property="unit"        column="unit"        />
     </resultMap>
 
     <sql id="selectInputStockRecordVo">
-        select r.record_id, r.inventory_id, r.type, r.quantity, r.operator_id, r.operator_name, r.purpose, r.task_id, r.create_time, r.remark, c.catalog_name
+        select r.record_id, r.inventory_id, r.type, r.quantity, r.operator_id, r.operator_name, r.purpose, r.task_id, r.create_time, r.remark, c.catalog_name, c.unit
         from input_stock_record r
         left join input_inventory i on r.inventory_id = i.inventory_id
         left join input_catalog c on i.catalog_id = c.catalog_id
     </sql>
 
-    <select id="selectStockRecordList" parameterType="org.zajry.farm_cultivation_input.domain.InputStockRecord" resultMap="InputStockRecordResult">
-        <include refid="selectInputStockRecordVo"/>
+    <sql id="stockRecordWhere">
         <where>
             <if test="inventoryId != null"> and r.inventory_id = #{inventoryId}</if>
             <if test="type != null and type != ''"> and r.type = #{type}</if>
+            <if test="catalogName != null and catalogName != ''"> and c.catalog_name like concat('%', #{catalogName}, '%')</if>
         </where>
-        order by r.create_time desc
+    </sql>
+
+    <select id="selectStockRecordList" parameterType="org.zajry.farm_cultivation_input.domain.InputStockRecord" resultMap="InputStockRecordResult">
+        <include refid="selectInputStockRecordVo"/>
+        <include refid="stockRecordWhere"/>
+        order by r.create_time desc, r.record_id desc
+        <if test="pageNum != null and pageSize != null">
+            <bind name="offset" value="(pageNum - 1) * pageSize"/>
+            limit #{pageSize} offset #{offset}
+        </if>
+    </select>
+
+    <select id="countStockRecordList" parameterType="org.zajry.farm_cultivation_input.domain.InputStockRecord" resultType="long">
+        select count(1)
+        from input_stock_record r
+        left join input_inventory i on r.inventory_id = i.inventory_id
+        left join input_catalog c on i.catalog_id = c.catalog_id
+        <include refid="stockRecordWhere"/>
     </select>
 
     <select id="selectStockRecordById" parameterType="Long" resultMap="InputStockRecordResult">
@@ -60,5 +78,24 @@
         sysdate()
         )
     </insert>
+
+    <update id="updateStockRecord" parameterType="org.zajry.farm_cultivation_input.domain.InputStockRecord">
+        update input_stock_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inventoryId != null">inventory_id = #{inventoryId},</if>
+            <if test="type != null and type != ''">type = #{type},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="operatorId != null">operator_id = #{operatorId},</if>
+            operator_name = #{operatorName},
+            purpose = #{purpose},
+            task_id = #{taskId},
+            remark = #{remark},
+        </trim>
+        where record_id = #{recordId}
+    </update>
+
+    <delete id="deleteStockRecordById" parameterType="Long">
+        delete from input_stock_record where record_id = #{recordId}
+    </delete>
 
 </mapper>

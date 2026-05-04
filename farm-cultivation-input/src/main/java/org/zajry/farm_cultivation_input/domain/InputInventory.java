@@ -19,10 +19,13 @@ public class InputInventory {
     private Date expiryDate;
     private Date createTime;
     private Date updateTime;
+    private Integer pageNum;
+    private Integer pageSize;
 
     // 冗余字段用于展示
     private String catalogName;
     private String supplierName;
+    private String unit;
 
     // 状态标志
     private Boolean isLowStock; // 是否低库存

@@ -1,0 +1,2 @@
+org\zajry\farm_cultivation_trace\domain\TraceGenerateResult.class
+org\zajry\farm_cultivation_trace\service\impl\TraceRecordServiceImpl$PdfPageState.class

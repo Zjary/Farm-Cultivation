@@ -1,6 +1,5 @@
 // 添加 process polyfill
 import process from 'process'
-window.process = process
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'

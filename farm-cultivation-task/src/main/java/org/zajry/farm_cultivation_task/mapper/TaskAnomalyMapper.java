@@ -13,4 +13,5 @@ public interface TaskAnomalyMapper {
     List<TaskAnomaly> selectTaskAnomalyList(TaskAnomaly taskAnomaly);
     int insertTaskAnomaly(TaskAnomaly taskAnomaly);
     int updateTaskAnomaly(TaskAnomaly taskAnomaly);
+    int deleteTaskAnomalyById(Long anomalyId);
 }

@@ -16,12 +16,18 @@ export default (app: App) => {
   })
 }
 
-/**
- * 检查权限并控制元素显示
- * 已禁用权限检查，所有按钮都将显示
- */
 function checkPermission(el: HTMLElement, binding: DirectiveBinding) {
-  // 权限校验已禁用，所有元素都显示
-  console.log('权限校验已禁用，所有按钮都将显示')
-  return
+  const userStore = useUserStore()
+  const requiredPermissions = binding.value
+
+  if (!Array.isArray(requiredPermissions) || !requiredPermissions.length) {
+    return
+  }
+
+  const hasPermission = userStore.permissions.includes('*:*:*') ||
+    requiredPermissions.some(permission => userStore.permissions.includes(permission))
+
+  if (!hasPermission) {
+    el.parentNode?.removeChild(el)
+  }
 }

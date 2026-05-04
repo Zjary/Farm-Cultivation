@@ -16,22 +16,48 @@
         <result property="operatorId"     column="operator_id"     />
         <result property="operatorName"   column="operator_name"   />
         <result property="catalogName"    column="catalog_name"    />
+        <result property="plotName"       column="plot_name"       />
+        <result property="cropName"       column="crop_name"       />
+        <result property="unit"           column="unit"            />
     </resultMap>
 
     <sql id="selectInputUsageRecordVo">
-        select u.usage_id, u.inventory_id, u.plot_id, u.crop_id, u.plan_id, u.task_id, u.usage_quantity, u.usage_time, u.operator_id, u.operator_name, c.catalog_name
+        select u.usage_id, u.inventory_id, u.plot_id, u.crop_id, u.plan_id, u.task_id, u.usage_quantity, u.usage_time, u.operator_id, u.operator_name,
+               c.catalog_name, c.unit, p.location as plot_name, bc.crop_name
         from input_usage_record u
         left join input_inventory i on u.inventory_id = i.inventory_id
         left join input_catalog c on i.catalog_id = c.catalog_id
+        left join farm_base.base_plot p on u.plot_id = p.plot_id
+        left join farm_base.base_crop bc on u.crop_id = bc.crop_id
+    </sql>
+
+    <sql id="usageRecordWhere">
+        <where>
+            <if test="planId != null"> and u.plan_id = #{planId}</if>
+            <if test="taskId != null"> and u.task_id = #{taskId}</if>
+            <if test="catalogName != null and catalogName != ''"> and c.catalog_name like concat('%', #{catalogName}, '%')</if>
+            <if test="plotName != null and plotName != ''"> and p.location like concat('%', #{plotName}, '%')</if>
+        </where>
     </sql>
 
     <select id="selectUsageRecordList" parameterType="org.zajry.farm_cultivation_common.domain.input.InputUsageRecord" resultMap="InputUsageRecordResult">
         <include refid="selectInputUsageRecordVo"/>
-        <where>
-            <if test="planId != null"> and u.plan_id = #{planId}</if>
-            <if test="taskId != null"> and u.task_id = #{taskId}</if>
-        </where>
-        order by u.usage_time desc
+        <include refid="usageRecordWhere"/>
+        order by u.usage_time desc, u.usage_id desc
+        <if test="pageNum != null and pageSize != null">
+            <bind name="offset" value="(pageNum - 1) * pageSize"/>
+            limit #{pageSize} offset #{offset}
+        </if>
+    </select>
+
+    <select id="countUsageRecordList" parameterType="org.zajry.farm_cultivation_common.domain.input.InputUsageRecord" resultType="long">
+        select count(1)
+        from input_usage_record u
+        left join input_inventory i on u.inventory_id = i.inventory_id
+        left join input_catalog c on i.catalog_id = c.catalog_id
+        left join farm_base.base_plot p on u.plot_id = p.plot_id
+        left join farm_base.base_crop bc on u.crop_id = bc.crop_id
+        <include refid="usageRecordWhere"/>
     </select>
 
     <select id="selectUsageRecordById" parameterType="Long" resultMap="InputUsageRecordResult">
@@ -59,8 +85,31 @@
         <if test="usageQuantity != null">#{usageQuantity},</if>
         <if test="operatorId != null">#{operatorId},</if>
         <if test="operatorName != null and operatorName != ''">#{operatorName},</if>
-        sysdate()
+        <choose>
+            <when test="usageTime != null">#{usageTime}</when>
+            <otherwise>sysdate()</otherwise>
+        </choose>
         )
     </insert>
+
+    <update id="updateUsageRecord" parameterType="org.zajry.farm_cultivation_common.domain.input.InputUsageRecord">
+        update input_usage_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inventoryId != null">inventory_id = #{inventoryId},</if>
+            <if test="plotId != null">plot_id = #{plotId},</if>
+            <if test="cropId != null">crop_id = #{cropId},</if>
+            <if test="planId != null">plan_id = #{planId},</if>
+            <if test="taskId != null">task_id = #{taskId},</if>
+            <if test="usageQuantity != null">usage_quantity = #{usageQuantity},</if>
+            <if test="usageTime != null">usage_time = #{usageTime},</if>
+            <if test="operatorId != null">operator_id = #{operatorId},</if>
+            <if test="operatorName != null">operator_name = #{operatorName},</if>
+        </trim>
+        where usage_id = #{usageId}
+    </update>
+
+    <delete id="deleteUsageRecordById" parameterType="Long">
+        delete from input_usage_record where usage_id = #{usageId}
+    </delete>
 
 </mapper>

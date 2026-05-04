@@ -1,0 +1,147 @@
+%% 图 4-x 数据库 E-R 图（Chen 表示法 · 优化版）
+%% 依据：sql/ 下 farm_* 各库建表脚本
+%% 优化点：① 属性合并为少量「组合属性」节点，减少连线扇出 ② 明显父子表用带基数直连边，菱形仅保留语义/多对多/跨域枢纽 ③ 子图内 direction LR 压缩纵向长度
+%% 跨库关联为逻辑外键；可按论文要求继续增删实体或恢复更多菱形。
+
+flowchart TB
+    %% ---------- 用户与权限 ----------
+    subgraph UG["用户与权限（farm_user）"]
+        direction LR
+        E_User[系统用户]
+        E_User --- Ua((用户名 / 密码 / 手机号))
+
+        E_Role[角色]
+        E_Role --- Ra((角色名称 / 权限字符))
+
+        R_UserRole{拥有角色}
+        E_User -->|n| R_UserRole
+        R_UserRole -->|m| E_Role
+    end
+
+    %% ---------- 基础数据 ----------
+    subgraph BG["基础数据（farm_base）"]
+        direction LR
+        E_Emp[员工]
+        E_Emp --- Ba((姓名 / 部门 / 职位))
+
+        R_UserEmp{账号映射}
+        E_User -->|1| R_UserEmp
+        R_UserEmp -->|1| E_Emp
+
+        E_Plot[地块]
+        E_Plot --- Pa((编号 / 面积 / 状态))
+
+        E_Crop[作物品种]
+        E_Crop --- Ca((作物名 / 品种 / 周期))
+    end
+
+    %% ---------- 种植与采收 ----------
+    subgraph PG["种植计划与采收（farm_plant）"]
+        direction TB
+        E_Plan[种植计划]
+        E_Plan --- Pla((编号 / 年度 / 状态))
+
+        subgraph PG_R[" "]
+            direction LR
+            R_PlotPlan{种植于}
+            R_CropPlan{选用作物}
+        end
+        E_Plot -->|1| R_PlotPlan
+        R_PlotPlan -->|n| E_Plan
+        E_Crop -->|1| R_CropPlan
+        R_CropPlan -->|n| E_Plan
+
+        E_Audit[计划审核]
+        E_Audit --- Aua((审核结果 / 意见))
+        E_Plan -->|1:n| E_Audit
+
+        E_Harvest[采收记录]
+        E_Harvest --- Ha((采收单号 / 数量))
+        E_Plan -->|1:n| E_Harvest
+    end
+
+    %% ---------- 任务协作 ----------
+    subgraph TG["任务协作（farm_task）"]
+        direction TB
+        E_Task[农事任务]
+        E_Task --- Ta((编号 / 类型 / 状态))
+        E_Plan -->|1:n| E_Task
+
+        E_Exec[任务执行反馈]
+        E_Exec --- Ea((执行内容 / 时间))
+        E_Task -->|1:n| E_Exec
+
+        E_Insp[任务验收]
+        E_Insp --- Ia((评分 / 意见))
+        E_Task -->|1:n| E_Insp
+
+        E_Anom[异常上报]
+        E_Anom --- Ana((类型 / 处理状态))
+        E_Task -->|0..n| E_Anom
+        E_Plot -->|1:n| E_Anom
+    end
+
+    %% ---------- 投入品 ----------
+    subgraph IG["投入品（farm_input）"]
+        direction TB
+        subgraph IG_R1[" "]
+            direction LR
+            E_Cat[投入品分类] --- Cta((分类名称))
+            E_Catalog[投入品目录] --- Cga((名称 / 规格))
+            E_Sup[供应商] --- Sa((名称 / 电话))
+        end
+        E_Cat -->|1:n| E_Catalog
+
+        E_Inv[投入品库存]
+        E_Inv --- Ina((批次号 / 数量))
+        E_Catalog -->|1:n| E_Inv
+        E_Sup -->|1:n| E_Inv
+
+        E_Stock[库存流水]
+        E_Stock --- Sta((出入库 / 数量))
+        E_Inv -->|1:n| E_Stock
+
+        E_Usage[投入品使用记录]
+        E_Usage --- Usa((用量 / 时间))
+        E_Inv -->|1:n| E_Usage
+        E_Plan -->|1:n| E_Usage
+        E_Task -->|1:n| E_Usage
+        E_Plot -->|1:n| E_Usage
+        E_Crop -->|1:n| E_Usage
+    end
+
+    %% ---------- 溯源 ----------
+    subgraph TRG["溯源（farm_trace）"]
+        direction LR
+        E_Trace[溯源档案]
+        E_Trace --- Tra((溯源编号 / 全链路数据))
+        E_Plan -->|1:n| E_Trace
+
+        E_Report[溯源报告]
+        E_Report --- Repa((报告名 / 地址))
+        E_Trace -->|1:n| E_Report
+    end
+
+    %% ---------- 文件 ----------
+    subgraph FG["文件（farm_file）"]
+        direction TB
+        E_File[附件文件]
+        E_File --- Fa((原始名 / 存储路径))
+        E_FileLink[文件业务关联]
+        E_FileLink --- Fla((业务类型 / 业务ID))
+        E_File -->|1:n| E_FileLink
+
+        E_BizStub((biz_type + biz_id<br/>挂接计划 / 任务 / 溯源等))
+        E_FileLink -.->|多业务 n:m| E_BizStub
+    end
+
+    %% 样式
+    classDef entity fill:#e8f4fc,stroke:#1565c0,stroke-width:1px;
+    classDef attr fill:#fff9e6,stroke:#f57f17,stroke-width:1px;
+    classDef rel fill:#fce4ec,stroke:#ad1457,stroke-width:1px;
+    classDef stub fill:#f3e5f5,stroke:#6a1b9a,stroke-dasharray:4 3;
+
+    class E_User,E_Role,E_Emp,E_Plot,E_Crop,E_Plan,E_Audit,E_Harvest,E_Task,E_Exec,E_Insp,E_Anom,E_Cat,E_Catalog,E_Sup,E_Inv,E_Stock,E_Usage,E_Trace,E_Report,E_File,E_FileLink entity;
+    class Ua,Ra,Ba,Pa,Ca,Pla,Aua,Ha,Ta,Ea,Ia,Ana,Cta,Cga,Sa,Ina,Sta,Usa,Tra,Repa,Fa,Fla attr;
+    class R_UserRole,R_UserEmp,R_PlotPlan,R_CropPlan rel;
+    class E_BizStub stub;

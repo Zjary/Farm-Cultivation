@@ -7,6 +7,7 @@
     <resultMap type="org.zajry.farm_cultivation_trace.domain.TraceReport" id="TraceReportResult">
         <result property="reportId"   column="report_id"   />
         <result property="traceId"    column="trace_id"    />
+        <result property="traceNo"    column="trace_no"    />
         <result property="reportName" column="report_name" />
         <result property="reportUrl"  column="report_url"  />
         <result property="createBy"   column="create_by"   />
@@ -14,19 +15,24 @@
     </resultMap>
 
     <sql id="selectTraceReportVo">
-        select report_id, trace_id, report_name, report_url, create_by, create_time from trace_report
+        select r.report_id, r.trace_id, tr.trace_no, r.report_name, r.report_url, r.create_by, r.create_time
+        from trace_report r
+        left join trace_record tr on r.trace_id = tr.trace_id
     </sql>
 
     <select id="selectTraceReportList" parameterType="org.zajry.farm_cultivation_trace.domain.TraceReport" resultMap="TraceReportResult">
         <include refid="selectTraceReportVo"/>
         <where>
-            <if test="traceId != null"> and trace_id = #{traceId}</if>
+            <if test="traceId != null"> and r.trace_id = #{traceId}</if>
+            <if test="traceNo != null and traceNo != ''"> and tr.trace_no like concat('%', #{traceNo}, '%')</if>
+            <if test="reportName != null and reportName != ''"> and r.report_name like concat('%', #{reportName}, '%')</if>
         </where>
+        order by r.create_time desc, r.report_id desc
     </select>
 
     <select id="selectTraceReportById" parameterType="Long" resultMap="TraceReportResult">
         <include refid="selectTraceReportVo"/>
-        where report_id = #{reportId}
+        where r.report_id = #{reportId}
     </select>
 
     <insert id="insertTraceReport" parameterType="org.zajry.farm_cultivation_trace.domain.TraceReport" useGeneratedKeys="true" keyProperty="reportId">
@@ -44,5 +50,20 @@
         sysdate()
         )
     </insert>
+
+    <update id="updateTraceReport" parameterType="org.zajry.farm_cultivation_trace.domain.TraceReport">
+        update trace_report
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="traceId != null">trace_id = #{traceId},</if>
+            <if test="reportName != null">report_name = #{reportName},</if>
+            <if test="reportUrl != null">report_url = #{reportUrl},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+        </trim>
+        where report_id = #{reportId}
+    </update>
+
+    <delete id="deleteTraceReportById" parameterType="Long">
+        delete from trace_report where report_id = #{reportId}
+    </delete>
 
 </mapper>

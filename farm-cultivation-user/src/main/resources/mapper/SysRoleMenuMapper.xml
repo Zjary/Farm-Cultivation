@@ -15,10 +15,10 @@
         </foreach>
     </delete>
 
-    <insert id="batchRoleMenu" parameterType="java.util.List">
+    <insert id="batchRoleMenu">
         insert into sys_role_menu(role_id, menu_id) values
-        <foreach item="item" collection="list" separator=",">
-            (#{item[0]}, #{item[1]})
+        <foreach item="menuId" collection="menuIds" separator=",">
+            (#{roleId}, #{menuId})
         </foreach>
     </insert>
 

@@ -30,6 +30,11 @@ public class BasePlotServiceImpl implements IBasePlotService {
     }
 
     @Override
+    public long countBasePlotList(BasePlot basePlot) {
+        return basePlotMapper.countBasePlotList(basePlot);
+    }
+
+    @Override
     public int insertBasePlot(BasePlot basePlot) {
         basePlot.setCreateTime(new Date());
         return basePlotMapper.insertBasePlot(basePlot);

@@ -6,7 +6,9 @@ import org.springframework.web.bind.annotation.*;
 import org.zajry.farm_cultivation_common.domain.base.BaseCrop;
 import org.zajry.farm_cultivation_base.service.IBaseCropService;
 import org.zajry.farm_cultivation_common.domain.Result;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 作物品种Controller
@@ -21,9 +23,16 @@ public class BaseCropController {
      * 查询作物品种列表
      */
     @GetMapping("/list")
-    public Result<List<BaseCrop>> list(BaseCrop baseCrop) {
+    public Result<Map<String, Object>> list(BaseCrop baseCrop) {
+        normalizePaging(baseCrop);
         List<BaseCrop> list = baseCropService.selectBaseCropList(baseCrop);
-        return Result.success(list);
+        long total = baseCropService.countBaseCropList(baseCrop);
+        Map<String, Object> data = new HashMap<>();
+        data.put("rows", list);
+        data.put("total", total);
+        data.put("pageNum", baseCrop.getPageNum());
+        data.put("pageSize", baseCrop.getPageSize());
+        return Result.success(data);
     }
 
     /**
@@ -60,5 +69,14 @@ public class BaseCropController {
             rows += baseCropService.deleteBaseCropById(cropId);
         }
         return Result.success(rows);
+    }
+
+    private void normalizePaging(BaseCrop baseCrop) {
+        if (baseCrop.getPageNum() == null || baseCrop.getPageNum() < 1) {
+            baseCrop.setPageNum(1);
+        }
+        if (baseCrop.getPageSize() == null || baseCrop.getPageSize() < 1) {
+            baseCrop.setPageSize(10);
+        }
     }
 }

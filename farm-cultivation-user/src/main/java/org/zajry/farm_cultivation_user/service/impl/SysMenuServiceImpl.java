@@ -140,7 +140,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
     public int assignMenusToUser(Long userId, Long[] menuIds) {
         List<Long> roleIds = userRoleMapper.selectRoleIdsByUserId(userId);
         if (roleIds == null || roleIds.isEmpty()) {
-            return 0;
+            return -1;
         }
         int n = 0;
         for (Long roleId : roleIds) {

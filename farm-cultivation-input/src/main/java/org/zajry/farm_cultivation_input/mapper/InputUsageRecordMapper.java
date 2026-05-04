@@ -11,5 +11,8 @@ import java.util.List;
 public interface InputUsageRecordMapper {
     InputUsageRecord selectUsageRecordById(Long usageId);
     List<InputUsageRecord> selectUsageRecordList(InputUsageRecord usageRecord);
+    long countUsageRecordList(InputUsageRecord usageRecord);
     int insertUsageRecord(InputUsageRecord usageRecord);
+    int updateUsageRecord(InputUsageRecord usageRecord);
+    int deleteUsageRecordById(Long usageId);
 }

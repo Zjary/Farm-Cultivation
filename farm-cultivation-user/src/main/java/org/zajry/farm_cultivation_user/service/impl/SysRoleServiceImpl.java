@@ -8,7 +8,6 @@ import org.zajry.farm_cultivation_user.domain.SysRole;
 import org.zajry.farm_cultivation_user.mapper.SysRoleMapper;
 import org.zajry.farm_cultivation_user.mapper.SysRoleMenuMapper;
 import org.zajry.farm_cultivation_user.service.ISysRoleService;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -69,14 +68,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
         
         // 2. 添加新的角色菜单关联
         if (menuIds != null && menuIds.length > 0) {
-            List<Long[]> roleMenuList = new ArrayList<>();
-            for (Long menuId : menuIds) {
-                Long[] roleMenu = new Long[2];
-                roleMenu[0] = roleId;
-                roleMenu[1] = menuId;
-                roleMenuList.add(roleMenu);
-            }
-            return roleMenuMapper.batchRoleMenu(roleMenuList);
+            return roleMenuMapper.batchRoleMenu(roleId, menuIds);
         }
         return 0;
     }

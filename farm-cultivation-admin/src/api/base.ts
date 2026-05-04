@@ -1,5 +1,41 @@
 import request from '@/utils/request'
 
+export function normalizePagedResult(res: any) {
+  if (Array.isArray(res)) {
+    return {
+      rows: res,
+      total: res.length,
+      pageNum: 1,
+      pageSize: res.length
+    }
+  }
+
+  if (res && Array.isArray(res.rows)) {
+    return {
+      rows: res.rows,
+      total: Number(res.total ?? res.rows.length),
+      pageNum: Number(res.pageNum ?? 1),
+      pageSize: Number(res.pageSize ?? res.rows.length)
+    }
+  }
+
+  if (res && Array.isArray(res.data)) {
+    return {
+      rows: res.data,
+      total: Number(res.total ?? res.data.length),
+      pageNum: Number(res.pageNum ?? 1),
+      pageSize: Number(res.pageSize ?? res.data.length)
+    }
+  }
+
+  return {
+    rows: [],
+    total: 0,
+    pageNum: 1,
+    pageSize: 10
+  }
+}
+
 /**
  * 获取农场下的所有地块列表
  */
@@ -8,7 +44,7 @@ export function listPlot(query: any) {
     url: '/base/plot/list',
     method: 'get',
     params: query
-  })
+  }).then(normalizePagedResult)
 }
 
 /**
@@ -29,7 +65,7 @@ export function listCrop(query: any) {
     url: '/base/crop/list',
     method: 'get',
     params: query
-  })
+  }).then(normalizePagedResult)
 }
 
 /**
@@ -114,7 +150,7 @@ export function listEmployee(query: any) {
     url: '/base/employee/list',
     method: 'get',
     params: query
-  })
+  }).then(normalizePagedResult)
 }
 
 /**

@@ -41,6 +41,11 @@ public class InputInventoryServiceImpl implements IInputInventoryService {
         return list;
     }
 
+    @Override
+    public long countInventoryList(InputInventory inventory) {
+        return inputInventoryMapper.countInventoryList(inventory);
+    }
+
     private void checkStatus(InputInventory inventory) {
         if (inventory.getMinStock() != null && inventory.getQuantity() != null) {
             inventory.setIsLowStock(inventory.getQuantity().compareTo(inventory.getMinStock()) <= 0);
@@ -68,27 +73,54 @@ public class InputInventoryServiceImpl implements IInputInventoryService {
     @Override
     @Transactional
     public int stockIn(InputStockRecord stockRecord) {
+        validateStockRecord(stockRecord);
         stockRecord.setType("0"); // 入库
-        InputInventory inventory = inputInventoryMapper.selectInventoryById(stockRecord.getInventoryId());
-        if (inventory != null) {
-            inventory.setQuantity(inventory.getQuantity().add(stockRecord.getQuantity()));
-            inputInventoryMapper.updateInventory(inventory);
+        InputInventory inventory = requireInventory(stockRecord.getInventoryId());
+        int updated = inputInventoryMapper.increaseInventoryQuantity(stockRecord.getInventoryId(), stockRecord.getQuantity());
+        if (updated <= 0) {
+            throw new IllegalArgumentException("库存入库失败，请稍后重试");
         }
+        inventory.setQuantity((inventory.getQuantity() == null ? BigDecimal.ZERO : inventory.getQuantity()).add(stockRecord.getQuantity()));
         return inputStockRecordMapper.insertStockRecord(stockRecord);
     }
 
     @Override
     @Transactional
     public int stockOut(InputStockRecord stockRecord) {
+        validateStockRecord(stockRecord);
         stockRecord.setType("1"); // 出库
-        InputInventory inventory = inputInventoryMapper.selectInventoryById(stockRecord.getInventoryId());
-        if (inventory != null) {
-            if (inventory.getQuantity().compareTo(stockRecord.getQuantity()) < 0) {
-                throw new RuntimeException("库存不足");
-            }
-            inventory.setQuantity(inventory.getQuantity().subtract(stockRecord.getQuantity()));
-            inputInventoryMapper.updateInventory(inventory);
+        InputInventory inventory = requireInventory(stockRecord.getInventoryId());
+        BigDecimal currentQuantity = inventory.getQuantity() == null ? BigDecimal.ZERO : inventory.getQuantity();
+        if (currentQuantity.compareTo(stockRecord.getQuantity()) < 0) {
+            throw new IllegalArgumentException("库存不足");
+        }
+        int updated = inputInventoryMapper.decreaseInventoryQuantity(stockRecord.getInventoryId(), stockRecord.getQuantity());
+        if (updated <= 0) {
+            throw new IllegalArgumentException("库存不足或库存已发生变化，请刷新后重试");
         }
         return inputStockRecordMapper.insertStockRecord(stockRecord);
+    }
+
+    private InputInventory requireInventory(Long inventoryId) {
+        if (inventoryId == null) {
+            throw new IllegalArgumentException("库存ID不能为空");
+        }
+        InputInventory inventory = inputInventoryMapper.selectInventoryById(inventoryId);
+        if (inventory == null) {
+            throw new IllegalArgumentException("库存记录不存在");
+        }
+        return inventory;
+    }
+
+    private void validateStockRecord(InputStockRecord stockRecord) {
+        if (stockRecord == null) {
+            throw new IllegalArgumentException("库存流水不能为空");
+        }
+        if (stockRecord.getInventoryId() == null) {
+            throw new IllegalArgumentException("库存ID不能为空");
+        }
+        if (stockRecord.getQuantity() == null || stockRecord.getQuantity().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("数量必须大于0");
+        }
     }
 }

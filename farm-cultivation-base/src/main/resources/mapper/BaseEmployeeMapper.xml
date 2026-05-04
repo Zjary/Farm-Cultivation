@@ -23,8 +23,7 @@
         select employee_id, user_id, employee_name, gender, entry_date, department, position, status, create_by, create_time, update_by, update_time from base_employee
     </sql>
 
-    <select id="selectBaseEmployeeList" parameterType="org.zajry.farm_cultivation_base.domain.BaseEmployee" resultMap="BaseEmployeeResult">
-        <include refid="selectEmployeeVo"/>
+    <sql id="employeeWhere">
         <where>
             <if test="employeeName != null and employeeName != ''">
                 AND employee_name like concat('%', #{employeeName}, '%')
@@ -42,6 +41,21 @@
                 AND status = #{status}
             </if>
         </where>
+    </sql>
+
+    <select id="selectBaseEmployeeList" parameterType="org.zajry.farm_cultivation_base.domain.BaseEmployee" resultMap="BaseEmployeeResult">
+        <include refid="selectEmployeeVo"/>
+        <include refid="employeeWhere"/>
+        order by employee_id desc
+        <if test="pageNum != null and pageSize != null">
+            <bind name="offset" value="(pageNum - 1) * pageSize"/>
+            limit #{pageSize} offset #{offset}
+        </if>
+    </select>
+
+    <select id="countBaseEmployeeList" parameterType="org.zajry.farm_cultivation_base.domain.BaseEmployee" resultType="long">
+        select count(1) from base_employee
+        <include refid="employeeWhere"/>
     </select>
 
     <select id="selectBaseEmployeeById" parameterType="Long" resultMap="BaseEmployeeResult">

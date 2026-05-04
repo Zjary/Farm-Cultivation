@@ -12,4 +12,6 @@ public interface TraceReportMapper {
     TraceReport selectTraceReportById(Long reportId);
     List<TraceReport> selectTraceReportList(TraceReport traceReport);
     int insertTraceReport(TraceReport traceReport);
+    int updateTraceReport(TraceReport traceReport);
+    int deleteTraceReportById(Long reportId);
 }

@@ -1,5 +1,42 @@
 import request from '@/utils/request'
 
+export function normalizeInputPagedResult(res: any) {
+  if (Array.isArray(res)) {
+    return {
+      rows: res,
+      total: res.length,
+      pageNum: 1,
+      pageSize: res.length
+    }
+  }
+
+  if (res != null && typeof res === 'object') {
+    if (Array.isArray(res.rows)) {
+      return {
+        rows: res.rows,
+        total: Number(res.total ?? res.rows.length),
+        pageNum: Number(res.pageNum ?? 1),
+        pageSize: Number(res.pageSize ?? res.rows.length)
+      }
+    }
+    if (Array.isArray(res.records)) {
+      return {
+        rows: res.records,
+        total: Number(res.total ?? res.records.length),
+        pageNum: Number(res.pageNum ?? 1),
+        pageSize: Number(res.pageSize ?? res.records.length)
+      }
+    }
+  }
+
+  return {
+    rows: [],
+    total: 0,
+    pageNum: 1,
+    pageSize: 10
+  }
+}
+
 export function listCategory(query: any) {
   return request({
     url: '/input/category/list',
@@ -119,7 +156,7 @@ export function listInventory(query: any) {
     url: '/input/inventory/list',
     method: 'get',
     params: query
-  })
+  }).then(normalizeInputPagedResult)
 }
 
 export function getInventory(inventoryId: number) {
@@ -157,14 +194,48 @@ export function listStockRecord(query: any) {
     url: '/input/stockRecord/list',
     method: 'get',
     params: query
+  }).then(normalizeInputPagedResult)
+}
+
+export function stockIn(data: any) {
+  return request({
+    url: '/input/inventory/stockIn',
+    method: 'post',
+    data: data
+  })
+}
+
+export function stockOut(data: any) {
+  return request({
+    url: '/input/inventory/stockOut',
+    method: 'post',
+    data: data
   })
 }
 
 export function addStockRecord(data: any) {
+  return data?.type === '1' ? stockOut(data) : stockIn(data)
+}
+
+export function getStockRecord(recordId: number) {
+  return request({
+    url: '/input/stockRecord/' + recordId,
+    method: 'get'
+  })
+}
+
+export function updateStockRecord(data: any) {
   return request({
     url: '/input/stockRecord',
-    method: 'post',
+    method: 'put',
     data: data
+  })
+}
+
+export function delStockRecord(recordId: number | string) {
+  return request({
+    url: '/input/stockRecord/' + recordId,
+    method: 'delete'
   })
 }
 
@@ -173,7 +244,7 @@ export function listUsageRecord(query: any) {
     url: '/input/usage/list',
     method: 'get',
     params: query
-  })
+  }).then(normalizeInputPagedResult)
 }
 
 export function addUsageRecord(data: any) {
@@ -181,5 +252,27 @@ export function addUsageRecord(data: any) {
     url: '/input/usage',
     method: 'post',
     data: data
+  })
+}
+
+export function getUsageRecord(usageId: number) {
+  return request({
+    url: '/input/usage/' + usageId,
+    method: 'get'
+  })
+}
+
+export function updateUsageRecord(data: any) {
+  return request({
+    url: '/input/usage',
+    method: 'put',
+    data: data
+  })
+}
+
+export function delUsageRecord(usageId: number | string) {
+  return request({
+    url: '/input/usage/' + usageId,
+    method: 'delete'
   })
 }

@@ -72,9 +72,15 @@
     <update id="updateTraceRecord" parameterType="org.zajry.farm_cultivation_trace.domain.TraceRecord">
         update trace_record
         <trim prefix="SET" suffixOverrides=",">
+            <if test="traceNo != null and traceNo != ''">trace_no = #{traceNo},</if>
+            <if test="cropId != null">crop_id = #{cropId},</if>
+            <if test="cropName != null">crop_name = #{cropName},</if>
+            <if test="planId != null">plan_id = #{planId},</if>
+            <if test="plotId != null">plot_id = #{plotId},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
             <if test="endTime != null">end_time = #{endTime},</if>
-            <if test="traceData != null and traceData != ''">trace_data = #{traceData},</if>
-            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="traceData != null">trace_data = #{traceData},</if>
+            <if test="remark != null">remark = #{remark},</if>
             update_time = sysdate()
         </trim>
         where trace_id = #{traceId}

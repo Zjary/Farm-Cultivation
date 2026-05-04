@@ -12,12 +12,34 @@ export function listTrace(query: any) {
 }
 
 /**
- * 获取单条溯源详情（包含生长、投入、采收全链条）
+ * 根据溯源编号查询单条溯源详情
  */
-export function getTraceDetail(traceCode: string) {
+export function getTraceDetail(traceNo: number | string) {
   return request({
-    url: '/trace/record/' + traceCode,
+    url: '/trace/record/no/' + traceNo,
     method: 'get'
+  })
+}
+
+export function getTraceRecord(traceId: number | string) {
+  return request({
+    url: '/trace/record/' + traceId,
+    method: 'get'
+  })
+}
+
+export function updateTraceRecord(data: any) {
+  return request({
+    url: '/trace/record',
+    method: 'put',
+    data: data
+  })
+}
+
+export function delTraceRecord(traceId: number | string) {
+  return request({
+    url: '/trace/record/' + traceId,
+    method: 'delete'
   })
 }
 
@@ -60,5 +82,27 @@ export function listReport(query: any) {
     url: '/trace/report/list',
     method: 'get',
     params: query
+  })
+}
+
+export function getReport(reportId: number | string) {
+  return request({
+    url: '/trace/report/' + reportId,
+    method: 'get'
+  })
+}
+
+export function updateReport(data: any) {
+  return request({
+    url: '/trace/report',
+    method: 'put',
+    data: data
+  })
+}
+
+export function delReport(reportId: number | string) {
+  return request({
+    url: '/trace/report/' + reportId,
+    method: 'delete'
   })
 }

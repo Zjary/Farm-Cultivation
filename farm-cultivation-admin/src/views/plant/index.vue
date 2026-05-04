@@ -37,6 +37,11 @@
             {{ cropLabel(scope.row) }}
           </template>
         </el-table-column>
+        <el-table-column label="种子档案" min-width="160" align="center" show-overflow-tooltip>
+          <template #default="scope">
+            {{ seedCropLabel(scope.row) }}
+          </template>
+        </el-table-column>
         <el-table-column label="地块" width="130" align="center" show-overflow-tooltip>
           <template #default="scope">
             {{ plotLabel(scope.row) }}
@@ -60,9 +65,14 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="260" fixed="right" align="center">
+        <el-table-column label="操作" width="360" fixed="right" align="center">
           <template #default="scope">
+            <el-button link type="primary" @click="handleDetail(scope.row)">详情</el-button>
+            <el-button link type="warning" @click="goHarvest(scope.row)">采收</el-button>
+            <el-button link type="success" @click="handleGenerateTrace(scope.row)">生成溯源</el-button>
+            <el-button link type="info" @click="goAttachments(scope.row)">附件</el-button>
             <el-button link type="primary" @click="handleEdit(scope.row)" v-if="canEdit(scope.row)">编辑</el-button>
+            <el-button link type="warning" v-if="canChange(scope.row)" @click="handleCreateChange(scope.row)">发起变更</el-button>
             <el-button link type="warning" v-if="scope.row.status === '0' || scope.row.status === '4'" @click="submitAudit(scope.row)">
               {{ scope.row.status === '4' ? '重新提交审核' : '提交审核' }}
             </el-button>
@@ -130,6 +140,16 @@
             </el-form-item>
           </el-col>
         </el-row>
+        <el-form-item label="种子档案" prop="seedCropId">
+          <el-select v-model="planForm.seedCropId" placeholder="选择种子档案" style="width: 100%" filterable>
+            <el-option
+              v-for="c in seedCropOptions"
+              :key="c.cropId"
+              :label="seedCropOptionLabel(c)"
+              :value="c.cropId"
+            />
+          </el-select>
+        </el-form-item>
         <el-row>
           <el-col :span="12">
             <el-form-item label="预计面积(亩)" prop="expectedArea">
@@ -162,14 +182,48 @@
         <el-button type="primary" @click="submitForm">确定</el-button>
       </template>
     </el-dialog>
+
+    <el-dialog v-model="detailVisible" title="种植计划全过程详情" width="900px" append-to-body>
+      <el-descriptions :column="2" border>
+        <el-descriptions-item label="计划编号">{{ currentPlan.planNo || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="计划名称">{{ currentPlan.planName || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="作物">{{ cropLabel(currentPlan) }}</el-descriptions-item>
+          <el-descriptions-item label="种子档案">{{ seedCropLabel(currentPlan) }}</el-descriptions-item>
+        <el-descriptions-item label="地块">{{ plotLabel(currentPlan) }}</el-descriptions-item>
+        <el-descriptions-item label="周期">{{ fmtDate(currentPlan.startTime) }} ~ {{ fmtDate(currentPlan.endTime) }}</el-descriptions-item>
+        <el-descriptions-item label="状态">{{ getStatusLabel(currentPlan.status) }}</el-descriptions-item>
+      </el-descriptions>
+
+      <el-divider content-position="left">关联任务</el-divider>
+      <el-table :data="relatedTasks" border size="small">
+        <el-table-column prop="taskName" label="任务名称" min-width="150" />
+        <el-table-column prop="taskType" label="类型" width="100" />
+        <el-table-column prop="executorName" label="执行人" width="100" />
+        <el-table-column prop="status" label="状态" width="100" />
+      </el-table>
+
+      <el-divider content-position="left">投入品使用记录</el-divider>
+      <el-table :data="relatedUsages" border size="small">
+        <el-table-column prop="catalogName" label="投入品" min-width="150" />
+        <el-table-column prop="usageQuantity" label="使用数量" width="120" />
+        <el-table-column prop="operatorName" label="操作人" width="100" />
+        <el-table-column prop="usageTime" label="使用时间" width="180" />
+      </el-table>
+    </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { listPlan, getPlan, addPlan, updatePlan, delPlan, changePlanStatus } from '@/api/plant'
 import { listPlot, listCrop } from '@/api/base'
+import { listTask } from '@/api/task'
+import { listUsageRecord } from '@/api/input'
+import { generateTraceData } from '@/api/trace'
+
+const router = useRouter()
 
 const statusOptions: Record<string, string> = {
   '0': '草稿',
@@ -186,6 +240,7 @@ const total = ref(0)
 const planList = ref<any[]>([])
 const plotOptions = ref<any[]>([])
 const cropOptions = ref<any[]>([])
+const seedCropOptions = ref<any[]>([])
 
 const searchForm = reactive({
   planName: '',
@@ -199,9 +254,13 @@ const queryParams = reactive({
 })
 
 const dialogVisible = ref(false)
+const detailVisible = ref(false)
 const dialogTitle = ref('')
 const isEdit = ref(false)
 const planFormRef = ref()
+const currentPlan = ref<any>({})
+const relatedTasks = ref<any[]>([])
+const relatedUsages = ref<any[]>([])
 
 const planForm = reactive({
   planId: undefined as number | undefined,
@@ -211,6 +270,7 @@ const planForm = reactive({
   season: '',
   plotId: undefined as number | undefined,
   cropId: undefined as number | undefined,
+  seedCropId: undefined as number | undefined,
   expectedArea: undefined as number | undefined,
   expectedYield: undefined as number | undefined,
   dateRange: [] as string[],
@@ -222,6 +282,7 @@ const planRules = {
   planName: [{ required: true, message: '请输入计划名称', trigger: 'blur' }],
   plotId: [{ required: true, message: '请选择地块', trigger: 'change' }],
   cropId: [{ required: true, message: '请选择作物', trigger: 'change' }],
+  seedCropId: [{ required: true, message: '请选择种子档案', trigger: 'change' }],
   dateRange: [{ required: true, message: '请选择计划周期', trigger: 'change' }]
 }
 
@@ -236,6 +297,20 @@ const cropLabel = (row: any) => {
     return row.crop.variety ? `${row.crop.cropName}（${row.crop.variety}）` : row.crop.cropName
   }
   return row.cropName || '-'
+}
+
+const seedCropOptionLabel = (row: any) => {
+  const name = row.cropName || '未命名种子'
+  const variety = row.variety ? `（${row.variety}）` : ''
+  const batch = row.seedBatchNo ? ` - ${row.seedBatchNo}` : ''
+  return `${name}${variety}${batch}`
+}
+
+const seedCropLabel = (row: any) => {
+  if (row.seedCrop && row.seedCrop.cropName) {
+    return seedCropOptionLabel(row.seedCrop)
+  }
+  return row.seedCropName || '-'
 }
 
 const plotLabel = (row: any) => {
@@ -262,7 +337,8 @@ const getStatusType = (status: string) => {
   return map[status] || 'info'
 }
 
-const canEdit = (row: any) => ['0', '2', '4'].includes(String(row.status))
+const canEdit = (row: any) => ['0', '4'].includes(String(row.status))
+const canChange = (row: any) => ['2'].includes(String(row.status))
 
 const canDelete = (row: any) => ['0', '4'].includes(String(row.status))
 
@@ -270,9 +346,9 @@ const getList = () => {
   loading.value = true
   listPlan({ ...searchForm, ...queryParams })
     .then((res: any) => {
-      const arr = Array.isArray(res) ? res : []
+      const arr = Array.isArray(res.rows) ? res.rows : []
       planList.value = arr
-      total.value = arr.length
+      total.value = Number(res.total || 0)
       loading.value = false
     })
     .catch(() => {
@@ -282,10 +358,13 @@ const getList = () => {
 
 const loadOptions = () => {
   listPlot({ pageNum: 1, pageSize: 500 }).then((res: any) => {
-    plotOptions.value = Array.isArray(res) ? res : []
+    plotOptions.value = Array.isArray(res.rows) ? res.rows : []
   })
-  listCrop({ pageNum: 1, pageSize: 500 }).then((res: any) => {
-    cropOptions.value = Array.isArray(res) ? res : []
+  listCrop({ cropType: '0', pageNum: 1, pageSize: 500 }).then((res: any) => {
+    cropOptions.value = Array.isArray(res.rows) ? res.rows : []
+  })
+  listCrop({ cropType: '1', pageNum: 1, pageSize: 500 }).then((res: any) => {
+    seedCropOptions.value = Array.isArray(res.rows) ? res.rows : []
   })
 }
 
@@ -298,6 +377,7 @@ const resetFormModel = () => {
     season: '',
     plotId: undefined,
     cropId: undefined,
+    seedCropId: undefined,
     expectedArea: undefined,
     expectedYield: undefined,
     dateRange: [],
@@ -342,6 +422,25 @@ const handleEdit = (row: any) => {
     })
 }
 
+const handleCreateChange = (row: any) => {
+  router.push({
+    path: '/process/plan-change',
+    query: {
+      planId: String(row.planId),
+      planName: row.planName || ''
+    }
+  })
+}
+
+const goHarvest = (row: any) => {
+  router.push({
+    path: '/process/harvest',
+    query: {
+      planId: String(row.planId)
+    }
+  })
+}
+
 const fillFormFromRow = (data: any) => {
   Object.assign(planForm, {
     planId: data.planId,
@@ -351,6 +450,7 @@ const fillFormFromRow = (data: any) => {
     season: data.season || '',
     plotId: data.plotId,
     cropId: data.cropId,
+    seedCropId: data.seedCropId,
     expectedArea: data.expectedArea != null ? Number(data.expectedArea) : undefined,
     expectedYield: data.expectedYield != null ? Number(data.expectedYield) : undefined,
     remark: data.remark || '',
@@ -366,6 +466,7 @@ const buildPayload = () => {
     season: planForm.season || undefined,
     plotId: planForm.plotId,
     cropId: planForm.cropId,
+    seedCropId: planForm.seedCropId,
     expectedArea: planForm.expectedArea,
     expectedYield: planForm.expectedYield,
     remark: planForm.remark
@@ -425,6 +526,35 @@ const submitAudit = (row: any) => {
   })
 }
 
+const handleDetail = (row: any) => {
+  currentPlan.value = row
+  relatedTasks.value = []
+  relatedUsages.value = []
+  detailVisible.value = true
+  listTask({ planId: row.planId }).then((res: any) => {
+    relatedTasks.value = Array.isArray(res) ? res : []
+  })
+  listUsageRecord({ planId: row.planId }).then((res: any) => {
+    relatedUsages.value = Array.isArray(res.rows) ? res.rows : []
+  })
+}
+
+const handleGenerateTrace = (row: any) => {
+  ElMessageBox.confirm(`确定要为计划「${row.planName}」生成溯源记录、二维码和报告吗？`, '生成溯源', { type: 'info' }).then(() => {
+    generateTraceData(row.planId).then((res: any) => {
+      ElMessage.success(`溯源生成成功：${res.traceNo || ''}`)
+      router.push('/trace/record')
+    })
+  })
+}
+
+const goAttachments = (row: any) => {
+  router.push({
+    path: '/process/attachments',
+    query: { bizType: 'plant_plan', bizId: String(row.planId) }
+  })
+}
+
 const handleDelete = (row: any) => {
   ElMessageBox.confirm(`确定删除计划「${row.planName}」吗？`, '警告', { type: 'warning' }).then(() => {
     delPlan(row.planId).then(() => {
@@ -436,6 +566,7 @@ const handleDelete = (row: any) => {
 
 const handleSizeChange = (val: number) => {
   queryParams.pageSize = val
+  queryParams.pageNum = 1
   getList()
 }
 

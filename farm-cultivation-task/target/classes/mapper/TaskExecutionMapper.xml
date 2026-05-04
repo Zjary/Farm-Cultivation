@@ -68,14 +68,23 @@
     <update id="updateTaskExecution" parameterType="org.zajry.farm_cultivation_task.domain.TaskExecution">
         update task_execution
         <trim prefix="SET" suffixOverrides=",">
+            <if test="taskId != null">task_id = #{taskId},</if>
+            <if test="signinTime != null">signin_time = #{signinTime},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
             <if test="endTime != null">end_time = #{endTime},</if>
-            <if test="content != null and content != ''">content = #{content},</if>
-            <if test="usageData != null and usageData != ''">usage_data = #{usageData},</if>
-            <if test="photos != null and photos != ''">photos = #{photos},</if>
-            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="weather != null">weather = #{weather},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="usageData != null">usage_data = #{usageData},</if>
+            <if test="photos != null">photos = #{photos},</if>
+            <if test="videos != null">videos = #{videos},</if>
+            <if test="status != null">status = #{status},</if>
             update_time = sysdate()
         </trim>
         where execution_id = #{executionId}
     </update>
+
+    <delete id="deleteTaskExecutionById" parameterType="Long">
+        delete from task_execution where execution_id = #{executionId}
+    </delete>
 
 </mapper>

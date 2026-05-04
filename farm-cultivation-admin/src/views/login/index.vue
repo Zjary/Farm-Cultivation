@@ -64,6 +64,7 @@ import { ref, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import { ElMessage } from 'element-plus'
+import { login as userLogin } from '@/api/user'
 
 const router = useRouter()
 const route = useRoute()
@@ -86,27 +87,27 @@ const rememberMe = ref(false)
 const handleLogin = async () => {
   loading.value = true
   try {
-    const response = await userStore.login({
+    const response = await userLogin({
       username: loginForm.username,
       password: loginForm.password
     })
     
-    console.log('登录成功，完整响应:', JSON.stringify(response, null, 2))
-    console.log('userStore.userId:', userStore.userId)
-    console.log('localStorage userId:', localStorage.getItem('userId'))
-    
-    // 获取用户信息和权限
-    try {
-      await userStore.getInfo()
-      console.log('getInfo后userStore.userId:', userStore.userId)
-    } catch (error) {
-      console.error('获取用户信息失败:', error)
-      // 即使获取用户信息失败，也允许登录
+    // 存储 token 到用户状态管理中
+    const tokenData = response.data || response
+    const token = tokenData.token || tokenData.data?.token
+    if (token) {
+      userStore.token = token
+      localStorage.setItem('token', token)
+      
+      // 设置用户名
+      userStore.name = loginForm.username
+      
+      ElMessage.success('登录成功')
+      const redirect = route.query.redirect as string || '/'
+      router.push(redirect)
+    } else {
+      ElMessage.error('登录失败：未获取到令牌')
     }
-    
-    ElMessage.success('登录成功')
-    const redirect = route.query.redirect as string || '/'
-    router.push(redirect)
   } catch (error: any) {
     console.error('Login error:', error)
     ElMessage.error(error.message || '登录失败')
@@ -116,7 +117,7 @@ const handleLogin = async () => {
 }
 
 const goToRegister = () => {
-  router.push('/register')
+  ElMessage.info('注册功能开发中...')
 }
 </script>
 

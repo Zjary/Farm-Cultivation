@@ -56,7 +56,7 @@
 
       <!-- Footer -->
       <el-footer class="footer">
-        Copyright © 2024 农业种植溯源系统. All Rights Reserved.
+        Copyright © 2026 农业种植溯源系统. All Rights Reserved.
       </el-footer>
     </el-container>
   </el-container>
@@ -65,6 +65,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import type { RouteRecordRaw } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import SidebarItem from './components/SidebarItem.vue'
 import Breadcrumb from './components/Breadcrumb.vue'
@@ -74,7 +75,115 @@ const router = useRouter()
 const userStore = useUserStore()
 
 const isCollapse = ref(false)
-const routes = computed(() => router.options.routes.filter(r => !r.meta?.hidden))
+const processMenuGroups = [
+  {
+    path: '/process-plan',
+    meta: { title: '种植计划', icon: 'Calendar' },
+    children: ['PlantManagement', 'PlantPlanAudit', 'PlantPlanChange']
+  },
+  {
+    path: '/process-task',
+    meta: { title: '农事任务', icon: 'Checked' },
+    children: ['TaskManagement', 'TaskExecution', 'TaskInspection', 'TaskAnomaly']
+  },
+  {
+    path: '/process-input',
+    meta: { title: '投入品管理', icon: 'Goods' },
+    children: ['InputCatalog', 'InputCategory', 'InputSupplier', 'InputInventory', 'StockRecord', 'UsageRecord']
+  }
+]
+
+function normalizeChild(child: RouteRecordRaw, parentPath: string): RouteRecordRaw {
+  return {
+    ...child,
+    path: child.path.startsWith('/') ? child.path : `${parentPath}/${child.path}`
+  }
+}
+
+function buildSidebarRoutes(sourceRoutes: readonly RouteRecordRaw[]) {
+  return sourceRoutes.flatMap((route) => {
+    if (route.path === '/') {
+      return [{
+        path: '/workbench',
+        redirect: '/dashboard',
+        alwaysShow: true,
+        meta: { title: '工作台', icon: 'Odometer' },
+        children: (route.children || []).map(child => normalizeChild(child, ''))
+      }]
+    }
+
+    if (route.path === '/user') {
+      const userChildren = route.children || []
+      const children = ['UserManagement', 'RoleManagement', 'MenuManagement', 'PersonManagement']
+        .map(name => userChildren.find(child => child.name === name))
+        .filter(Boolean)
+        .map(child => normalizeChild(child as RouteRecordRaw, '/user'))
+
+      return [{
+        path: '/system-manage',
+        redirect: children[0]?.path,
+        meta: { title: '系统管理', icon: 'Setting' },
+        children
+      }]
+    }
+
+    if (route.path !== '/process') {
+      return [route]
+    }
+
+    const processChildren = route.children || []
+
+    return processMenuGroups.map((group) => {
+      const children = processChildren
+        .filter(child => group.children.includes(String(child.name)))
+        .map(child => normalizeChild(child, '/process'))
+
+      return {
+        path: group.path,
+        meta: group.meta,
+        redirect: children[0]?.path,
+        children
+      }
+    })
+  })
+}
+
+function hasRoutePermission(route: RouteRecordRaw) {
+  const requiredPerms = route.meta?.perms
+  if (!requiredPerms) {
+    return true
+  }
+
+  const userPermissions = userStore.permissions
+  if (userPermissions.includes('*:*:*')) {
+    return true
+  }
+
+  const perms = Array.isArray(requiredPerms) ? requiredPerms : [requiredPerms]
+  return perms.some(permission => userPermissions.includes(String(permission)))
+}
+
+function filterSidebarRoutes(sourceRoutes: RouteRecordRaw[]): RouteRecordRaw[] {
+  return sourceRoutes.reduce<RouteRecordRaw[]>((filteredRoutes, route) => {
+    if (route.meta?.hidden) {
+      return filteredRoutes
+    }
+
+    const children = filterSidebarRoutes(route.children || [])
+    const routeAllowed = hasRoutePermission(route)
+    const hasOriginalChildren = Boolean(route.children?.length)
+
+    if (children.length) {
+      filteredRoutes.push({ ...route, children })
+    } else if (!hasOriginalChildren && routeAllowed) {
+      filteredRoutes.push(route)
+    }
+
+    return filteredRoutes
+  }, [])
+}
+
+const routes = computed(() => filterSidebarRoutes(buildSidebarRoutes(router.options.routes)))
 const activeMenu = computed(() => route.path)
 
 const toggleSidebar = () => {

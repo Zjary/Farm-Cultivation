@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.zajry.farm_cultivation_file.mapper.SysFileBizLinkMapper">
+
+    <resultMap type="org.zajry.farm_cultivation_file.domain.SysFileBizLink" id="SysFileBizLinkResult">
+        <id     property="linkId"     column="link_id"      />
+        <result property="fileId"     column="file_id"      />
+        <result property="bizType"    column="biz_type"     />
+        <result property="bizId"      column="biz_id"       />
+        <result property="bizSubType" column="biz_sub_type" />
+        <result property="sortNo"     column="sort_no"      />
+        <result property="remark"     column="remark"       />
+        <result property="createTime" column="create_time"  />
+        <result property="updateTime" column="update_time"  />
+    </resultMap>
+
+    <select id="selectFileBizLinkList" parameterType="org.zajry.farm_cultivation_file.domain.SysFileBizLink" resultMap="SysFileBizLinkResult">
+        select link_id, file_id, biz_type, biz_id, biz_sub_type, sort_no, remark, create_time, update_time
+        from sys_file_biz_link
+        <where>
+            <if test="fileId != null">
+                AND file_id = #{fileId}
+            </if>
+            <if test="bizType != null and bizType != ''">
+                AND biz_type = #{bizType}
+            </if>
+            <if test="bizId != null">
+                AND biz_id = #{bizId}
+            </if>
+        </where>
+        order by sort_no, link_id desc
+    </select>
+
+    <insert id="insertFileBizLink" parameterType="org.zajry.farm_cultivation_file.domain.SysFileBizLink" useGeneratedKeys="true" keyProperty="linkId">
+        insert into sys_file_biz_link(file_id, biz_type, biz_id, biz_sub_type, sort_no, remark, create_time)
+        values(#{fileId}, #{bizType}, #{bizId}, #{bizSubType}, #{sortNo}, #{remark}, sysdate())
+    </insert>
+
+    <delete id="deleteFileBizLinkByFileId" parameterType="Long">
+        delete from sys_file_biz_link where file_id = #{fileId}
+    </delete>
+</mapper>

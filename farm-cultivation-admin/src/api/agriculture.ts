@@ -15,7 +15,10 @@ export function getPlotStatistics() {
 export function getCropStatistics() {
   return request({
     url: '/base/crop/list',
-    method: 'get'
+    method: 'get',
+    params: {
+      cropType: '0'
+    }
   })
 }
 
@@ -39,7 +42,7 @@ export function getTaskStatistics() {
 //获取文件统计信息 -文件总数
 export function getFileStatistics() {
   return request({
-    url: '/trace/record/list',
+    url: '/file/file/list',
     method: 'get'
   })
 }
@@ -83,7 +86,7 @@ export function getTraceStatistics() {
 //种植计划列表
 export function getPlantStatistics() {
   return request({
-    url: '/task/info/list',
+    url: '/plant/plan/list',
     method: 'get'
   })
 }

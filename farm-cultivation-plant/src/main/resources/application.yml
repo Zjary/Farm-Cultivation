@@ -1,0 +1,6 @@
+# 服务端口、context-path、数据源等请以 Nacos 中 farm-cultivation-plant 配置为准。
+# 必须与网关 Path=/plant/** 一致：server.servlet.context-path: /plant
+# 此时对外完整 URL = /plant + Controller 上 /plan...，与前端 request url（/plant/plan/...）一致。
+spring:
+  application:
+    name: farm-cultivation-plant

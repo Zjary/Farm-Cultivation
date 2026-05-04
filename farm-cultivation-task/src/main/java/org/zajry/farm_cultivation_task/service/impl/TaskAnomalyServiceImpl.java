@@ -34,4 +34,9 @@ public class TaskAnomalyServiceImpl implements ITaskAnomalyService {
     public int updateTaskAnomaly(TaskAnomaly taskAnomaly) {
         return taskAnomalyMapper.updateTaskAnomaly(taskAnomaly);
     }
+
+    @Override
+    public int deleteTaskAnomalyById(Long anomalyId) {
+        return taskAnomalyMapper.deleteTaskAnomalyById(anomalyId);
+    }
 }

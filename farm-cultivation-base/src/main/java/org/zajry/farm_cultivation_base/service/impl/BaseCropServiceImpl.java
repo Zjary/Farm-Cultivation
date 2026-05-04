@@ -30,7 +30,15 @@ public class BaseCropServiceImpl implements IBaseCropService {
     }
 
     @Override
+    public long countBaseCropList(BaseCrop baseCrop) {
+        return baseCropMapper.countBaseCropList(baseCrop);
+    }
+
+    @Override
     public int insertBaseCrop(BaseCrop baseCrop) {
+        if (baseCrop.getCropType() == null || baseCrop.getCropType().isBlank()) {
+            baseCrop.setCropType("0");
+        }
         baseCrop.setCreateTime(new Date());
         return baseCropMapper.insertBaseCrop(baseCrop);
     }

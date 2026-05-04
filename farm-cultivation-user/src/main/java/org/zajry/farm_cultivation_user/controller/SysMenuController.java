@@ -52,7 +52,11 @@ public class SysMenuController {
         }
         Long[] arr = body.getMenuIds() == null ? new Long[0]
                 : body.getMenuIds().toArray(new Long[0]);
-        return Result.success(menuService.assignMenusToUser(body.getUserId(), arr));
+        int rows = menuService.assignMenusToUser(body.getUserId(), arr);
+        if (rows < 0) {
+            return Result.error("该用户未分配角色，请先在人员编辑中选择角色");
+        }
+        return Result.success(rows);
     }
 
     /**

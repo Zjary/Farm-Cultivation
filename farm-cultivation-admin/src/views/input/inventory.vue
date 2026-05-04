@@ -37,7 +37,7 @@
         <el-table-column prop="expiryDate" label="过期日期" width="120" align="center" />
         <el-table-column label="操作" width="180" fixed="right" align="center">
           <template #default="scope">
-            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)">修改</el-button>
             <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
@@ -117,6 +117,7 @@ import { listInventory, getInventory, addInventory, updateInventory, delInventor
 const loading = ref(false)
 const total = ref(0)
 const inventoryList = ref<any[]>([])
+const catalogUnitMap = reactive<Record<number, string>>({})
 
 const searchForm = reactive({
   catalogName: '',
@@ -156,8 +157,12 @@ const queryParams = reactive({
 const getList = () => {
   loading.value = true
   listInventory({ ...searchForm, ...queryParams }).then((res: any) => {
-    inventoryList.value = Array.isArray(res) ? res : []
-    total.value = inventoryList.value.length
+    const rows = Array.isArray(res.rows) ? res.rows : []
+    inventoryList.value = rows.map((item: any) => ({
+      ...item,
+      unit: item.unit || catalogUnitMap[Number(item.catalogId)] || ''
+    }))
+    total.value = Number(res.total || 0)
     loading.value = false
   }).catch(() => {
     loading.value = false
@@ -167,6 +172,17 @@ const getList = () => {
 const getOptions = () => {
   listCatalog({ status: '0', pageNum: 1, pageSize: 200 }).then((res: any) => {
     catalogOptions.value = Array.isArray(res) ? res : []
+    catalogOptions.value.forEach((item: any) => {
+      if (item.catalogId != null) {
+        catalogUnitMap[Number(item.catalogId)] = item.unit || ''
+      }
+    })
+    if (inventoryList.value.length) {
+      inventoryList.value = inventoryList.value.map((item: any) => ({
+        ...item,
+        unit: item.unit || catalogUnitMap[Number(item.catalogId)] || ''
+      }))
+    }
   })
   listSupplier({ status: '0', pageNum: 1, pageSize: 200 }).then((res: any) => {
     supplierOptions.value = Array.isArray(res) ? res : []
@@ -228,6 +244,7 @@ const handleDelete = (row: any) => {
 
 const handleSizeChange = (val: number) => {
   queryParams.pageSize = val
+  queryParams.pageNum = 1
   getList()
 }
 
@@ -252,14 +269,23 @@ const resetForm = () => {
 const submitForm = () => {
   inventoryFormRef.value.validate((valid: boolean) => {
     if (valid) {
+      const payload = {
+        inventoryId: inventoryForm.inventoryId,
+        catalogId: inventoryForm.catalogId,
+        supplierId: inventoryForm.supplierId,
+        batchNo: inventoryForm.batchNo,
+        quantity: inventoryForm.quantity,
+        unitPrice: inventoryForm.unitPrice,
+        expiryDate: inventoryForm.expiryDate
+      }
       if (isEdit.value) {
-        updateInventory(inventoryForm).then(() => {
+        updateInventory(payload).then(() => {
           ElMessage.success('修改成功')
           dialogVisible.value = false
           getList()
         })
       } else {
-        addInventory(inventoryForm).then(() => {
+        addInventory(payload).then(() => {
           ElMessage.success('入库成功')
           dialogVisible.value = false
           getList()

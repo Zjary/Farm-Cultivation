@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.zajry.farm_cultivation_base.mapper.BasePlotMapper">
+    
+    <resultMap type="org.zajry.farm_cultivation_common.domain.base.BasePlot" id="BasePlotResult">
+        <result property="plotId"    column="plot_id"    />
+        <result property="plotNo"    column="plot_no"    />
+        <result property="location"    column="location"    />
+        <result property="area"    column="area"    />
+        <result property="centerLng"    column="center_lng"    />
+        <result property="centerLat"    column="center_lat"    />
+        <result property="boundaryPoints"    column="boundary_points"    />
+        <result property="geoJson"    column="geo_json"    />
+        <result property="soilType"    column="soil_type"    />
+        <result property="fertilityLevel"    column="fertility_level"    />
+        <result property="status"    column="status"    />
+        <result property="fillColor"    column="fill_color"    />
+        <result property="strokeColor"    column="stroke_color"    />
+        <result property="fillOpacity"    column="fill_opacity"    />
+        <result property="strokeOpacity"    column="stroke_opacity"    />
+        <result property="strokeWeight"    column="stroke_weight"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectBasePlotVo">
+        select plot_id, plot_no, location, area, center_lng, center_lat, boundary_points, geo_json, soil_type, fertility_level, status, fill_color, stroke_color, fill_opacity, stroke_opacity, stroke_weight, del_flag, create_by, create_time, update_by, update_time, remark from base_plot
+    </sql>
+
+    <sql id="basePlotWhere">
+        <where>
+            <if test="plotNo != null  and plotNo != ''"> and plot_no like concat('%', #{plotNo}, '%')</if>
+            <if test="location != null  and location != ''"> and location like concat('%', #{location}, '%')</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            and del_flag = '0'
+        </where>
+    </sql>
+
+    <select id="selectBasePlotList" parameterType="org.zajry.farm_cultivation_common.domain.base.BasePlot" resultMap="BasePlotResult">
+        <include refid="selectBasePlotVo"/>
+        <include refid="basePlotWhere"/>
+        order by plot_id desc
+        <if test="pageNum != null and pageSize != null">
+            <bind name="offset" value="(pageNum - 1) * pageSize"/>
+            limit #{pageSize} offset #{offset}
+        </if>
+    </select>
+
+    <select id="countBasePlotList" parameterType="org.zajry.farm_cultivation_common.domain.base.BasePlot" resultType="long">
+        select count(1) from base_plot
+        <include refid="basePlotWhere"/>
+    </select>
+    
+    <select id="selectBasePlotById" parameterType="Long" resultMap="BasePlotResult">
+        <include refid="selectBasePlotVo"/>
+        where plot_id = #{plotId} and del_flag = '0'
+    </select>
+        
+    <insert id="insertBasePlot" parameterType="org.zajry.farm_cultivation_common.domain.base.BasePlot" useGeneratedKeys="true" keyProperty="plotId">
+        insert into base_plot
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="plotNo != null and plotNo != ''">plot_no,</if>
+            <if test="location != null">location,</if>
+            <if test="area != null">area,</if>
+            <if test="centerLng != null">center_lng,</if>
+            <if test="centerLat != null">center_lat,</if>
+            <if test="boundaryPoints != null">boundary_points,</if>
+            <if test="geoJson != null">geo_json,</if>
+            <if test="soilType != null">soil_type,</if>
+            <if test="fertilityLevel != null">fertility_level,</if>
+            <if test="status != null">status,</if>
+            <if test="fillColor != null">fill_color,</if>
+            <if test="strokeColor != null">stroke_color,</if>
+            <if test="fillOpacity != null">fill_opacity,</if>
+            <if test="strokeOpacity != null">stroke_opacity,</if>
+            <if test="strokeWeight != null">stroke_weight,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="plotNo != null and plotNo != ''">#{plotNo},</if>
+            <if test="location != null">#{location},</if>
+            <if test="area != null">#{area},</if>
+            <if test="centerLng != null">#{centerLng},</if>
+            <if test="centerLat != null">#{centerLat},</if>
+            <if test="boundaryPoints != null">#{boundaryPoints},</if>
+            <if test="geoJson != null">#{geoJson},</if>
+            <if test="soilType != null">#{soilType},</if>
+            <if test="fertilityLevel != null">#{fertilityLevel},</if>
+            <if test="status != null">#{status},</if>
+            <if test="fillColor != null">#{fillColor},</if>
+            <if test="strokeColor != null">#{strokeColor},</if>
+            <if test="fillOpacity != null">#{fillOpacity},</if>
+            <if test="strokeOpacity != null">#{strokeOpacity},</if>
+            <if test="strokeWeight != null">#{strokeWeight},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBasePlot" parameterType="org.zajry.farm_cultivation_common.domain.base.BasePlot">
+        update base_plot
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="plotNo != null and plotNo != ''">plot_no = #{plotNo},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="area != null">area = #{area},</if>
+            <if test="centerLng != null">center_lng = #{centerLng},</if>
+            <if test="centerLat != null">center_lat = #{centerLat},</if>
+            <if test="boundaryPoints != null">boundary_points = #{boundaryPoints},</if>
+            <if test="geoJson != null">geo_json = #{geoJson},</if>
+            <if test="soilType != null">soil_type = #{soilType},</if>
+            <if test="fertilityLevel != null">fertility_level = #{fertilityLevel},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="fillColor != null">fill_color = #{fillColor},</if>
+            <if test="strokeColor != null">stroke_color = #{strokeColor},</if>
+            <if test="fillOpacity != null">fill_opacity = #{fillOpacity},</if>
+            <if test="strokeOpacity != null">stroke_opacity = #{strokeOpacity},</if>
+            <if test="strokeWeight != null">stroke_weight = #{strokeWeight},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where plot_id = #{plotId}
+    </update>
+
+    <delete id="deleteBasePlotById" parameterType="Long">
+        update base_plot set del_flag = '2' where plot_id = #{plotId}
+    </delete>
+</mapper>

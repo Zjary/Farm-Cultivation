@@ -13,4 +13,5 @@ public interface TaskExecutionMapper {
     List<TaskExecution> selectTaskExecutionList(TaskExecution taskExecution);
     int insertTaskExecution(TaskExecution taskExecution);
     int updateTaskExecution(TaskExecution taskExecution);
+    int deleteTaskExecutionById(Long executionId);
 }

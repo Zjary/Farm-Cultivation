@@ -95,6 +95,19 @@ CREATE TABLE `sys_oper_log` (
   PRIMARY KEY (`oper_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='操作日志记录';
 
+-- 7. 人员与员工映射表
+CREATE TABLE `person_link` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '映射ID',
+  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
+  `employee_id` bigint(20) NOT NULL COMMENT '员工ID',
+  `link_status` char(1) DEFAULT '0' COMMENT '映射状态（0正常 1停用）',
+  `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idx_person_link_user` (`user_id`),
+  UNIQUE KEY `idx_person_link_employee` (`employee_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='人员用户员工映射表';
+
 -- 初始数据
 INSERT INTO `sys_role` VALUES (1, '管理员', 'admin', 1, '0', '0', 'admin', now(), '', NULL, '超级管理员');
 INSERT INTO `sys_role` VALUES (2, '农场主', 'owner', 2, '0', '0', 'admin', now(), '', NULL, '农场主');

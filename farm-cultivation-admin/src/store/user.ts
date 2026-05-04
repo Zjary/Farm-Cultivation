@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { login as loginApi, getInfo as getInfoApi } from '@/api/user'
+import { login as loginApi, getUser } from '@/api/user'
 
 /**
  * 用户状态存储仓库，管理登录 Token 和用户信息
@@ -35,7 +35,8 @@ export const useUserStore = defineStore('user', () => {
       // 保存用户ID，支持多种数据结构
       const userData = response.data || response.data?.data || response
       console.log('userData:', userData)
-      const savedUserId = userData.userId || userData.user_id || userData.id || userData.data?.userId
+      const tokenUserId = /^mock_token_(\d+)$/.exec(newToken)?.[1]
+      const savedUserId = userData.userId || userData.user_id || userData.id || userData.data?.userId || tokenUserId
       console.log('尝试保存userId:', savedUserId)
       
       if (savedUserId) {
@@ -66,8 +67,12 @@ export const useUserStore = defineStore('user', () => {
         }
       }
       
-      const res: any = await getInfoApi({ userId: userId.value })
-      const user = res.user || {}
+      if (!userId.value) {
+        throw new Error('缺少用户ID，无法获取用户信息')
+      }
+
+     const res: any = await getUser(userId.value)
+      const user = res.user || res || {}
       name.value = user.username || user.userName || ''
       avatar.value = user.avatar || ''
       
@@ -103,7 +108,7 @@ export const useUserStore = defineStore('user', () => {
       
       roles.value = roleData
       
-      // 根据角色生成权限列表
+      // 根据角色生成菜单权限列表，侧边栏会按这些权限过滤目录和页面
       permissions.value = generatePermissionsByRole(roles.value)
       
       console.log('用户信息:', { name: name.value, roles: roles.value, permissions: permissions.value })
@@ -117,8 +122,75 @@ export const useUserStore = defineStore('user', () => {
    * 根据角色生成权限列表
    */
   function generatePermissionsByRole(roleList: string[]) {
-    // 所有角色都拥有完全访问权限
-    return ['*:*:*']
+    const rolePermissionMap: Record<string, string[]> = {
+      admin: ['*:*:*'],
+      owner: [
+        'dashboard:overview:list',
+        'dashboard:board:list',
+        'base:plot:list',
+        'base:plot:add',
+        'base:plot:edit',
+        'base:plot:remove',
+        'base:crop:list',
+        'base:crop:add',
+        'base:crop:edit',
+        'base:crop:remove',
+        'base:employee:list',
+        'plant:plan:list',
+        'plant:audit:list',
+        'plant:change:list',
+        'input:catalog:list',
+        'input:category:list',
+        'input:supplier:list',
+        'input:inventory:list',
+        'input:stockRecord:list',
+        'input:usage:list',
+        'task:info:list',
+        'task:execution:list',
+        'task:inspection:list',
+        'task:anomaly:list',
+        'trace:record:list',
+        'trace:report:list',
+        'trace:record:generate',
+        'file:file:list',
+        'file:bizLink:list'
+      ],
+      worker: [
+        'dashboard:overview:list',
+        'dashboard:board:list',
+        'plant:plan:list',
+        'input:catalog:list',
+        'input:inventory:list',
+        'input:stockRecord:list',
+        'input:usage:list',
+        'task:info:list',
+        'task:execution:list',
+        'task:anomaly:list',
+        'file:file:list'
+      ],
+      inspector: [
+        'dashboard:overview:list',
+        'dashboard:board:list',
+        'plant:plan:list',
+        'task:info:list',
+        'task:execution:list',
+        'task:inspection:list',
+        'task:anomaly:list',
+        'trace:record:list',
+        'trace:report:list',
+        'trace:record:generate',
+        'file:file:list'
+      ]
+    }
+
+    const permissionSet = new Set<string>()
+    roleList.forEach((role) => {
+      const roleKey = String(role)
+      const rolePermissions = rolePermissionMap[roleKey] || []
+      rolePermissions.forEach((permission) => permissionSet.add(permission))
+    })
+
+    return Array.from(permissionSet)
   }
 
   /**

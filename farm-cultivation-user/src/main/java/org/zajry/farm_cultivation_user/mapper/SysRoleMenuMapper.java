@@ -1,5 +1,7 @@
 package org.zajry.farm_cultivation_user.mapper;
 
+import org.apache.ibatis.annotations.Param;
+
 import java.util.List;
 
 /**
@@ -20,7 +22,7 @@ public interface SysRoleMenuMapper {
     /**
      * 批量新增角色菜单关联
      */
-    int batchRoleMenu(List<Long[]> roleMenuList);
+    int batchRoleMenu(@Param("roleId") Long roleId, @Param("menuIds") Long[] menuIds);
 
     /**
      * 根据角色ID查询菜单ID列表

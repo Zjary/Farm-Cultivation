@@ -17,14 +17,14 @@ export default defineConfig({
     },
   },
   server: {
-    host: '127.0.0.1',
+    host: '0.0.0.0',
     port: 3000,
     open: true,
     proxy: {
-      '/api': {
+      '/mapapi': {
         target: 'http://localhost:8089', // 匹配实际后端网关地址
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ''),
+        rewrite: (path) => path.replace(/^\/mapapi/, ''),
       },
     },
   },

@@ -35,4 +35,9 @@ public class TaskExecutionController {
     public Result<Integer> edit(@RequestBody TaskExecution taskExecution) {
         return Result.success(taskExecutionService.updateTaskExecution(taskExecution));
     }
+
+    @DeleteMapping("/{executionId}")
+    public Result<Integer> remove(@PathVariable("executionId") Long executionId) {
+        return Result.success(taskExecutionService.deleteTaskExecutionById(executionId));
+    }
 }

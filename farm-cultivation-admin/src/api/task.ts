@@ -76,6 +76,13 @@ export function updateExecution(data: any) {
   })
 }
 
+export function delExecution(executionId: number | string) {
+  return request({
+    url: '/task/execution/' + executionId,
+    method: 'delete'
+  })
+}
+
 /** 验收记录列表 */
 export function listInspection(query: any) {
   return request({
@@ -98,6 +105,21 @@ export function addInspection(data: any) {
     url: '/task/inspection',
     method: 'post',
     data: data
+  })
+}
+
+export function updateInspection(data: any) {
+  return request({
+    url: '/task/inspection',
+    method: 'put',
+    data: data
+  })
+}
+
+export function delInspection(inspectionId: number | string) {
+  return request({
+    url: '/task/inspection/' + inspectionId,
+    method: 'delete'
   })
 }
 
@@ -130,5 +152,12 @@ export function updateAnomaly(data: any) {
     url: '/task/anomaly',
     method: 'put',
     data: data
+  })
+}
+
+export function delAnomaly(anomalyId: number | string) {
+  return request({
+    url: '/task/anomaly/' + anomalyId,
+    method: 'delete'
   })
 }

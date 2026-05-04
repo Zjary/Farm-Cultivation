@@ -22,30 +22,37 @@
         <result property="updateBy"        column="update_by"        />
         <result property="updateTime"      column="update_time"      />
         <result property="remark"          column="remark"          />
+        <result property="planName"        column="plan_name"        />
+        <result property="plotName"        column="plot_name"        />
     </resultMap>
 
     <sql id="selectTaskInfoVo">
-        select task_id, task_no, task_name, task_type, plan_id, plot_id, executor_id, executor_name, deadline, quality_standard, status, del_flag, create_by, create_time, update_by, update_time, remark from task_info
+        select t.task_id, t.task_no, t.task_name, t.task_type, t.plan_id, t.plot_id, t.executor_id, t.executor_name,
+               t.deadline, t.quality_standard, t.status, t.del_flag, t.create_by, t.create_time, t.update_by, t.update_time, t.remark,
+               p.plan_name, bp.location as plot_name
+        from task_info t
+        left join farm_plant.plant_plan p on t.plan_id = p.plan_id and p.del_flag = '0'
+        left join farm_base.base_plot bp on t.plot_id = bp.plot_id and bp.del_flag = '0'
     </sql>
 
     <select id="selectTaskInfoList" parameterType="org.zajry.farm_cultivation_common.domain.task.TaskInfo" resultMap="TaskInfoResult">
         <include refid="selectTaskInfoVo"/>
         <where>
-            del_flag = '0'
-            <if test="taskNo != null and taskNo != ''"> and task_no like concat('%', #{taskNo}, '%')</if>
-            <if test="taskName != null and taskName != ''"> and task_name like concat('%', #{taskName}, '%')</if>
-            <if test="taskType != null and taskType != ''"> and task_type = #{taskType}</if>
-            <if test="status != null and status != ''"> and status = #{status}</if>
-            <if test="executorId != null"> and executor_id = #{executorId}</if>
-            <if test="plotId != null"> and plot_id = #{plotId}</if>
-            <if test="planId != null"> and plan_id = #{planId}</if>
+            t.del_flag = '0'
+            <if test="taskNo != null and taskNo != ''"> and t.task_no like concat('%', #{taskNo}, '%')</if>
+            <if test="taskName != null and taskName != ''"> and t.task_name like concat('%', #{taskName}, '%')</if>
+            <if test="taskType != null and taskType != ''"> and t.task_type = #{taskType}</if>
+            <if test="status != null and status != ''"> and t.status = #{status}</if>
+            <if test="executorId != null"> and t.executor_id = #{executorId}</if>
+            <if test="plotId != null"> and t.plot_id = #{plotId}</if>
+            <if test="planId != null"> and t.plan_id = #{planId}</if>
         </where>
-        order by create_time desc
+        order by t.create_time desc
     </select>
 
     <select id="selectTaskInfoById" parameterType="Long" resultMap="TaskInfoResult">
         <include refid="selectTaskInfoVo"/>
-        where task_id = #{taskId} and del_flag = '0'
+        where t.task_id = #{taskId} and t.del_flag = '0'
     </select>
 
     <insert id="insertTaskInfo" parameterType="org.zajry.farm_cultivation_common.domain.task.TaskInfo" useGeneratedKeys="true" keyProperty="taskId">

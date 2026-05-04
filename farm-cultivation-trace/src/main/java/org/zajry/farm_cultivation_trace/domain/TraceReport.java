@@ -10,6 +10,7 @@ import java.util.Date;
 public class TraceReport {
     private Long reportId;
     private Long traceId;
+    private String traceNo;
     private String reportName;
     private String reportUrl;
     private String createBy;

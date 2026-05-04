@@ -10,6 +10,7 @@ import java.util.List;
 public interface IInputInventoryService {
     InputInventory selectInventoryById(Long inventoryId);
     List<InputInventory> selectInventoryList(InputInventory inventory);
+    long countInventoryList(InputInventory inventory);
     int insertInventory(InputInventory inventory);
     int updateInventory(InputInventory inventory);
     int deleteInventoryById(Long inventoryId);

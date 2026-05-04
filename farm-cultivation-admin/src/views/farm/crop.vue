@@ -3,11 +3,20 @@
     <el-card shadow="never">
       <div class="table-header">
         <el-form :inline="true" :model="searchForm" class="demo-form-inline">
+          <el-form-item label="类型">
+            <el-select v-model="searchForm.cropType" placeholder="全部类型" clearable style="width: 150px">
+              <el-option label="普通作物" value="0" />
+              <el-option label="种子/种苗" value="1" />
+            </el-select>
+          </el-form-item>
           <el-form-item label="作物名称">
             <el-input v-model="searchForm.cropName" placeholder="请输入作物名称" clearable />
           </el-form-item>
           <el-form-item label="品种">
             <el-input v-model="searchForm.variety" placeholder="请输入品种" clearable />
+          </el-form-item>
+          <el-form-item label="种子批次">
+            <el-input v-model="searchForm.seedBatchNo" placeholder="请输入种子批次号" clearable />
           </el-form-item>
           <el-form-item label="状态">
             <el-select v-model="searchForm.status" placeholder="选择状态" clearable style="width: 150px">
@@ -21,14 +30,22 @@
           </el-form-item>
         </el-form>
         <div class="table-actions">
-          <el-button type="primary" icon="Plus" @click="handleAdd">新增作物</el-button>
+          <el-button type="primary" icon="Plus" v-hasPermi="['base:crop:add']" @click="handleAdd">新增档案</el-button>
         </div>
       </div>
 
       <el-table v-loading="loading" :data="cropList" border style="width: 100%">
         <el-table-column type="index" label="序号" width="60" align="center" />
+        <el-table-column prop="cropType" label="类型" width="110" align="center">
+          <template #default="scope">
+            <el-tag :type="scope.row.cropType === '1' ? 'warning' : 'success'">
+              {{ scope.row.cropType === '1' ? '种子/种苗' : '普通作物' }}
+            </el-tag>
+          </template>
+        </el-table-column>
         <el-table-column prop="cropName" label="作物名称" min-width="120" align="center" />
         <el-table-column prop="variety" label="品种" min-width="120" align="center" />
+        <el-table-column prop="seedBatchNo" label="种子批次" min-width="140" align="center" show-overflow-tooltip />
         <el-table-column prop="growthCycle" label="生长周期(天)" width="120" align="center" />
         <el-table-column prop="suitableCondition" label="适宜条件" min-width="150" align="center" show-overflow-tooltip />
         <el-table-column prop="status" label="状态" width="100" align="center">
@@ -41,8 +58,8 @@
         <el-table-column prop="remark" label="备注" min-width="150" align="center" show-overflow-tooltip />
         <el-table-column label="操作" width="180" fixed="right" align="center">
           <template #default="scope">
-            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button link type="primary" icon="Edit" v-hasPermi="['base:crop:edit']" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button link type="danger" icon="Delete" v-hasPermi="['base:crop:remove']" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -62,6 +79,12 @@
 
     <el-dialog v-model="dialogVisible" :title="dialogTitle" width="500px" append-to-body>
       <el-form ref="cropFormRef" :model="cropForm" :rules="cropRules" label-width="100px">
+        <el-form-item label="类型" prop="cropType">
+          <el-radio-group v-model="cropForm.cropType">
+            <el-radio value="0">普通作物</el-radio>
+            <el-radio value="1">种子/种苗</el-radio>
+          </el-radio-group>
+        </el-form-item>
         <el-form-item label="作物名称" prop="cropName">
           <el-input v-model="cropForm.cropName" placeholder="请输入作物名称" />
         </el-form-item>
@@ -71,6 +94,48 @@
         <el-form-item label="生长周期" prop="growthCycle">
           <el-input-number v-model="cropForm.growthCycle" :min="1" style="width: 100%" />
         </el-form-item>
+        <template v-if="cropForm.cropType === '1'">
+          <el-form-item label="种子批次">
+            <el-input v-model="cropForm.seedBatchNo" placeholder="请输入种子批次号" />
+          </el-form-item>
+          <el-form-item label="供应商">
+            <el-input v-model="cropForm.supplierName" placeholder="请输入供应商名称" />
+          </el-form-item>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="来源类型">
+                <el-select v-model="cropForm.sourceType" placeholder="请选择来源" style="width: 100%">
+                  <el-option label="采购" value="采购" />
+                  <el-option label="自留" value="自留" />
+                  <el-option label="其他" value="其他" />
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="采购日期">
+                <el-date-picker v-model="cropForm.purchaseDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" style="width: 100%" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="采购数量">
+                <el-input-number v-model="cropForm.purchaseQuantity" :min="0" :precision="2" style="width: 100%" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="单位">
+                <el-input v-model="cropForm.unit" placeholder="如 kg、袋" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-form-item label="合格证号">
+            <el-input v-model="cropForm.certificateNo" placeholder="请输入合格证号" />
+          </el-form-item>
+          <el-form-item label="检疫证明">
+            <el-input v-model="cropForm.quarantineNo" placeholder="请输入检疫证明编号" />
+          </el-form-item>
+        </template>
         <el-form-item label="适宜条件" prop="suitableCondition">
           <el-input v-model="cropForm.suitableCondition" type="textarea" placeholder="请输入适宜条件" />
         </el-form-item>
@@ -107,8 +172,10 @@ const total = ref(0)
 const cropList = ref<any[]>([])
 
 const searchForm = reactive({
+  cropType: '',
   cropName: '',
   variety: '',
+  seedBatchNo: '',
   status: ''
 })
 
@@ -124,9 +191,18 @@ const cropFormRef = ref()
 
 const cropForm = reactive({
   cropId: undefined,
+  cropType: '0',
   cropName: '',
   variety: '',
   growthCycle: 90,
+  seedBatchNo: '',
+  supplierName: '',
+  sourceType: '',
+  purchaseDate: '',
+  purchaseQuantity: undefined,
+  unit: '',
+  certificateNo: '',
+  quarantineNo: '',
   suitableCondition: '',
   technicalPoints: '',
   status: '0',
@@ -134,6 +210,7 @@ const cropForm = reactive({
 })
 
 const cropRules = {
+  cropType: [{ required: true, message: '请选择类型', trigger: 'change' }],
   cropName: [{ required: true, message: '请输入作物名称', trigger: 'blur' }],
   variety: [{ required: true, message: '请输入品种', trigger: 'blur' }],
   growthCycle: [{ required: true, message: '请输入生长周期', trigger: 'blur' }]
@@ -142,8 +219,8 @@ const cropRules = {
 const getList = () => {
   loading.value = true
   listCrop({ ...searchForm, ...queryParams }).then((res: any) => {
-    cropList.value = Array.isArray(res) ? res : []
-    total.value = cropList.value.length
+    cropList.value = Array.isArray(res.rows) ? res.rows : []
+    total.value = Number(res.total || 0)
     loading.value = false
   }).catch(() => {
     loading.value = false
@@ -158,20 +235,22 @@ const handleSearch = () => {
 const resetSearch = () => {
   searchForm.cropName = ''
   searchForm.variety = ''
+  searchForm.cropType = ''
+  searchForm.seedBatchNo = ''
   searchForm.status = ''
   handleSearch()
 }
 
 const handleAdd = () => {
   isEdit.value = false
-  dialogTitle.value = '新增作物'
+  dialogTitle.value = '新增档案'
   resetForm()
   dialogVisible.value = true
 }
 
 const handleEdit = (row: any) => {
   isEdit.value = true
-  dialogTitle.value = '修改作物'
+  dialogTitle.value = '修改档案'
   resetForm()
   getCrop(row.cropId).then((res: any) => {
     const cropData = Array.isArray(res) ? (res[0] || {}) : (res || {})
@@ -209,9 +288,18 @@ const handleCurrentChange = (val: number) => {
 const resetForm = () => {
   Object.assign(cropForm, {
     cropId: undefined,
+    cropType: '0',
     cropName: '',
     variety: '',
     growthCycle: 90,
+    seedBatchNo: '',
+    supplierName: '',
+    sourceType: '',
+    purchaseDate: '',
+    purchaseQuantity: undefined,
+    unit: '',
+    certificateNo: '',
+    quarantineNo: '',
     suitableCondition: '',
     technicalPoints: '',
     status: '0',

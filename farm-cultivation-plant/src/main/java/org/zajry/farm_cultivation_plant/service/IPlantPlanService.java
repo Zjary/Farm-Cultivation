@@ -8,6 +8,7 @@ public interface IPlantPlanService {
     PlantPlan selectPlantPlanById(Long planId);
 
     List<PlantPlan> selectPlantPlanList(PlantPlan plantPlan);
+    long countPlantPlanList(PlantPlan plantPlan);
 
     int insertPlantPlan(PlantPlan plantPlan);
 

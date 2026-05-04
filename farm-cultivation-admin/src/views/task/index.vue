@@ -44,12 +44,13 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="280" fixed="right" align="center">
+        <el-table-column label="操作" width="320" fixed="right" align="center">
           <template #default="scope">
             <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)">编辑</el-button>
             <el-button link type="success" v-if="scope.row.status === '0'" @click="patchStatus(scope.row, '1')">领取</el-button>
             <el-button link type="warning" v-if="scope.row.status === '1'" @click="patchStatus(scope.row, '4')">提交验收</el-button>
             <el-button link type="info" @click="goExecution(scope.row)">反馈</el-button>
+            <el-button link type="success" @click="goAttachments(scope.row)">附件</el-button>
             <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
@@ -97,14 +98,14 @@
           <el-col :span="12">
             <el-form-item label="关联计划" prop="planId">
               <el-select v-model="taskForm.planId" placeholder="选择计划" style="width: 100%" filterable>
-                <el-option v-for="item in planOptions" :key="item.planId" :label="item.planName" :value="item.planId" />
+                <el-option v-for="item in planOptions" :key="item.planId" :label="item.planName || item.planNo" :value="item.planId" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="关联地块" prop="plotId">
               <el-select v-model="taskForm.plotId" placeholder="选择地块" style="width: 100%" filterable>
-                <el-option v-for="item in plotOptions" :key="item.plotId" :label="item.plotName" :value="item.plotId" />
+                <el-option v-for="item in plotOptions" :key="item.plotId" :label="item.location || item.plotNo" :value="item.plotId" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -157,6 +158,8 @@ const taskList = ref<any[]>([])
 const plotOptions = ref<any[]>([])
 const userOptions = ref<any[]>([])
 const planOptions = ref<any[]>([])
+const plotNameMap = reactive<Record<number, string>>({})
+const planNameMap = reactive<Record<number, string>>({})
 
 const searchForm = reactive({
   taskNo: '',
@@ -216,7 +219,12 @@ const getStatusType = (status: string) => {
 const getList = () => {
   loading.value = true
   listTask({ ...searchForm, ...queryParams }).then((res: any) => {
-    taskList.value = Array.isArray(res) ? res : []
+    const rows = Array.isArray(res) ? res : []
+    taskList.value = rows.map((item: any) => ({
+      ...item,
+      planName: item.planName || planNameMap[Number(item.planId)] || '',
+      plotName: item.plotName || plotNameMap[Number(item.plotId)] || ''
+    }))
     total.value = taskList.value.length
     loading.value = false
   }).catch(() => {
@@ -226,13 +234,35 @@ const getList = () => {
 
 const getOptions = () => {
   listPlot({ pageNum: 1, pageSize: 200 }).then((res: any) => {
-    plotOptions.value = Array.isArray(res) ? res : []
+    plotOptions.value = Array.isArray(res.rows) ? res.rows : []
+    plotOptions.value.forEach((item: any) => {
+      if (item.plotId != null) {
+        plotNameMap[Number(item.plotId)] = item.location || item.plotNo || ''
+      }
+    })
+    if (taskList.value.length) {
+      taskList.value = taskList.value.map((item: any) => ({
+        ...item,
+        plotName: item.plotName || plotNameMap[Number(item.plotId)] || ''
+      }))
+    }
   })
   listUser({ pageNum: 1, pageSize: 200 }).then((res: any) => {
     userOptions.value = Array.isArray(res) ? res : []
   })
   listPlan({ pageNum: 1, pageSize: 200 }).then((res: any) => {
-    planOptions.value = Array.isArray(res) ? res : []
+    planOptions.value = Array.isArray(res.rows) ? res.rows : []
+    planOptions.value.forEach((item: any) => {
+      if (item.planId != null) {
+        planNameMap[Number(item.planId)] = item.planName || item.planNo || ''
+      }
+    })
+    if (taskList.value.length) {
+      taskList.value = taskList.value.map((item: any) => ({
+        ...item,
+        planName: item.planName || planNameMap[Number(item.planId)] || ''
+      }))
+    }
   })
 }
 
@@ -254,7 +284,14 @@ const patchStatus = (row: any, status: string) => {
 }
 
 const goExecution = (row: any) => {
-  router.push({ path: '/task/execution', query: { taskId: String(row.taskId) } })
+  router.push({ path: '/process/task-execution', query: { taskId: String(row.taskId) } })
+}
+
+const goAttachments = (row: any) => {
+  router.push({
+    path: '/process/attachments',
+    query: { bizType: 'task_info', bizId: String(row.taskId) }
+  })
 }
 
 const handleSearch = () => {

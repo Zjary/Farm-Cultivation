@@ -1,14 +1,48 @@
 import request from '@/utils/request'
 
-/** 将列表接口返回值统一为数组，避免非数组导致表格/分页报错 */
-export function unwrapPlantList(res: any): any[] {
-  if (Array.isArray(res)) return res
-  if (res != null && typeof res === 'object') {
-    if (Array.isArray(res.records)) return res.records
-    if (Array.isArray(res.rows)) return res.rows
-    if (Array.isArray(res.data)) return res.data
+export function normalizePlantPagedResult(res: any) {
+  if (Array.isArray(res)) {
+    return {
+      rows: res,
+      total: res.length,
+      pageNum: 1,
+      pageSize: res.length
+    }
   }
-  return []
+
+  if (res != null && typeof res === 'object') {
+    if (Array.isArray(res.rows)) {
+      return {
+        rows: res.rows,
+        total: Number(res.total ?? res.rows.length),
+        pageNum: Number(res.pageNum ?? 1),
+        pageSize: Number(res.pageSize ?? res.rows.length)
+      }
+    }
+    if (Array.isArray(res.records)) {
+      return {
+        rows: res.records,
+        total: Number(res.total ?? res.records.length),
+        pageNum: Number(res.pageNum ?? 1),
+        pageSize: Number(res.pageSize ?? res.records.length)
+      }
+    }
+    if (Array.isArray(res.data)) {
+      return {
+        rows: res.data,
+        total: Number(res.total ?? res.data.length),
+        pageNum: Number(res.pageNum ?? 1),
+        pageSize: Number(res.pageSize ?? res.data.length)
+      }
+    }
+  }
+
+  return {
+    rows: [],
+    total: 0,
+    pageNum: 1,
+    pageSize: 10
+  }
 }
 
 export function listPlan(query: any) {
@@ -16,7 +50,7 @@ export function listPlan(query: any) {
     url: '/plant/plan/list',
     method: 'get',
     params: query
-  }).then(unwrapPlantList)
+  }).then(normalizePlantPagedResult)
 }
 
 export function getPlan(planId: number) {
@@ -63,7 +97,7 @@ export function listPlanAudit(query: any) {
     url: '/plant/plan/audit/list',
     method: 'get',
     params: query
-  }).then(unwrapPlantList)
+  }).then(normalizePlantPagedResult)
 }
 
 export function addPlanAudit(data: any) {
@@ -80,7 +114,7 @@ export function listPlanChange(query: any) {
     url: '/plant/plan/change/list',
     method: 'get',
     params: query
-  }).then(unwrapPlantList)
+  }).then(normalizePlantPagedResult)
 }
 
 export function addPlanChange(data: any) {
@@ -96,5 +130,50 @@ export function updatePlanChange(data: any) {
     url: '/plant/plan/change',
     method: 'put',
     data: data
+  })
+}
+
+export function listHarvest(query: any) {
+  return request({
+    url: '/plant/harvest/list',
+    method: 'get',
+    params: query
+  }).then(normalizePlantPagedResult)
+}
+
+export function getHarvest(harvestId: number) {
+  return request({
+    url: '/plant/harvest/' + harvestId,
+    method: 'get'
+  })
+}
+
+export function addHarvest(data: any) {
+  return request({
+    url: '/plant/harvest',
+    method: 'post',
+    data
+  })
+}
+
+export function updateHarvest(data: any) {
+  return request({
+    url: '/plant/harvest',
+    method: 'put',
+    data
+  })
+}
+
+export function finishHarvest(harvestId: number | string) {
+  return request({
+    url: '/plant/harvest/finish/' + harvestId,
+    method: 'put'
+  })
+}
+
+export function delHarvest(harvestId: number | string) {
+  return request({
+    url: '/plant/harvest/' + harvestId,
+    method: 'delete'
   })
 }

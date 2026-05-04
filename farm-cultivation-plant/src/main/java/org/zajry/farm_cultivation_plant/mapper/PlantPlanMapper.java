@@ -18,6 +18,7 @@ public interface PlantPlanMapper {
      * 查询种植计划列表
      */
     List<PlantPlan> selectPlantPlanList(PlantPlan plantPlan);
+    long countPlantPlanList(PlantPlan plantPlan);
 
     /**
      * 新增种植计划

@@ -34,6 +34,23 @@ public class TaskInspectionServiceImpl implements ITaskInspectionService {
     @Override
     public int insertTaskInspection(TaskInspection taskInspection) {
         int rows = taskInspectionMapper.insertTaskInspection(taskInspection);
+        syncTaskStatus(taskInspection, rows);
+        return rows;
+    }
+
+    @Override
+    public int updateTaskInspection(TaskInspection taskInspection) {
+        int rows = taskInspectionMapper.updateTaskInspection(taskInspection);
+        syncTaskStatus(taskInspection, rows);
+        return rows;
+    }
+
+    @Override
+    public int deleteTaskInspectionById(Long inspectionId) {
+        return taskInspectionMapper.deleteTaskInspectionById(inspectionId);
+    }
+
+    private void syncTaskStatus(TaskInspection taskInspection, int rows) {
         if (rows > 0 && taskInspection.getTaskId() != null) {
             TaskInfo update = new TaskInfo();
             update.setTaskId(taskInspection.getTaskId());
@@ -44,7 +61,6 @@ public class TaskInspectionServiceImpl implements ITaskInspectionService {
             }
             taskInfoMapper.updateTaskInfo(update);
         }
-        return rows;
     }
 }
 

@@ -1,1 +1,8 @@
 org\zajry\farm_cultivation_user\domain\UserMenuAssignRequest.class
+org\zajry\farm_cultivation_user\domain\PersonForm.class
+org\zajry\farm_cultivation_user\controller\PersonController.class
+org\zajry\farm_cultivation_user\mapper\PersonLinkMapper.class
+org\zajry\farm_cultivation_user\service\impl\PersonServiceImpl.class
+org\zajry\farm_cultivation_user\domain\PersonView.class
+org\zajry\farm_cultivation_user\service\IPersonService.class
+org\zajry\farm_cultivation_user\domain\PersonLink.class

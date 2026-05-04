@@ -30,4 +30,14 @@ public class TaskInspectionController {
     public Result<Integer> add(@RequestBody TaskInspection taskInspection) {
         return Result.success(taskInspectionService.insertTaskInspection(taskInspection));
     }
+
+    @PutMapping
+    public Result<Integer> edit(@RequestBody TaskInspection taskInspection) {
+        return Result.success(taskInspectionService.updateTaskInspection(taskInspection));
+    }
+
+    @DeleteMapping("/{inspectionId}")
+    public Result<Integer> remove(@PathVariable("inspectionId") Long inspectionId) {
+        return Result.success(taskInspectionService.deleteTaskInspectionById(inspectionId));
+    }
 }

@@ -1,12 +1,17 @@
 package org.zajry.farm_cultivation_base.controller;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.zajry.farm_cultivation_common.domain.base.BasePlot;
 import org.zajry.farm_cultivation_base.service.IBasePlotService;
 import org.zajry.farm_cultivation_common.domain.Result;
+import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 地块信息Controller
@@ -14,6 +19,8 @@ import java.util.List;
 @RestController
 @RequestMapping("/plot")
 public class BasePlotController {
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
     @Autowired
     private IBasePlotService basePlotService;
 
@@ -21,9 +28,16 @@ public class BasePlotController {
      * 查询地块信息列表
      */
     @GetMapping("/list")
-    public Result<List<BasePlot>> list(BasePlot basePlot) {
+    public Result<Map<String, Object>> list(BasePlot basePlot) {
+        normalizePaging(basePlot);
         List<BasePlot> list = basePlotService.selectBasePlotList(basePlot);
-        return Result.success(list);
+        long total = basePlotService.countBasePlotList(basePlot);
+        Map<String, Object> data = new HashMap<>();
+        data.put("rows", list);
+        data.put("total", total);
+        data.put("pageNum", basePlot.getPageNum());
+        data.put("pageSize", basePlot.getPageSize());
+        return Result.success(data);
     }
 
     /**
@@ -39,6 +53,10 @@ public class BasePlotController {
      */
     @PostMapping
     public Result<Integer> add(@Validated @RequestBody BasePlot basePlot) {
+        Result<Integer> validation = validatePlotGeometry(basePlot);
+        if (validation != null) {
+            return validation;
+        }
         return Result.success(basePlotService.insertBasePlot(basePlot));
     }
 
@@ -47,6 +65,10 @@ public class BasePlotController {
      */
     @PutMapping
     public Result<Integer> edit(@Validated @RequestBody BasePlot basePlot) {
+        Result<Integer> validation = validatePlotGeometry(basePlot);
+        if (validation != null) {
+            return validation;
+        }
         return Result.success(basePlotService.updateBasePlot(basePlot));
     }
 
@@ -60,5 +82,46 @@ public class BasePlotController {
             rows += basePlotService.deleteBasePlotById(plotId);
         }
         return Result.success(rows);
+    }
+
+    private void normalizePaging(BasePlot basePlot) {
+        if (basePlot.getPageNum() == null || basePlot.getPageNum() < 1) {
+            basePlot.setPageNum(1);
+        }
+        if (basePlot.getPageSize() == null || basePlot.getPageSize() < 1) {
+            basePlot.setPageSize(10);
+        }
+    }
+
+    private Result<Integer> validatePlotGeometry(BasePlot basePlot) {
+        if (basePlot.getCenterLng() == null || basePlot.getCenterLat() == null) {
+            return Result.error("请先在地图中确定地块中心坐标");
+        }
+        if (isOutOfRange(basePlot.getCenterLng(), new BigDecimal("-180"), new BigDecimal("180"))) {
+            return Result.error("地块中心经度超出有效范围");
+        }
+        if (isOutOfRange(basePlot.getCenterLat(), new BigDecimal("-90"), new BigDecimal("90"))) {
+            return Result.error("地块中心纬度超出有效范围");
+        }
+        try {
+            List<Map<String, Object>> points = OBJECT_MAPPER.readValue(
+                    basePlot.getBoundaryPoints(),
+                    new TypeReference<List<Map<String, Object>>>() {}
+            );
+            if (points == null || points.size() < 3) {
+                return Result.error("地块边界至少需要 3 个点");
+            }
+        } catch (Exception e) {
+            return Result.error("地块边界数据格式不正确");
+        }
+
+        if (basePlot.getGeoJson() == null || basePlot.getGeoJson().trim().isEmpty()) {
+            return Result.error("地块 GeoJSON 不能为空");
+        }
+        return null;
+    }
+
+    private boolean isOutOfRange(BigDecimal value, BigDecimal min, BigDecimal max) {
+        return value.compareTo(min) < 0 || value.compareTo(max) > 0;
     }
 }

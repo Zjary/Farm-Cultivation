@@ -6,10 +6,9 @@ import request from '@/utils/request'
  */
 export function uploadFile(data: any) {
   return request({
-    url: '/file/upload',
+    url: '/file/file/upload',
     method: 'post',
-    data: data,
-    headers: { 'Content-Type': 'multipart/form-data' }
+    data: data
   })
 }
 
@@ -18,7 +17,7 @@ export function uploadFile(data: any) {
  */
 export function listFile(query: any) {
   return request({
-    url: '/file/list',
+    url: '/file/file/list',
     method: 'get',
     params: query
   })
@@ -30,7 +29,44 @@ export function listFile(query: any) {
  */
 export function delFile(fileId: number | string) {
   return request({
-    url: '/file/' + fileId,
+    url: '/file/file/' + fileId,
     method: 'delete'
   })
+}
+
+/**
+ * 查询文件详情
+ */
+export function getFile(fileId: number | string) {
+  return request({
+    url: '/file/file/' + fileId,
+    method: 'get'
+  })
+}
+
+/**
+ * 按业务对象查询附件
+ */
+export function listBizFiles(query: { bizType: string; bizId: number | string }) {
+  return request({
+    url: '/file/file/biz/list',
+    method: 'get',
+    params: query
+  })
+}
+
+/**
+ * 批量绑定文件到业务对象
+ */
+export function bindBizFiles(data: any) {
+  return request({
+    url: '/file/file/biz/bind',
+    method: 'post',
+    data: data
+  })
+}
+
+export function getFileDownloadUrl(fileName: string) {
+  const baseURL = import.meta.env.VITE_APP_BASE_API || '/api'
+  return `${baseURL}/file/file/download/${fileName}`
 }

@@ -7,7 +7,9 @@ import org.springframework.web.bind.annotation.*;
 import org.zajry.farm_cultivation_base.domain.BaseEmployee;
 import org.zajry.farm_cultivation_base.service.IBaseEmployeeService;
 import org.zajry.farm_cultivation_common.domain.Result;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 员工信息Controller
@@ -23,9 +25,16 @@ public class BaseEmployeeController {
      * 查询员工信息列表
      */
     @GetMapping("/list")
-    public Result<List<BaseEmployee>> list(BaseEmployee employee) {
+    public Result<Map<String, Object>> list(BaseEmployee employee) {
+        normalizePaging(employee);
         List<BaseEmployee> list = baseEmployeeService.selectBaseEmployeeList(employee);
-        return Result.success(list);
+        long total = baseEmployeeService.countBaseEmployeeList(employee);
+        Map<String, Object> data = new HashMap<>();
+        data.put("rows", list);
+        data.put("total", total);
+        data.put("pageNum", employee.getPageNum());
+        data.put("pageSize", employee.getPageSize());
+        return Result.success(data);
     }
 
     /**
@@ -50,6 +59,15 @@ public class BaseEmployeeController {
     @PostMapping
     public Result<Integer> add(@Validated @RequestBody BaseEmployee employee) {
         return Result.success(baseEmployeeService.insertBaseEmployee(employee));
+    }
+
+    /**
+     * 新增员工信息并返回完整员工对象，供人员聚合接口建立映射。
+     */
+    @PostMapping("/create")
+    public Result<BaseEmployee> create(@Validated @RequestBody BaseEmployee employee) {
+        baseEmployeeService.insertBaseEmployee(employee);
+        return Result.success(employee);
     }
 
     /**
@@ -78,5 +96,14 @@ public class BaseEmployeeController {
     @PutMapping("/status")
     public Result<Integer> changeStatus(@RequestBody BaseEmployee employee) {
         return Result.success(baseEmployeeService.updateBaseEmployee(employee));
+    }
+
+    private void normalizePaging(BaseEmployee employee) {
+        if (employee.getPageNum() == null || employee.getPageNum() < 1) {
+            employee.setPageNum(1);
+        }
+        if (employee.getPageSize() == null || employee.getPageSize() < 1) {
+            employee.setPageSize(10);
+        }
     }
 }

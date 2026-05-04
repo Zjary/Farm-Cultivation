@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.zajry.farm_cultivation_plant.mapper.PlantPlanChangeMapper">
+
+    <resultMap type="org.zajry.farm_cultivation_plant.domain.PlantPlanChange" id="ChangeResult">
+        <id property="changeId" column="change_id"/>
+        <result property="planId" column="plan_id"/>
+        <result property="changeContent" column="change_content"/>
+        <result property="changeReason" column="change_reason"/>
+        <result property="status" column="status"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="ChangeResult">
+        select change_id, plan_id, change_content, change_reason, status, create_by, create_time
+        from plant_plan_change where change_id = #{changeId}
+    </select>
+
+    <sql id="changeWhere">
+        <where>
+            <if test="planId != null">and plan_id = #{planId}</if>
+            <if test="status != null and status != ''">and status = #{status}</if>
+        </where>
+    </sql>
+
+    <select id="selectList" resultMap="ChangeResult">
+        select change_id, plan_id, change_content, change_reason, status, create_by, create_time
+        from plant_plan_change
+        <include refid="changeWhere"/>
+        order by create_time desc
+        <if test="pageNum != null and pageSize != null">
+            <bind name="offset" value="(pageNum - 1) * pageSize"/>
+            limit #{pageSize} offset #{offset}
+        </if>
+    </select>
+
+    <select id="countList" resultType="long">
+        select count(1)
+        from plant_plan_change
+        <include refid="changeWhere"/>
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="changeId">
+        insert into plant_plan_change(plan_id, change_content, change_reason, status, create_by, create_time)
+        values(#{planId}, #{changeContent}, #{changeReason}, #{status}, #{createBy}, NOW())
+    </insert>
+
+    <update id="update">
+        update plant_plan_change
+        <set>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="changeContent != null">change_content = #{changeContent},</if>
+            <if test="changeReason != null">change_reason = #{changeReason},</if>
+        </set>
+        where change_id = #{changeId}
+    </update>
+</mapper>

@@ -1,0 +1,7 @@
+org\zajry\farm_cultivation_file\domain\SysFileBizLink.class
+org\zajry\farm_cultivation_file\service\ISysFileService.class
+org\zajry\farm_cultivation_file\domain\SysFileRecord.class
+org\zajry\farm_cultivation_file\service\impl\SysFileServiceImpl.class
+org\zajry\farm_cultivation_file\domain\FileBindRequest.class
+org\zajry\farm_cultivation_file\mapper\SysFileBizLinkMapper.class
+org\zajry\farm_cultivation_file\mapper\SysFileRecordMapper.class

@@ -1,0 +1,10 @@
+D:\develop\java\FarmCultivation\farm-cultivation-common\src\main\java\org\zajry\farm_cultivation_common\domain\Result.java
+D:\develop\java\FarmCultivation\farm-cultivation-common\src\main\java\org\zajry\farm_cultivation_common\exception\GlobalExceptionHandler.java
+D:\develop\java\FarmCultivation\farm-cultivation-common\src\main\java\org\zajry\farm_cultivation_common\domain\plant\PlantPlan.java
+D:\develop\java\FarmCultivation\farm-cultivation-common\src\main\java\org\zajry\farm_cultivation_common\domain\base\BaseEmployee.java
+D:\develop\java\FarmCultivation\farm-cultivation-common\src\main\java\org\zajry\farm_cultivation_common\domain\input\InputUsageRecord.java
+D:\develop\java\FarmCultivation\farm-cultivation-common\src\main\java\org\zajry\farm_cultivation_common\domain\base\BaseCrop.java
+D:\develop\java\FarmCultivation\farm-cultivation-common\src\main\java\org\zajry\farm_cultivation_common\domain\task\TaskInfo.java
+D:\develop\java\FarmCultivation\farm-cultivation-common\src\main\java\org\zajry\farm_cultivation_common\domain\base\BasePlot.java
+D:\develop\java\FarmCultivation\farm-cultivation-common\src\main\java\org\zajry\farm_cultivation_common\annotation\RequiresPermissions.java
+D:\develop\java\FarmCultivation\farm-cultivation-common\src\main\java\org\zajry\farm_cultivation_common\interceptor\PermissionInterceptor.java

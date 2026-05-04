@@ -16,24 +16,29 @@
         <result property="status"       column="status"       />
         <result property="createTime"   column="create_time"   />
         <result property="updateTime"   column="update_time"   />
+        <result property="plotName"     column="plot_name"     />
     </resultMap>
 
     <sql id="selectTaskAnomalyVo">
-        select anomaly_id, task_id, type, plot_id, reporter_id, reporter_name, content, photos, status, create_time, update_time from task_anomaly
+        select a.anomaly_id, a.task_id, a.type, a.plot_id, a.reporter_id, a.reporter_name, a.content, a.photos, a.status, a.create_time, a.update_time,
+               bp.location as plot_name
+        from task_anomaly a
+        left join farm_base.base_plot bp on a.plot_id = bp.plot_id and bp.del_flag = '0'
     </sql>
 
     <select id="selectTaskAnomalyList" parameterType="org.zajry.farm_cultivation_task.domain.TaskAnomaly" resultMap="TaskAnomalyResult">
         <include refid="selectTaskAnomalyVo"/>
         <where>
-            <if test="taskId != null"> and task_id = #{taskId}</if>
-            <if test="type != null and type != ''"> and type = #{type}</if>
-            <if test="status != null and status != ''"> and status = #{status}</if>
+            <if test="taskId != null"> and a.task_id = #{taskId}</if>
+            <if test="type != null and type != ''"> and a.type = #{type}</if>
+            <if test="status != null and status != ''"> and a.status = #{status}</if>
         </where>
+        order by a.create_time desc, a.anomaly_id desc
     </select>
 
     <select id="selectTaskAnomalyById" parameterType="Long" resultMap="TaskAnomalyResult">
         <include refid="selectTaskAnomalyVo"/>
-        where anomaly_id = #{anomalyId}
+        where a.anomaly_id = #{anomalyId}
     </select>
 
     <insert id="insertTaskAnomaly" parameterType="org.zajry.farm_cultivation_task.domain.TaskAnomaly" useGeneratedKeys="true" keyProperty="anomalyId">
@@ -63,10 +68,21 @@
     <update id="updateTaskAnomaly" parameterType="org.zajry.farm_cultivation_task.domain.TaskAnomaly">
         update task_anomaly
         <trim prefix="SET" suffixOverrides=",">
-            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="taskId != null">task_id = #{taskId},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="plotId != null">plot_id = #{plotId},</if>
+            <if test="reporterId != null">reporter_id = #{reporterId},</if>
+            <if test="reporterName != null">reporter_name = #{reporterName},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="photos != null">photos = #{photos},</if>
+            <if test="status != null">status = #{status},</if>
             update_time = sysdate()
         </trim>
         where anomaly_id = #{anomalyId}
     </update>
+
+    <delete id="deleteTaskAnomalyById" parameterType="Long">
+        delete from task_anomaly where anomaly_id = #{anomalyId}
+    </delete>
 
 </mapper>

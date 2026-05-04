@@ -61,11 +61,13 @@ service.interceptors.response.use(
 
     // 约定：code 为 200 表示业务处理成功
     if (res.code !== 200) {
-      ElMessage({
-        message: res.msg || res.message || '系统异常',
-        type: 'error',
-        duration: 5 * 1000,
-      })
+      if (!(response.config as any).silentError) {
+        ElMessage({
+          message: res.msg || res.message || '系统异常',
+          type: 'error',
+          duration: 5 * 1000,
+        })
+      }
 
       // 处理 Token 失效或鉴权失败的情况
       if (res.code === 401 || res.code === 403) {
@@ -110,11 +112,13 @@ service.interceptors.response.use(
     } else if (message.includes('Request failed with status code')) {
       message = '系统接口异常'
     }
-    ElMessage({
-      message: message,
-      type: 'error',
-      duration: 5 * 1000,
-    })
+    if (!(error.config as any)?.silentError) {
+      ElMessage({
+        message: message,
+        type: 'error',
+        duration: 5 * 1000,
+      })
+    }
     return Promise.reject(error)
   }
 )

@@ -19,7 +19,10 @@ public class InputStockRecord {
     private Long taskId;
     private Date createTime;
     private String remark;
+    private Integer pageNum;
+    private Integer pageSize;
 
     // 冗余字段用于展示
     private String catalogName;
+    private String unit;
 }

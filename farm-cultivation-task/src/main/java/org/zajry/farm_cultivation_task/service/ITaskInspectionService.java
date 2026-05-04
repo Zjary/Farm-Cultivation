@@ -10,4 +10,6 @@ public interface ITaskInspectionService {
     TaskInspection selectTaskInspectionById(Long inspectionId);
     List<TaskInspection> selectTaskInspectionList(TaskInspection taskInspection);
     int insertTaskInspection(TaskInspection taskInspection);
+    int updateTaskInspection(TaskInspection taskInspection);
+    int deleteTaskInspectionById(Long inspectionId);
 }

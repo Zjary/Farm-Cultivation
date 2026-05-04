@@ -3,6 +3,7 @@ package org.zajry.farm_cultivation_trace.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.zajry.farm_cultivation_common.domain.Result;
+import org.zajry.farm_cultivation_trace.domain.TraceGenerateResult;
 import org.zajry.farm_cultivation_trace.domain.TraceRecord;
 import org.zajry.farm_cultivation_trace.service.ITraceRecordService;
 import java.util.List;
@@ -47,7 +48,11 @@ public class TraceRecordController {
     }
 
     @PostMapping("/generate/{planId}")
-    public Result<String> generate(@PathVariable("planId") Long planId) {
-        return Result.success(traceRecordService.generateTraceData(planId));
+    public Result<TraceGenerateResult> generate(@PathVariable("planId") Long planId) {
+        try {
+            return Result.success(traceRecordService.generateTraceData(planId));
+        } catch (IllegalArgumentException e) {
+            return Result.error(e.getMessage());
+        }
     }
 }

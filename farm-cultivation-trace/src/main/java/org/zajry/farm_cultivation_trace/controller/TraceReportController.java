@@ -6,6 +6,7 @@ import org.zajry.farm_cultivation_common.domain.Result;
 import org.zajry.farm_cultivation_trace.domain.TraceReport;
 import org.zajry.farm_cultivation_trace.service.ITraceReportService;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 溯源报告Controller
@@ -29,5 +30,20 @@ public class TraceReportController {
     @PostMapping
     public Result<Integer> add(@RequestBody TraceReport traceReport) {
         return Result.success(traceReportService.insertTraceReport(traceReport));
+    }
+
+    @PutMapping
+    public Result<Integer> edit(@RequestBody TraceReport traceReport) {
+        return Result.success(traceReportService.updateTraceReport(traceReport));
+    }
+
+    @DeleteMapping("/{reportId}")
+    public Result<Integer> remove(@PathVariable("reportId") Long reportId) {
+        return Result.success(traceReportService.deleteTraceReportById(reportId));
+    }
+
+    @GetMapping("/stats")
+    public Result<Map<String, Object>> stats() {
+        return Result.success(traceReportService.selectTraceStats());
     }
 }

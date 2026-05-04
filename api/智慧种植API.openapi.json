@@ -1,0 +1,3161 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "智慧种植API",
+    "description": "管理",
+    "version": "1.0.0"
+  },
+  "tags": [],
+  "paths": {
+    "/user/login": {
+      "post": {
+        "summary": "登录",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "username",
+                  "password"
+                ]
+              },
+              "example": {
+                "username": "farm_worker_02",
+                "password": "123456"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "token": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "token"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "msg",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": {
+                    "token": "mock_token_2"
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/user/register": {
+      "post": {
+        "summary": "注册",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "username": "farm_worker_02",
+                "password": "password123",
+                "nickname": "张三",
+                "phone": "13800138000",
+                "email": "zhangsan@farm.com"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": "注册成功"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/user/user/list": {
+      "get": {
+        "summary": "查询用户列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": [
+                    {
+                      "userId": 1,
+                      "username": "admin",
+                      "password": "$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dMnvzhk7Y.I7C3/Pj.",
+                      "nickname": "管理员",
+                      "phone": "13800000000",
+                      "email": "admin@farm.com",
+                      "status": "0",
+                      "delFlag": "0",
+                      "loginIp": "127.0.0.1",
+                      "loginDate": "2026-03-09 21:00:35",
+                      "createBy": "admin",
+                      "createTime": "2026-03-09 21:00:35",
+                      "updateBy": "",
+                      "updateTime": null,
+                      "remark": "超级管理员",
+                      "roles": null,
+                      "roleIds": null
+                    },
+                    {
+                      "userId": 2,
+                      "username": "farm_worker_01",
+                      "password": "password123",
+                      "nickname": "张三",
+                      "phone": "13800138000",
+                      "email": "zhangsan@farm.com",
+                      "status": "0",
+                      "delFlag": "0",
+                      "loginIp": "",
+                      "loginDate": null,
+                      "createBy": "",
+                      "createTime": "2026-03-10 00:32:06",
+                      "updateBy": "",
+                      "updateTime": null,
+                      "remark": null,
+                      "roles": null,
+                      "roleIds": null
+                    },
+                    {
+                      "userId": 3,
+                      "username": "farm_worker_02",
+                      "password": "123456",
+                      "nickname": "张三",
+                      "phone": "13800138000",
+                      "email": "zhangsan@farm.com",
+                      "status": "0",
+                      "delFlag": "0",
+                      "loginIp": "",
+                      "loginDate": null,
+                      "createBy": "",
+                      "createTime": "2026-03-16 23:40:00",
+                      "updateBy": "",
+                      "updateTime": null,
+                      "remark": null,
+                      "roles": null,
+                      "roleIds": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/user/user/1": {
+      "get": {
+        "summary": "获取用户详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": {
+                    "userId": 1,
+                    "username": "admin",
+                    "password": "$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dMnvzhk7Y.I7C3/Pj.",
+                    "nickname": "管理员",
+                    "phone": "13800000000",
+                    "email": "admin@farm.com",
+                    "status": "0",
+                    "delFlag": "0",
+                    "loginIp": "127.0.0.1",
+                    "loginDate": "2026-03-09 21:00:35",
+                    "createBy": "admin",
+                    "createTime": "2026-03-09 21:00:35",
+                    "updateBy": "",
+                    "updateTime": null,
+                    "remark": "超级管理员",
+                    "roles": null,
+                    "roleIds": null
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/user/user": {
+      "post": {
+        "summary": "新增用户",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "username": "farm_worker_12",
+                "password": "123456",
+                "nickname": "张三",
+                "phone": "13800138000",
+                "email": "zhangsan@farm.com"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "summary": "修改用户",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "username": "farm_worker_12",
+                "password": "123456",
+                "nickname": "李四",
+                "phone": "13800138000",
+                "email": "zhangsan@farm.com"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 0
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/user/user/4": {
+      "delete": {
+        "summary": "删除用户",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": {
+                    "userId": 4,
+                    "username": "farm_worker_12",
+                    "password": "123456",
+                    "nickname": "张三",
+                    "phone": "13800138000",
+                    "email": "zhangsan@farm.com",
+                    "status": "0",
+                    "delFlag": "0",
+                    "loginIp": "",
+                    "loginDate": null,
+                    "createBy": "",
+                    "createTime": "2026-03-16 23:44:20",
+                    "updateBy": "",
+                    "updateTime": null,
+                    "remark": null,
+                    "roles": null,
+                    "roleIds": null
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/base/plot": {
+      "post": {
+        "summary": "新增地块 (Plot)",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "plotNo": "t1",
+                "area": 50.5,
+                "location": "农场西北角",
+                "soilType": "黑土",
+                "status": "0"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "summary": "修改地块信息",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "plotId": "2",
+                "plotNo": "t2",
+                "area": 50.5,
+                "location": "农场东北角",
+                "soilType": "黄土",
+                "status": "0"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 0
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/base/crop": {
+      "post": {
+        "summary": "新增作物 (Crop)",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "cropName": "红富士苹果",
+                "category": "水果",
+                "variety": "晚熟品种",
+                "growthCycle": 180
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "summary": "修改作物品种",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "cropId": "3",
+                "cropName": "红富士苹果",
+                "category": "水果",
+                "variety": "晚熟品种",
+                "growthCycle": 180
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/base/plot/list": {
+      "get": {
+        "summary": "查询地块信息列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": [
+                    {
+                      "plotId": 1,
+                      "plotNo": "t1",
+                      "location": "农场西北角",
+                      "area": 50.5,
+                      "soilType": "黑土",
+                      "fertilityLevel": null,
+                      "status": "0",
+                      "delFlag": "0",
+                      "createBy": "",
+                      "createTime": "2026-03-09T18:24:45.000+00:00",
+                      "updateBy": "",
+                      "updateTime": null,
+                      "remark": null
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/base/plot/1": {
+      "get": {
+        "summary": "获取地块详细信息",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/base/crop/list": {
+      "get": {
+        "summary": "查询作物品种列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": [
+                    {
+                      "cropId": 1,
+                      "cropName": "红富士苹果",
+                      "variety": "晚熟品种",
+                      "growthCycle": 180,
+                      "suitableCondition": null,
+                      "technicalPoints": null,
+                      "status": "0",
+                      "delFlag": "0",
+                      "createBy": "",
+                      "createTime": "2026-03-09T18:27:01.000+00:00",
+                      "updateBy": "",
+                      "updateTime": null,
+                      "remark": null
+                    },
+                    {
+                      "cropId": 2,
+                      "cropName": "红富士苹果",
+                      "variety": "晚熟品种",
+                      "growthCycle": 180,
+                      "suitableCondition": null,
+                      "technicalPoints": null,
+                      "status": "0",
+                      "delFlag": "0",
+                      "createBy": "",
+                      "createTime": "2026-03-13T08:55:14.000+00:00",
+                      "updateBy": "",
+                      "updateTime": null,
+                      "remark": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/base/crop/2": {
+      "get": {
+        "summary": "获取作物品种详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": {
+                    "cropId": 2,
+                    "cropName": "红富士苹果",
+                    "variety": "晚熟品种",
+                    "growthCycle": 180,
+                    "suitableCondition": null,
+                    "technicalPoints": null,
+                    "status": "0",
+                    "delFlag": "0",
+                    "createBy": "",
+                    "createTime": "2026-03-13T08:55:14.000+00:00",
+                    "updateBy": "",
+                    "updateTime": null,
+                    "remark": null
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/base/crop/3": {
+      "delete": {
+        "summary": "删除作物品种",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/base/plot/2": {
+      "delete": {
+        "summary": "删除地块信息",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 0
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/plant/plan/list": {
+      "get": {
+        "summary": "查询种植计划列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": [
+                    {
+                      "planId": 1,
+                      "planNo": "2026ta",
+                      "planName": "2026春季苹果种植计划",
+                      "year": null,
+                      "season": null,
+                      "plotId": 1,
+                      "cropId": 1,
+                      "expectedArea": null,
+                      "expectedYield": null,
+                      "startTime": "2026-03-20 00:00:00",
+                      "endTime": "2026-09-20 00:00:00",
+                      "status": "0",
+                      "progress": null,
+                      "delFlag": "0",
+                      "createBy": "",
+                      "createTime": "2026-03-10 02:50:29",
+                      "updateBy": "",
+                      "updateTime": null,
+                      "remark": null,
+                      "plot": null,
+                      "crop": null
+                    },
+                    {
+                      "planId": 2,
+                      "planNo": "2025ta",
+                      "planName": "2025春季葡萄种植计划",
+                      "year": 2025,
+                      "season": "春季",
+                      "plotId": 1,
+                      "cropId": 1,
+                      "expectedArea": null,
+                      "expectedYield": null,
+                      "startTime": "2026-03-20 00:00:00",
+                      "endTime": "2026-09-20 00:00:00",
+                      "status": "0",
+                      "progress": null,
+                      "delFlag": "0",
+                      "createBy": "",
+                      "createTime": "2026-03-14 15:04:18",
+                      "updateBy": "",
+                      "updateTime": null,
+                      "remark": null,
+                      "plot": null,
+                      "crop": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/plant/plan/1": {
+      "get": {
+        "summary": "获取种植计划详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": {
+                    "planId": 1,
+                    "planNo": "2026ta",
+                    "planName": "2026春季苹果种植计划",
+                    "year": null,
+                    "season": null,
+                    "plotId": 1,
+                    "cropId": 1,
+                    "expectedArea": null,
+                    "expectedYield": null,
+                    "startTime": "2026-03-20 00:00:00",
+                    "endTime": "2026-09-20 00:00:00",
+                    "status": "0",
+                    "progress": null,
+                    "delFlag": "0",
+                    "createBy": "",
+                    "createTime": "2026-03-10 02:50:29",
+                    "updateBy": "",
+                    "updateTime": null,
+                    "remark": null,
+                    "plot": {
+                      "plotId": 1,
+                      "plotNo": "t1",
+                      "location": "农场西北角",
+                      "area": 50.5,
+                      "soilType": "黑土",
+                      "fertilityLevel": null,
+                      "status": "0",
+                      "delFlag": "0",
+                      "createBy": "",
+                      "createTime": "2026-03-10 02:24:45",
+                      "updateBy": "",
+                      "updateTime": null,
+                      "remark": null
+                    },
+                    "crop": {
+                      "cropId": 1,
+                      "cropName": "红富士苹果",
+                      "variety": "晚熟品种",
+                      "growthCycle": 180,
+                      "suitableCondition": null,
+                      "technicalPoints": null,
+                      "status": "0",
+                      "delFlag": "0",
+                      "createBy": "",
+                      "createTime": "2026-03-10 02:27:01",
+                      "updateBy": "",
+                      "updateTime": null,
+                      "remark": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/plant/plan": {
+      "post": {
+        "summary": "新增种植计划",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "planNo": "2027ta",
+                "planName": "2026春季葡萄种植计划",
+                "year": "2026",
+                "season": "春季",
+                "plotId": 1,
+                "cropId": 1,
+                "startTime": "2026-03-2 00:00:00",
+                "endTime": "2026-09-2 00:00:00",
+                "status": "0"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "summary": "修改种植计划",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "planId": 6,
+                "planNo": "2027ta",
+                "planName": "2026春季金桔种植计划",
+                "year": "2026",
+                "season": "春季",
+                "plotId": 1,
+                "cropId": 1,
+                "startTime": "2026-03-2 00:00:00",
+                "endTime": "2026-09-2 00:00:00",
+                "status": "0"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/plant/plan/6": {
+      "delete": {
+        "summary": "删除种植计划",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/inventory/stockIn": {
+      "post": {
+        "summary": "投入品入库",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "inventoryId": 1,
+                "catalogId": 1,
+                "supplierId": 1,
+                "batch_no": "2026-3-10-2",
+                "quantity": 100
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/inventory/stockOut": {
+      "post": {
+        "summary": "投入品出库",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "inventoryId": 1,
+                "catalogId": 1,
+                "supplierId": 1,
+                "batch_no": "2026-3-10-2",
+                "quantity": 10
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/category/list": {
+      "get": {
+        "summary": "查询投入品分类列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": [
+                    {
+                      "categoryId": 1,
+                      "categoryName": "化肥类",
+                      "parentId": 1,
+                      "orderNum": 0,
+                      "status": "0",
+                      "delFlag": "0",
+                      "createBy": "",
+                      "createTime": "2026-03-16 20:48:23",
+                      "updateBy": "",
+                      "updateTime": null,
+                      "remark": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/category/1": {
+      "get": {
+        "summary": "获取分类详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": {
+                    "categoryId": 1,
+                    "categoryName": "化肥类",
+                    "parentId": 1,
+                    "orderNum": 0,
+                    "status": "0",
+                    "delFlag": "0",
+                    "createBy": "",
+                    "createTime": "2026-03-16 20:48:23",
+                    "updateBy": "",
+                    "updateTime": null,
+                    "remark": null
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "delete": {
+        "summary": "删除分类",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/category": {
+      "post": {
+        "summary": "新增分类",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "categoryName": "化肥类",
+                "parentId": "1",
+                "status": "0"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "summary": "修改分类",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "categoryName": "化肥",
+                "parentId": "1",
+                "status": "0"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 0
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/catalog/list": {
+      "get": {
+        "summary": "查询投入品目录列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": []
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/catalog/1": {
+      "get": {
+        "summary": "获取目录详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      },
+      "delete": {
+        "summary": "删除目录",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/catalog": {
+      "post": {
+        "summary": "新增目录",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "catalogName": "施肥",
+                "categoryId": "1",
+                "spec": "500",
+                "unit": "袋",
+                "manufacturer": "生产厂家",
+                "shelfLife": 365,
+                "safetyStandard": "安全标准"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "summary": "修改目录",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "catalogName": "肥料",
+                "categoryId": "1",
+                "spec": "500",
+                "unit": "袋",
+                "manufacturer": "生产厂家",
+                "shelfLife": 365,
+                "safetyStandard": "安全标准"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 0
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/supplier/list": {
+      "get": {
+        "summary": "查询供应商列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": []
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/supplier/1": {
+      "get": {
+        "summary": "查询供应商详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": null
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "delete": {
+        "summary": "删除供应商",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/supplier": {
+      "post": {
+        "summary": "新增供应商",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "supplierName": "华为",
+                "contactPerson": "余承东",
+                "contactPhone": "1669299999",
+                "status": "0",
+                "delFlag": "0"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "summary": "修改供应商",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "supplierName": "华为",
+                "contactPerson": "余承东",
+                "contactPhone": "1669290000",
+                "status": "0",
+                "delFlag": "0"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 0
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/inventory/list": {
+      "get": {
+        "summary": "查询库存列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": []
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/inventory/1": {
+      "get": {
+        "summary": "获取库存详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/inventory": {
+      "post": {
+        "summary": "新增库存",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "catalogId": 1,
+                "supplierId": 1,
+                "batchNo": "te2026",
+                "quantity": 100,
+                "unitPrice": 16.36
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/usage/list": {
+      "get": {
+        "summary": "查询使用记录列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": []
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/input/usage/1": {
+      "get": {
+        "summary": "获取使用记录详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": null
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/task/info": {
+      "post": {
+        "summary": "指派农事任务",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "taskNo": "TASK20250309001",
+                "taskName": "一号田春季施肥",
+                "taskType": "施肥",
+                "planId": 1,
+                "plotId": 1,
+                "executorId": 1,
+                "executorName": "李四",
+                "deadline": "2026-03-16 18:00:00",
+                "qualityStandard": "均匀撒施，深度5cm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "summary": "修改任务",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "taskNo": "TASK20250309001",
+                "taskName": "一号田春季施肥",
+                "taskType": "浇水",
+                "planId": 1,
+                "plotId": 1,
+                "executorId": 1,
+                "executorName": "李四",
+                "deadline": "2026-03-16 18:00:00",
+                "qualityStandard": "均匀撒施，深度5cm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 0
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/task/execution": {
+      "post": {
+        "summary": "提交任务反馈",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "taskId": 1,
+                "signinTime": "2026-03-10 08:30:00",
+                "content": "已完成浇水任务，地块覆盖均匀",
+                "usageData": "{\"fertilizer_qty\": \"10kg\"}",
+                "status": "1"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "summary": "修改执行反馈",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "taskId": 1,
+                "signinTime": "2026-03-16 08:30:00",
+                "content": "已完成浇水任务，地块覆盖均匀",
+                "usageData": "{\"fertilizer_qty\": \"10kg\"}",
+                "status": "1"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 0
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/task/info/list": {
+      "get": {
+        "summary": "查询农事任务列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": [
+                    {
+                      "taskId": 1,
+                      "taskNo": "TASK20260309001",
+                      "taskName": "一号田春季施肥",
+                      "taskType": "施肥",
+                      "planId": 1,
+                      "plotId": 1,
+                      "executorId": 1,
+                      "executorName": "张三",
+                      "priority": null,
+                      "parentTaskId": null,
+                      "deadline": "2026-03-15 18:00:00",
+                      "qualityStandard": "均匀撒施，深度5cm",
+                      "status": "0",
+                      "delFlag": "0",
+                      "createBy": "",
+                      "createTime": "2026-03-13 06:25:26",
+                      "updateBy": "",
+                      "updateTime": null,
+                      "remark": null,
+                      "plotName": null,
+                      "planName": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/task/info/1": {
+      "get": {
+        "summary": "获取任务详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": {
+                    "taskId": 1,
+                    "taskNo": "TASK20260309001",
+                    "taskName": "一号田春季施肥",
+                    "taskType": "施肥",
+                    "planId": 1,
+                    "plotId": 1,
+                    "executorId": 1,
+                    "executorName": "张三",
+                    "priority": null,
+                    "parentTaskId": null,
+                    "deadline": "2026-03-15 18:00:00",
+                    "qualityStandard": "均匀撒施，深度5cm",
+                    "status": "0",
+                    "delFlag": "0",
+                    "createBy": "",
+                    "createTime": "2026-03-13 06:25:26",
+                    "updateBy": "",
+                    "updateTime": null,
+                    "remark": null,
+                    "plotName": null,
+                    "planName": null
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/task/execution/1": {
+      "get": {
+        "summary": "获取执行反馈详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": {
+                    "executionId": 1,
+                    "taskId": 1,
+                    "signinTime": "2026-03-10 08:30:00",
+                    "startTime": null,
+                    "endTime": null,
+                    "weather": null,
+                    "content": "已完成施肥任务，地块覆盖均匀",
+                    "usageData": "{\"fertilizer_qty\": \"10kg\"}",
+                    "photos": null,
+                    "videos": null,
+                    "status": "1",
+                    "createTime": "2026-03-13 06:25:33",
+                    "updateTime": null
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/task/anomaly/list": {
+      "get": {
+        "summary": "查询异常上报列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": []
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/task/anomaly/1": {
+      "get": {
+        "summary": "获取异常上报详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": null
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/task/anomaly": {
+      "post": {
+        "summary": "新增异常上报",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "taskId": 1,
+                "type": "病虫害",
+                "plotId": 1,
+                "reporterId": 1,
+                "reporterName": "凯西",
+                "content": "虫害",
+                "status": "0"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "summary": "修改异常上报",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "taskId": 1,
+                "type": "虫害",
+                "plotId": 1,
+                "reporterId": 1,
+                "reporterName": "凯西",
+                "content": "虫害",
+                "status": "0"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 0
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/task/inspection/list": {
+      "get": {
+        "summary": "查询验收记录列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": []
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/task/inspection/1": {
+      "get": {
+        "summary": "查询验收记录详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": null
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/task/inspection": {
+      "post": {
+        "summary": "新增验收记录",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "taskId": 1,
+                "inspectorId": 1,
+                "inspectorName": "sorry",
+                "sore": 99,
+                "status": "0"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/task/execution/list": {
+      "get": {
+        "summary": "查询执行反馈列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": [
+                    {
+                      "executionId": 1,
+                      "taskId": 1,
+                      "signinTime": "2026-03-10 08:30:00",
+                      "startTime": null,
+                      "endTime": null,
+                      "weather": null,
+                      "content": "已完成施肥任务，地块覆盖均匀",
+                      "usageData": "{\"fertilizer_qty\": \"10kg\"}",
+                      "photos": null,
+                      "videos": null,
+                      "status": "1",
+                      "createTime": "2026-03-13 06:25:33",
+                      "updateTime": null
+                    },
+                    {
+                      "executionId": 2,
+                      "taskId": 1,
+                      "signinTime": "2026-03-10 08:30:00",
+                      "startTime": null,
+                      "endTime": null,
+                      "weather": null,
+                      "content": "已完成施肥任务，地块覆盖均匀",
+                      "usageData": "{\"fertilizer_qty\": \"10kg\"}",
+                      "photos": null,
+                      "videos": null,
+                      "status": "1",
+                      "createTime": "2026-03-13 16:54:37",
+                      "updateTime": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/trace/record/generate/1": {
+      "post": {
+        "summary": "生成溯源数据(不完善)",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": "{\"planId\":1, \"status\":\"mock data\"}"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/trace/record/no/TRACE20260309001": {
+      "get": {
+        "summary": "根据溯源编号查询",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": null
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/trace/record/list": {
+      "get": {
+        "summary": "查询溯源明细列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": [
+                    {
+                      "traceId": 1,
+                      "traceNo": "TASK20260309001",
+                      "cropId": 1,
+                      "cropName": "apple",
+                      "planId": 1,
+                      "plotId": 1,
+                      "startTime": "2026-03-13 07:09:24",
+                      "endTime": "2026-03-14 07:09:27",
+                      "traceData": null,
+                      "createTime": "2026-03-13 07:09:35",
+                      "updateTime": "2026-03-13 07:09:38",
+                      "remark": "手动添加，测试使用"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/trace/record/1": {
+      "get": {
+        "summary": "获取溯源明细详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": {
+                    "traceId": 1,
+                    "traceNo": "TASK20260309001",
+                    "cropId": 1,
+                    "cropName": "apple",
+                    "planId": 1,
+                    "plotId": 1,
+                    "startTime": "2026-03-13 07:09:24",
+                    "endTime": "2026-03-14 07:09:27",
+                    "traceData": null,
+                    "createTime": "2026-03-13 07:09:35",
+                    "updateTime": "2026-03-13 07:09:38",
+                    "remark": "手动添加，测试使用"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "delete": {
+        "summary": "删除溯源信息",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/trace/record/no/TASK20260309001": {
+      "get": {
+        "summary": "按编号查询溯源明细",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": {
+                    "traceId": 1,
+                    "traceNo": "TASK20260309001",
+                    "cropId": 1,
+                    "cropName": "apple",
+                    "planId": 1,
+                    "plotId": 1,
+                    "startTime": "2026-03-13 07:09:24",
+                    "endTime": "2026-03-14 07:09:27",
+                    "traceData": null,
+                    "createTime": "2026-03-13 07:09:35",
+                    "updateTime": "2026-03-13 07:09:38",
+                    "remark": "手动添加，测试使用"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/trace/record": {
+      "post": {
+        "summary": "新增溯源明细",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "traceNo": "TASK202603000660",
+                "cropId": 1,
+                "cropName": "葡萄",
+                "planId": 1,
+                "plotId": 1
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "summary": "修改溯源明细",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "traceNo": "TASK202603000660",
+                "cropId": 1,
+                "cropName": "晴王葡萄",
+                "planId": 1,
+                "plotId": 1
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 0
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/trace/report/list": {
+      "get": {
+        "summary": "查询溯源报告列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": []
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/trace/report/1": {
+      "get": {
+        "summary": "获取溯源报告详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": null
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/trace/report": {
+      "post": {
+        "summary": "新增溯源报告",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "traceId": 1,
+                "reportName": "葡萄"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "code": 200,
+                  "msg": "操作成功",
+                  "data": 1
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    }
+  },
+  "components": {
+    "schemas": {},
+    "responses": {
+      "BadRequest": {
+        "description": "",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "https://example.com/errors/bad-request"
+                },
+                "title": {
+                  "type": "string",
+                  "example": "Bad Request"
+                },
+                "status": {
+                  "type": "integer",
+                  "example": 400
+                },
+                "detail": {
+                  "type": "string",
+                  "example": "The request is invalid or missing required parameters."
+                }
+              }
+            },
+            "examples": {
+              "Example": {
+                "summary": "Example",
+                "value": {
+                  "type": "https://example.com/errors/bad-request",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "The request is invalid or missing required parameters."
+                }
+              }
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "https://example.com/errors/unauthorized"
+                },
+                "title": {
+                  "type": "string",
+                  "example": "Unauthorized"
+                },
+                "status": {
+                  "type": "integer",
+                  "example": 401
+                },
+                "detail": {
+                  "type": "string",
+                  "example": "You do not have the necessary permissions."
+                }
+              }
+            },
+            "examples": {
+              "Example": {
+                "summary": "Example",
+                "value": {
+                  "type": "https://example.com/errors/unauthorized",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "You do not have the necessary permissions."
+                }
+              }
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "https://example.com/errors/forbidden"
+                },
+                "title": {
+                  "type": "string",
+                  "example": "Forbidden"
+                },
+                "status": {
+                  "type": "integer",
+                  "example": 403
+                },
+                "detail": {
+                  "type": "string",
+                  "example": "Access is forbidden with the provided credentials."
+                }
+              }
+            },
+            "examples": {
+              "Example": {
+                "summary": "Example",
+                "value": {
+                  "type": "https://example.com/errors/forbidden",
+                  "title": "Forbidden",
+                  "status": 403,
+                  "detail": "Access is forbidden with the provided credentials."
+                }
+              }
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "https://example.com/errors/not-found"
+                },
+                "title": {
+                  "type": "string",
+                  "example": "Not Found"
+                },
+                "status": {
+                  "type": "integer",
+                  "example": 404
+                },
+                "detail": {
+                  "type": "string",
+                  "example": "The specified resource does not exist."
+                }
+              }
+            },
+            "examples": {
+              "Example": {
+                "summary": "Example",
+                "value": {
+                  "type": "https://example.com/errors/not-found",
+                  "title": "Not Found",
+                  "status": 404,
+                  "detail": "The specified resource does not exist."
+                }
+              }
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "https://example.com/errors/too-many-requests"
+                },
+                "title": {
+                  "type": "string",
+                  "example": "Too Many Requests"
+                },
+                "status": {
+                  "type": "integer",
+                  "example": 429
+                },
+                "detail": {
+                  "type": "string",
+                  "example": "You have exceeded the rate limit."
+                }
+              }
+            },
+            "examples": {
+              "Example": {
+                "summary": "Example",
+                "value": {
+                  "type": "https://example.com/errors/too-many-requests",
+                  "title": "Too Many Requests",
+                  "status": 429,
+                  "detail": "You have exceeded the rate limit."
+                }
+              }
+            }
+          }
+        }
+      },
+      "InternalServerError": {
+        "description": "",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "https://example.com/errors/internal-server-error"
+                },
+                "title": {
+                  "type": "string",
+                  "example": "Internal Server Error"
+                },
+                "status": {
+                  "type": "integer",
+                  "example": 500
+                },
+                "detail": {
+                  "type": "string",
+                  "example": "An unexpected error occurred."
+                }
+              }
+            },
+            "examples": {
+              "Example": {
+                "summary": "Example",
+                "value": {
+                  "type": "https://example.com/errors/internal-server-error",
+                  "title": "Internal Server Error",
+                  "status": 500,
+                  "detail": "An unexpected error occurred."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {}
+  },
+  "servers": [],
+  "security": []
+}

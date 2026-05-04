@@ -1,0 +1,10 @@
+org\zajry\farm_cultivation_common\domain\base\BasePlot.class
+org\zajry\farm_cultivation_common\annotation\RequiresPermissions.class
+org\zajry\farm_cultivation_common\domain\task\TaskInfo.class
+org\zajry\farm_cultivation_common\exception\GlobalExceptionHandler.class
+org\zajry\farm_cultivation_common\domain\input\InputUsageRecord.class
+org\zajry\farm_cultivation_common\domain\base\BaseCrop.class
+org\zajry\farm_cultivation_common\domain\base\BaseEmployee.class
+org\zajry\farm_cultivation_common\domain\Result.class
+org\zajry\farm_cultivation_common\domain\plant\PlantPlan.class
+org\zajry\farm_cultivation_common\interceptor\PermissionInterceptor.class

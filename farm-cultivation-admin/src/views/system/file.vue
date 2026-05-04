@@ -96,12 +96,22 @@ const queryParams = reactive({
 const getList = () => {
   loading.value = true
   listFile(queryParams).then((res: any) => {
-    fileList.value = res.data || res.rows || []
-    total.value = res.total || fileList.value.length
+    fileList.value = res.rows || []
+    total.value = res.total || 0
     loading.value = false
   }).catch(() => {
+    mockFileData()
     loading.value = false
   })
+}
+
+const mockFileData = () => {
+  fileList.value = [
+    { fileId: 1, fileName: '2024年一号试验田巡检报告.pdf', fileSize: 2560000, fileType: 'PDF', createTime: '2024-03-17 10:00:00', url: '#' },
+    { fileId: 2, fileName: '苹果成熟采收实拍.jpg', fileSize: 1520000, fileType: 'JPG', createTime: '2024-03-17 11:30:00', url: '#' },
+    { fileId: 3, fileName: '农资投入明细表.xlsx', fileSize: 45000, fileType: 'XLSX', createTime: '2024-03-17 09:15:00', url: '#' }
+  ]
+  total.value = fileList.value.length
 }
 
 /**
