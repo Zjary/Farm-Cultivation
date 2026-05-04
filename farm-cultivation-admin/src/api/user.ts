@@ -60,7 +60,7 @@ export function getCaptcha() {
  */
 export function listUser(query: any) {
   return request({
-    url: '/user/list',
+    url: '/user/user/list',
     method: 'get',
     params: query
   })
@@ -134,14 +134,206 @@ export function resetUserPwd(userId: number, password: string) {
  * @param userId 用户ID
  * @param status 状态（0正常 1停用）
  */
+/** 后端无单独 status 接口，通过 PUT /user 动态更新 status 字段 */
 export function updateUserStatus(userId: number, status: string) {
-  const data = {
-    userId,
-    status
+  return request({
+    url: '/user/user',
+    method: 'put',
+    data: { userId, status }
+  })
+}
+
+// ---------- 角色（SysRoleController /role） ----------
+
+export function listRole(query?: Record<string, unknown>) {
+  return request({
+    url: '/user/role/list',
+    method: 'get',
+    params: query
+  })
+}
+
+export function getRole(roleId: number) {
+  return request({
+    url: '/role/' + roleId,
+    method: 'get'
+  })
+}
+
+export function addRole(data: Record<string, unknown>) {
+  return request({
+    url: '/role',
+    method: 'post',
+    data
+  })
+}
+
+export function updateRole(data: Record<string, unknown>) {
+  return request({
+    url: '/role',
+    method: 'put',
+    data
+  })
+}
+
+export function delRole(roleId: number | string) {
+  return request({
+    url: '/role/' + roleId,
+    method: 'delete'
+  })
+}
+
+export function changeRoleStatus(data: { roleId: number; status: string }) {
+  return request({
+    url: '/role/status',
+    method: 'put',
+    data
+  })
+}
+
+/** 全量菜单树（勾选分配用） */
+export function getMenuTreeselect() {
+  return request({
+    url: '/user/menu/treeselect',
+    method: 'get'
+  })
+}
+
+/** 某角色已关联菜单树 */
+export function getRoleMenuTreeselect(roleId: number) {
+  return request({
+    url: '/user/menu/roleMenuTreeselect/' + roleId,
+    method: 'get'
+  })
+}
+
+/**
+ * 为角色分配菜单；后端为 @RequestParam Long roleId, Long[] menuIds
+ */
+export function assignRoleMenus(roleId: number, menuIds: number[]) {
+  const qs = new URLSearchParams()
+  qs.append('roleId', String(roleId))
+  for (const id of menuIds || []) {
+    qs.append('menuIds', String(id))
   }
   return request({
-    url: '/user/changeStatus',
+    url: '/role/menu?' + qs.toString(),
+    method: 'put'
+  })
+}
+
+// ---------- 菜单（SysMenuController /menu） ----------
+
+export function getAllMenus(query?: Record<string, unknown>) {
+  return request({
+    url: '/user/menu/list',
+    method: 'get',
+    params: query
+  })
+}
+
+export function getMenuById(menuId: number) {
+  return request({
+    url: '/user/menu/' + menuId,
+    method: 'get'
+  })
+}
+
+export function addMenu(data: Record<string, unknown>) {
+  return request({
+    url: '/user/menu',
+    method: 'post',
+    data
+  })
+}
+
+export function updateMenu(data: Record<string, unknown>) {
+  return request({
+    url: '/user/menu',
     method: 'put',
-    data: data
+    data
+  })
+}
+
+export function delMenu(menuId: number | string) {
+  return request({
+    url: '/user/menu/' + menuId,
+    method: 'delete'
+  })
+}
+
+export function changeMenuStatus(data: { menuId: number; status: string }) {
+  return request({
+    url: '/user/menu/status',
+    method: 'put',
+    data
+  })
+}
+
+// ---------- 按用户配置菜单（写入其各角色） ----------
+
+export function getUserCheckedMenuIds(userId: number) {
+  return request({
+    url: '/user/menu/checkedByUser/' + userId,
+    method: 'get'
+  })
+}
+
+export function updateUserMenuPermissions(data: { userId: number; menuIds: number[] }) {
+  return request({
+    url: '/user/menu/assignUser',
+    method: 'put',
+    data: {
+      userId: data.userId,
+      menuIds: (data.menuIds || []).map((id) => Number(id))
+    }
+  })
+}
+
+// ---------- 人员统一维护（PersonController /person） ----------
+
+export function listPerson(query?: Record<string, unknown>) {
+  return request({
+    url: '/user/person/list',
+    method: 'get',
+    params: query
+  })
+}
+
+export function getPerson(personId: number) {
+  return request({
+    url: '/user/person/' + personId,
+    method: 'get'
+  })
+}
+
+export function addPerson(data: Record<string, unknown>) {
+  return request({
+    url: '/user/person/add',
+    method: 'post',
+    data
+  })
+}
+
+export function updatePerson(data: Record<string, unknown>) {
+  return request({
+    url: '/user/person/edit',
+    method: 'put',
+    data
+  })
+}
+
+export function delPerson(personId: number | string) {
+  return request({
+    url: '/user/person/' + personId,
+    method: 'delete'
+  })
+}
+
+/** 角色下拉（正常状态） */
+export function optionSelectRole() {
+  return request({
+    url: '/user/role/optionSelect',
+    method: 'get'
   })
 }
