@@ -72,7 +72,7 @@ export function listUser(query: any) {
  */
 export function getUser(userId: number) {
   return request({
-    url: '/user/' + userId,
+    url: '/user/user/' + userId,
     method: 'get'
   })
 }
