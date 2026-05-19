@@ -13,3 +13,10 @@
 #   type-aliases-package: org.zajry.farm_cultivation_file.domain
 #   configuration:
 #     map-underscore-to-camel-case: true
+
+# 默认 multipart 单文件仅 1MB，超过会触发 MaxUploadSizeExceededException
+spring:
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 120MB

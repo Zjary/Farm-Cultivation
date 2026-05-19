@@ -33,6 +33,8 @@ const goMore = () => {
   height: 100%;
   display: flex;
   flex-direction: column;
+  border-radius: 8px;
+  border: 1px solid #ebeef5;
 
   :deep(.el-card__header) {
     padding: 10px 15px;

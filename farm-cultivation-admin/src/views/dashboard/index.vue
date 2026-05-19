@@ -356,10 +356,9 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-.container {
-  padding: 10px;
-  background-color: #f0f2f5;
-  min-height: calc(100vh - 84px);
+.dashboard-container {
+  width: 100%;
+  padding: 0;
 }
 
 .index {
@@ -393,6 +392,9 @@ onMounted(() => {
     height: 410px;
     background-color: #fff;
     position: relative;
+    border-radius: 8px;
+    border: 1px solid #ebeef5;
+    overflow: hidden;
   }
 }
 

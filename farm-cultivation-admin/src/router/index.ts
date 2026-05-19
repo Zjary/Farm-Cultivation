@@ -173,7 +173,7 @@ export const constantRoutes: RouteRecordRaw[] = [
         path: 'input-supplier',
         name: 'InputSupplier',
         component: () => import('@/views/input/supplier.vue'),
-        meta: { title: '供应商管理', icon: 'Truck', perms: 'input:supplier:list' }
+        meta: { title: '供应商管理', icon: 'Shop', perms: 'input:supplier:list' }
       },
       {
         path: 'input-inventory',

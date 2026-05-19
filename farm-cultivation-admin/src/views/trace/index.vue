@@ -401,6 +401,7 @@ import { getPlan, listHarvest, listPlan } from '@/api/plant'
 import { listUsageRecord } from '@/api/input'
 import { listAnomaly, listExecution, listInspection, listTask } from '@/api/task'
 import { getFileDownloadUrl, listBizFiles } from '@/api/file'
+import { normalizePageRows } from '@/utils/tablePaging'
 
 const router = useRouter()
 const loading = ref(false)
@@ -626,8 +627,9 @@ const relatedAttachmentGroups = computed(() => ([
 const getList = () => {
   loading.value = true
   listTrace({ ...searchForm, ...queryParams }).then((res: any) => {
-    traceList.value = Array.isArray(res) ? res : []
-    total.value = traceList.value.length
+    const { rows, total: t } = normalizePageRows(res, queryParams)
+    traceList.value = rows
+    total.value = t
   }).finally(() => {
     loading.value = false
   })
@@ -1091,6 +1093,7 @@ const taskAttachmentGroups = (attachments: Record<string, any>) => ([
 
 const handleSizeChange = (val: number) => {
   queryParams.pageSize = val
+  queryParams.pageNum = 1
   getList()
 }
 

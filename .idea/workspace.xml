@@ -4,9 +4,38 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e89acaa6-9add-43e4-96d5-763e826a20ae" name="Changes" comment="页面功能完成，溯源，文件上传模块功能待实现">
+    <list default="true" id="e89acaa6-9add-43e4-96d5-763e826a20ae" name="Changes" comment="页面功能完成，溯源，文件上传模块功能实现，地图模块完成">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/api/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/api/user.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/node_modules/.vite/deps/_metadata.json" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/node_modules/.vite/deps/_metadata.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/main.ts" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/main.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/router/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/router/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/styles/index.scss" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/styles/index.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/utils/request.ts" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/utils/request.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/dashboard/board.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/dashboard/board.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/dashboard/components/DataPanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/dashboard/components/DataPanel.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/dashboard/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/dashboard/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/farm/crop.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/farm/crop.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/input/catalog.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/input/catalog.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/input/category.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/input/category.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/input/supplier.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/input/supplier.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/plant/audit.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/plant/audit.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/plant/harvest.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/plant/harvest.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/system/file.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/system/file.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/task/anomaly.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/task/anomaly.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/task/execution.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/task/execution.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/task/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/task/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/task/inspection.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/task/inspection.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/trace/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/trace/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/trace/report.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/trace/report.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/user/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/user/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-file/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-file/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-file/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-file/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/fegin-api/src/main/java/org/zajry/example/client/FileRecordClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/fegin-api/src/main/java/org/zajry/example/client/FileRecordClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/fegin-api/target/classes/org/zajry/example/client/FileRecordClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/fegin-api/target/classes/org/zajry/example/client/FileRecordClient.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/generate_thesis_docx.py" beforeDir="false" afterPath="$PROJECT_DIR$/generate_thesis_docx.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/~$Spring Cloud微服务的农场耕种作业管理系统的设计与实现-毕业论文.docx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/基于Spring Cloud微服务的农场耕种作业管理系统的设计与实现-毕业论文.docx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/毕业论文-正文补充稿.md" beforeDir="false" afterPath="$PROJECT_DIR$/毕业论文-正文补充稿.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -183,11 +212,11 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Spring Boot.FarmCultivationTaskApplication" />
-        <item itemvalue="Spring Boot.FarmCultivationInputApplication" />
-        <item itemvalue="Spring Boot.FarmCultivationGatewayApplication" />
         <item itemvalue="Spring Boot.FarmCultivationUserApplication" />
+        <item itemvalue="Spring Boot.FarmCultivationInputApplication" />
         <item itemvalue="Spring Boot.FarmCultivationBaseApplication" />
+        <item itemvalue="Spring Boot.FarmCultivationGatewayApplication" />
+        <item itemvalue="Spring Boot.FarmCultivationTaskApplication" />
         <item itemvalue="Spring Boot.FarmCultivationPlantApplication" />
       </list>
     </recent_temporary>
@@ -221,6 +250,8 @@
       <workItem from="1776855224998" duration="8573000" />
       <workItem from="1776940761192" duration="9010000" />
       <workItem from="1777548644909" duration="35764000" />
+      <workItem from="1777920658547" duration="11233000" />
+      <workItem from="1778334255742" duration="10026000" />
     </task>
     <task id="LOCAL-00001" summary="完成溯源，网关，种植计划，任务，用户，投入品，基础数据等基本功能，文件和生成溯源信息接口未完成">
       <option name="closed" value="true" />
@@ -246,7 +277,23 @@
       <option name="project" value="LOCAL" />
       <updated>1776768686791</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="页面功能完成，溯源，文件上传模块功能实现，地图模块完成">
+      <option name="closed" value="true" />
+      <created>1777922788804</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1777922788804</updated>
+    </task>
+    <task id="LOCAL-00005" summary="页面功能完成，溯源，文件上传模块功能实现，地图模块完成">
+      <option name="closed" value="true" />
+      <created>1777922819003</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1777922819003</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -298,6 +345,7 @@
     <MESSAGE value="完成溯源，网关，种植计划，任务，用户，投入品，基础数据等基本功能，文件和生成溯源信息接口未完成" />
     <MESSAGE value="前端页面结构基本完成，前后端链接有待完善，文件和生成溯源信息接口未完成" />
     <MESSAGE value="首页控制台信息展示完成，其余功能页面待实现，文件和生成溯源信息接口未完成" />
-    <option name="LAST_COMMIT_MESSAGE" value="首页控制台信息展示完成，其余功能页面待实现，文件和生成溯源信息接口未完成" />
+    <MESSAGE value="页面功能完成，溯源，文件上传模块功能实现，地图模块完成" />
+    <option name="LAST_COMMIT_MESSAGE" value="页面功能完成，溯源，文件上传模块功能实现，地图模块完成" />
   </component>
 </project>

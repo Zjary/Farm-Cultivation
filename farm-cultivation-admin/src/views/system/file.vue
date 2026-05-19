@@ -5,13 +5,14 @@
       <div class="table-header">
         <el-upload
           class="upload-demo"
-          action="/api/system/file/upload"
+          :action="uploadAction"
+          name="file"
           :headers="headers"
           :on-success="handleUploadSuccess"
           :on-error="handleUploadError"
           :show-file-list="false"
         >
-          <el-button type="primary" icon="Upload">点击上传文件到 MinIO</el-button>
+          <el-button type="primary" icon="Upload">本地上传</el-button>
           <template #tip>
             <div class="el-upload__tip">
               支持任意格式文件，单个文件不超过 100MB
@@ -32,7 +33,11 @@
         style="width: 100%"
       >
         <el-table-column type="selection" width="55" />
-        <el-table-column prop="fileName" label="文件名" min-width="200" align="center" show-overflow-tooltip />
+        <el-table-column label="文件名" min-width="200" align="center" show-overflow-tooltip>
+          <template #default="scope">
+            {{ scope.row.originalName || scope.row.fileName }}
+          </template>
+        </el-table-column>
         <el-table-column prop="fileSize" label="大小" width="120" align="center">
           <template #default="scope">
             {{ formatFileSize(scope.row.fileSize) }}
@@ -40,7 +45,7 @@
         </el-table-column>
         <el-table-column prop="fileType" label="类型" width="120" align="center">
           <template #default="scope">
-            <el-tag size="small">{{ scope.row.fileType }}</el-tag>
+            <el-tag size="small">{{ scope.row.fileExt || scope.row.fileType }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column prop="createTime" label="上传时间" width="180" align="center" />
@@ -69,12 +74,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, computed } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { listFile, delFile } from '@/api/file'
+import { listFile, delFile, getFileDownloadUrl } from '@/api/file'
 import { useUserStore } from '@/store/user'
 
 const userStore = useUserStore()
+
+const uploadAction = computed(
+  () => `${import.meta.env.VITE_APP_BASE_API || '/api'}/file/file/upload`
+)
 const loading = ref(false)
 const total = ref(0)
 const fileList = ref<any[]>([])
@@ -95,14 +104,22 @@ const queryParams = reactive({
  */
 const getList = () => {
   loading.value = true
-  listFile(queryParams).then((res: any) => {
-    fileList.value = res.rows || []
-    total.value = res.total || 0
-    loading.value = false
-  }).catch(() => {
-    mockFileData()
-    loading.value = false
-  })
+  listFile(queryParams)
+    .then((res: any) => {
+      if (Array.isArray(res)) {
+        total.value = res.length
+        const start = (queryParams.pageNum - 1) * queryParams.pageSize
+        fileList.value = res.slice(start, start + queryParams.pageSize)
+      } else {
+        fileList.value = res?.rows ?? []
+        total.value = res?.total ?? 0
+      }
+      loading.value = false
+    })
+    .catch(() => {
+      mockFileData()
+      loading.value = false
+    })
 }
 
 const mockFileData = () => {
@@ -124,16 +141,25 @@ const formatFileSize = (size: number) => {
 }
 
 const handleUploadSuccess = (res: any) => {
+  if (res && typeof res.code === 'number' && res.code !== 200) {
+    ElMessage.error(res.msg || res.message || '上传失败')
+    return
+  }
   ElMessage.success('上传成功')
   getList()
 }
 
-const handleUploadError = (err: any) => {
+const handleUploadError = (_err: any) => {
   ElMessage.error('上传失败，请检查网络或权限')
 }
 
 const handleDownload = (row: any) => {
-  window.open(row.url)
+  const name = row.fileName
+  if (!name) {
+    ElMessage.warning('无法下载：缺少存储文件名')
+    return
+  }
+  window.open(getFileDownloadUrl(name))
 }
 
 const handleDelete = (row: any) => {
@@ -145,8 +171,8 @@ const handleDelete = (row: any) => {
     delFile(row.fileId).then(() => {
       ElMessage.success('删除成功')
       getList()
-    })
-  })
+    }).catch(() => {})
+  }).catch(() => {})
 }
 
 const handleBatchDelete = () => {
@@ -155,9 +181,14 @@ const handleBatchDelete = () => {
     cancelButtonText: '取消',
     type: 'warning'
   }).then(() => {
-    ElMessage.success('批量删除成功')
-    getList()
-  })
+    Promise.all(selectedRows.value.map((row) => delFile(row.fileId)))
+      .then(() => {
+        ElMessage.success('批量删除成功')
+        selectedRows.value = []
+        getList()
+      })
+      .catch(() => {})
+  }).catch(() => {})
 }
 
 const handleSelectionChange = (selection: any[]) => {
@@ -166,6 +197,7 @@ const handleSelectionChange = (selection: any[]) => {
 
 const handleSizeChange = (val: number) => {
   queryParams.pageSize = val
+  queryParams.pageNum = 1
   getList()
 }
 

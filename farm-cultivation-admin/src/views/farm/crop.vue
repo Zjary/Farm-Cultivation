@@ -277,6 +277,7 @@ const handleDelete = (row: any) => {
 
 const handleSizeChange = (val: number) => {
   queryParams.pageSize = val
+  queryParams.pageNum = 1
   getList()
 }
 

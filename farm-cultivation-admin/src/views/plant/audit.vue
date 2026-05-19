@@ -39,9 +39,11 @@
       <div class="pagination-container">
         <el-pagination
           v-model:current-page="queryParams.pageNum"
-          layout="total, prev, pager, next"
+          v-model:page-size="queryParams.pageSize"
+          :page-sizes="[10, 20, 50]"
+          layout="total, sizes, prev, pager, next"
           :total="total"
-          :page-size="queryParams.pageSize"
+          @size-change="handleSizeChange"
           @current-change="handlePage"
         />
       </div>
@@ -136,8 +138,7 @@ const loadPlansForAudit = () => {
 
 const getList = () => {
   loading.value = true
-  const q: any = { ...queryParams }
-  if (searchForm.planId) q.planId = searchForm.planId
+  const q: any = { ...searchForm, ...queryParams }
   listPlanAudit(q)
     .then((res: any) => {
       const rows = Array.isArray(res.rows) ? res.rows : []
@@ -184,6 +185,11 @@ const submit = () => {
 
 const handlePage = (p: number) => {
   queryParams.pageNum = p
+  getList()
+}
+
+const handleSizeChange = () => {
+  queryParams.pageNum = 1
   getList()
 }
 

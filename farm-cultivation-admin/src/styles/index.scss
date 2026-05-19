@@ -35,16 +35,51 @@ body {
   background: #a8a8a8;
 }
 
-/* Global utility classes */
+/* Global utility — 与 farm/index 地块管理主内容区卡片观感对齐 */
 .card-container {
-  padding: 20px;
+  width: 100%;
+  padding: 0;
+}
+
+.card-container > .el-card {
+  border-radius: 8px;
+  border: 1px solid #ebeef5;
+}
+
+.farm-page > .el-card {
+  border-radius: 8px;
+  border: 1px solid #ebeef5;
 }
 
 .table-header {
   margin-bottom: 20px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.table-header > .el-form,
+.table-header .demo-form-inline {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 12px;
+}
+
+.table-header .el-form-item {
+  margin-bottom: 0;
+}
+
+.table-actions {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .pagination-container {

@@ -13,12 +13,12 @@
             </el-select>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleSearch">查询</el-button>
-            <el-button icon="Refresh" @click="resetSearch">重置</el-button>
+            <el-button type="primary" :icon="Search" @click="handleSearch">查询</el-button>
+            <el-button :icon="Refresh" @click="resetSearch">重置</el-button>
           </el-form-item>
         </el-form>
         <div class="table-actions">
-          <el-button type="primary" icon="Plus" @click="handleAdd">新增供应商</el-button>
+          <el-button type="primary" :icon="Plus" @click="handleAdd">新增供应商</el-button>
         </div>
       </div>
 
@@ -42,8 +42,8 @@
         </el-table-column>
         <el-table-column label="操作" width="180" fixed="right" align="center">
           <template #default="scope">
-            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)">修改</el-button>
-            <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button link type="primary" :icon="Edit" @click="handleEdit(scope.row)">修改</el-button>
+            <el-button link type="danger" :icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -116,7 +116,9 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { Search, Refresh, Plus, Edit, Delete } from '@element-plus/icons-vue'
 import { listSupplier, getSupplier, addSupplier, updateSupplier, delSupplier } from '@/api/input'
+import { normalizePageRows } from '@/utils/tablePaging'
 
 const loading = ref(false)
 const total = ref(0)
@@ -156,8 +158,9 @@ const supplierRules = {
 const getList = () => {
   loading.value = true
   listSupplier({ ...searchForm, ...queryParams }).then((res: any) => {
-    supplierList.value = Array.isArray(res) ? res : []
-    total.value = supplierList.value.length
+    const { rows, total: t } = normalizePageRows(res, queryParams)
+    supplierList.value = rows
+    total.value = t
     loading.value = false
   }).catch(() => {
     loading.value = false
@@ -246,6 +249,7 @@ const submitForm = () => {
 
 const handleSizeChange = (val: number) => {
   queryParams.pageSize = val
+  queryParams.pageNum = 1
   getList()
 }
 

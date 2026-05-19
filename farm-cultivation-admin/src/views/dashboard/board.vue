@@ -219,6 +219,7 @@ const roleText = computed(() => userStore.roles.length ? userStore.roles.join(' 
 
 <style lang="scss" scoped>
 .board-container {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -231,6 +232,8 @@ const roleText = computed(() => userStore.roles.length ? userStore.roles.join(' 
 .summary-card,
 .panel-card {
   height: 100%;
+  border-radius: 8px;
+  border: 1px solid #ebeef5;
 }
 
 .summary-value {

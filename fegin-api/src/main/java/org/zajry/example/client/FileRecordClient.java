@@ -10,7 +10,7 @@ import org.zajry.farm_cultivation_common.domain.Result;
 import java.util.List;
 import java.util.Map;
 
-@FeignClient(name = "farm-cultivation-file", contextId = "fileRecordClient", path = "/file/file")
+@FeignClient(name = "farm-cultivation-file", contextId = "fileRecordClient", path = "/file")
 public interface FileRecordClient {
 
     @PostMapping("/archive")

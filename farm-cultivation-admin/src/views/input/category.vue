@@ -98,6 +98,7 @@
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { listCategory, getCategory, addCategory, updateCategory, delCategory } from '@/api/input'
+import { normalizePageRows } from '@/utils/tablePaging'
 
 const loading = ref(false)
 const total = ref(0)
@@ -135,8 +136,9 @@ const categoryRules = {
 const getList = () => {
   loading.value = true
   listCategory({ ...searchForm, ...queryParams }).then((res: any) => {
-    categoryList.value = Array.isArray(res) ? res : []
-    total.value = categoryList.value.length
+    const { rows, total: t } = normalizePageRows(res, queryParams)
+    categoryList.value = rows
+    total.value = t
     loading.value = false
   }).catch(() => {
     loading.value = false
@@ -215,6 +217,7 @@ const handleDelete = (row: any) => {
 
 const handleSizeChange = (val: number) => {
   queryParams.pageSize = val
+  queryParams.pageNum = 1
   getList()
 }
 

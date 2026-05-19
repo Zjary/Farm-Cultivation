@@ -51,8 +51,9 @@
           v-model:current-page="queryParams.pageNum"
           v-model:page-size="queryParams.pageSize"
           :page-sizes="[10, 20, 50]"
-          layout="total, prev, pager, next"
+          layout="total, sizes, prev, pager, next"
           :total="total"
+          @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
         />
       </div>
@@ -130,6 +131,7 @@ import { ref, reactive, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { listExecution, getExecution, addExecution, updateExecution, delExecution, listTask } from '@/api/task'
+import { normalizePageRows } from '@/utils/tablePaging'
 
 const route = useRoute()
 
@@ -203,12 +205,11 @@ const loadTasks = () => {
 
 const getList = () => {
   loading.value = true
-  const q: any = { ...queryParams }
-  if (searchForm.taskId) q.taskId = searchForm.taskId
-  if (searchForm.status) q.status = searchForm.status
+  const q: any = { ...searchForm, ...queryParams }
   listExecution(q).then((res: any) => {
-    list.value = Array.isArray(res) ? res : []
-    total.value = list.value.length
+    const { rows, total: t } = normalizePageRows(res, queryParams)
+    list.value = rows
+    total.value = t
     loading.value = false
   }).catch(() => {
     loading.value = false
@@ -296,6 +297,11 @@ const submitForm = () => {
 
 const handleCurrentChange = (p: number) => {
   queryParams.pageNum = p
+  getList()
+}
+
+const handleSizeChange = () => {
+  queryParams.pageNum = 1
   getList()
 }
 

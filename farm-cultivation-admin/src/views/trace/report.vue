@@ -82,6 +82,7 @@ import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { delReport, getReport, listReport, listTrace, updateReport } from '@/api/trace'
 import { getFileDownloadUrl, listBizFiles } from '@/api/file'
+import { normalizePageRows } from '@/utils/tablePaging'
 
 const loading = ref(false)
 const total = ref(0)
@@ -116,8 +117,9 @@ const reportRules = {
 const getList = () => {
   loading.value = true
   listReport({ ...searchForm, ...queryParams }).then((res: any) => {
-    reportList.value = Array.isArray(res) ? res : []
-    total.value = reportList.value.length
+    const { rows, total: t } = normalizePageRows(res, queryParams)
+    reportList.value = rows
+    total.value = t
   }).finally(() => {
     loading.value = false
   })
@@ -244,6 +246,7 @@ const resolveDownloadUrl = (url?: string) => {
 
 const handleSizeChange = (val: number) => {
   queryParams.pageSize = val
+  queryParams.pageNum = 1
   getList()
 }
 

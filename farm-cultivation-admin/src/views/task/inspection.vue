@@ -41,9 +41,11 @@
       <div class="pagination-container">
         <el-pagination
           v-model:current-page="queryParams.pageNum"
-          layout="total, prev, pager, next"
+          v-model:page-size="queryParams.pageSize"
+          :page-sizes="[10, 20, 50]"
+          layout="total, sizes, prev, pager, next"
           :total="total"
-          :page-size="queryParams.pageSize"
+          @size-change="handleSizeChange"
           @current-change="handlePage"
         />
       </div>
@@ -87,6 +89,7 @@
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { listInspection, getInspection, addInspection, updateInspection, delInspection, listTask } from '@/api/task'
+import { normalizePageRows } from '@/utils/tablePaging'
 import { useUserStore } from '@/store/user'
 
 const userStore = useUserStore()
@@ -147,11 +150,11 @@ const loadTasks = () => {
 
 const getList = () => {
   loading.value = true
-  const q: any = { ...queryParams }
-  if (searchForm.taskId) q.taskId = searchForm.taskId
+  const q: any = { ...searchForm, ...queryParams }
   listInspection(q).then((res: any) => {
-    list.value = Array.isArray(res) ? res : []
-    total.value = list.value.length
+    const { rows, total: t } = normalizePageRows(res, queryParams)
+    list.value = rows
+    total.value = t
     loading.value = false
   }).catch(() => {
     loading.value = false
@@ -216,6 +219,11 @@ const submit = () => {
 
 const handlePage = (p: number) => {
   queryParams.pageNum = p
+  getList()
+}
+
+const handleSizeChange = () => {
+  queryParams.pageNum = 1
   getList()
 }
 

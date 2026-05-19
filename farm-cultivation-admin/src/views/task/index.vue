@@ -138,6 +138,7 @@ import { listTask, getTask, addTask, updateTask, delTask } from '@/api/task'
 import { listPlot } from '@/api/base'
 import { listUser } from '@/api/user'
 import { listPlan } from '@/api/plant'
+import { normalizePageRows } from '@/utils/tablePaging'
 
 const router = useRouter()
 
@@ -219,13 +220,13 @@ const getStatusType = (status: string) => {
 const getList = () => {
   loading.value = true
   listTask({ ...searchForm, ...queryParams }).then((res: any) => {
-    const rows = Array.isArray(res) ? res : []
+    const { rows, total: t } = normalizePageRows(res, queryParams)
     taskList.value = rows.map((item: any) => ({
       ...item,
       planName: item.planName || planNameMap[Number(item.planId)] || '',
       plotName: item.plotName || plotNameMap[Number(item.plotId)] || ''
     }))
-    total.value = taskList.value.length
+    total.value = t
     loading.value = false
   }).catch(() => {
     loading.value = false
@@ -340,6 +341,7 @@ const handleDelete = (row: any) => {
 
 const handleSizeChange = (val: number) => {
   queryParams.pageSize = val
+  queryParams.pageNum = 1
   getList()
 }
 

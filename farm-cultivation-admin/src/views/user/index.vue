@@ -129,6 +129,7 @@ import { ref, reactive, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { listUser, getUser, addUser, updateUser, delUser, updateUserStatus } from '@/api/user'
+import { normalizePageRows } from '@/utils/tablePaging'
 
 const router = useRouter()
 
@@ -182,14 +183,11 @@ const userRules = {
 const getList = () => {
   loading.value = true
   listUser({ ...searchForm, ...queryParams }).then((res: any) => {
-    console.log('用户列表API返回数据:', res)
-    const data = Array.isArray(res) ? res : (res.data || res.rows || [])
-    userList.value = Array.isArray(data) ? data : []
-    total.value = userList.value.length
-    console.log('处理后的用户列表:', userList.value)
+    const { rows, total: t } = normalizePageRows(res, queryParams)
+    userList.value = rows
+    total.value = t
     loading.value = false
-  }).catch((error) => {
-    console.error('获取用户列表失败:', error)
+  }).catch(() => {
     loading.value = false
   })
 }
@@ -259,10 +257,6 @@ const handleEdit = (row: any) => {
 }
 
 const handleMenuPermission = (row: any) => {
-  console.log('点击菜单权限按钮，row数据:', JSON.stringify(row, null, 2))
-  console.log('row.userId:', row.userId)
-  console.log('row.userId类型:', typeof row.userId)
-  
   router.push({
     name: 'UserMenuPermission',
     params: { userId: row.userId },
@@ -303,6 +297,7 @@ const handleSelectionChange = (selection: any[]) => {
 
 const handleSizeChange = (val: number) => {
   queryParams.pageSize = val
+  queryParams.pageNum = 1
   getList()
 }
 
