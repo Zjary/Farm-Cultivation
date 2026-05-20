@@ -1,0 +1,1 @@
+function r(r,a){if(null!=r&&"object"==typeof r&&!Array.isArray(r)&&Array.isArray(r.rows))return{rows:r.rows,total:Number(r.total??r.rows.length)};const t=Array.isArray(r)?r:Array.isArray(null==r?void 0:r.data)?r.data:[],e=t.length,o=Math.max(0,(a.pageNum-1)*a.pageSize);return{rows:t.slice(o,o+a.pageSize),total:e}}export{r as n};

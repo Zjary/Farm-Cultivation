@@ -1,0 +1,1 @@
+import{I as e}from"./main-D0-KXOyM.js";function i(i){return e({url:"/file/file/list",method:"get",params:i})}function t(i){return e({url:"/file/file/"+i,method:"delete"})}function l(i){return e({url:"/file/file/biz/list",method:"get",params:i})}function r(e){return`/api/file/file/download/${e}`}export{i as a,t as d,r as g,l};
