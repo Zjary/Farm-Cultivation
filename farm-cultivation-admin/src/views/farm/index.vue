@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿<template>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<template>
   <div class="farm-page">
     <el-card shadow="never">
       <div class="table-header">
@@ -95,7 +95,12 @@
 
     <el-dialog v-model="dialogVisible" :title="dialogTitle" width="1180px" append-to-body destroy-on-close>
       <div class="editor-layout">
-        <PlotEditorMap v-model="plotForm" class="editor-map-panel" />
+        <PlotEditorMap
+          ref="plotEditorMapRef"
+          :model-value="plotForm"
+          class="editor-map-panel"
+          @update:model-value="syncPlotFromEditor"
+        />
 
         <div class="editor-form-panel">
           <el-form ref="plotFormRef" :model="plotForm" :rules="plotRules" label-width="96px">
@@ -103,7 +108,11 @@
               <el-input v-model="plotForm.plotNo" placeholder="请输入地块编号" />
             </el-form-item>
             <el-form-item label="位置" prop="location">
-              <el-input v-model="plotForm.location" placeholder="请输入位置描述" />
+              <el-input v-model="plotForm.location" placeholder="请输入位置描述">
+                <template #append>
+                  <el-button @click="locateByLocation">定位</el-button>
+                </template>
+              </el-input>
             </el-form-item>
             <el-form-item label="面积(亩)" prop="area">
               <el-input-number v-model="plotForm.area" :min="0" :precision="2" style="width: 100%" />
@@ -207,6 +216,7 @@ const plotList = ref<PlotMapItem[]>([])
 const activePlotId = ref<number>()
 
 const mainMapCanvasRef = ref<InstanceType<typeof PlotMapCanvas> | null>(null)
+
 const plotFormRef = ref()
 
 const searchForm = reactive({
@@ -325,25 +335,28 @@ const resetSearch = () => {
 }
 
 const fillFormByPlot = (plot: PlotMapItem) => {
-  Object.assign(plotForm, {
-    plotId: plot.plotId,
-    plotNo: plot.plotNo,
-    location: plot.location,
-    area: Number(plot.area) || 0,
-    soilType: plot.soilType,
-    fertilityLevel: plot.fertilityLevel,
-    status: plot.status,
-    remark: plot.remark,
-    remarkText: plot.remarkText,
-    boundaryPoints: [...plot.boundaryPoints],
-    centerLng: plot.centerLng,
-    centerLat: plot.centerLat,
-    fillColor: plot.fillColor,
-    strokeColor: plot.strokeColor,
-    fillOpacity: plot.fillOpacity,
-    strokeOpacity: plot.strokeOpacity,
-    strokeWeight: plot.strokeWeight
-  })
+  const styles = getStatusStyle(plot.status)
+  plotForm.plotId = plot.plotId
+  plotForm.plotNo = plot.plotNo
+  plotForm.location = plot.location
+  plotForm.area = Number(plot.area) || 0
+  plotForm.soilType = plot.soilType
+  plotForm.fertilityLevel = plot.fertilityLevel
+  plotForm.status = plot.status
+  plotForm.remark = plot.remark
+  plotForm.remarkText = plot.remarkText
+  plotForm.boundaryPoints = [...plot.boundaryPoints]
+  plotForm.centerLng = plot.centerLng
+  plotForm.centerLat = plot.centerLat
+  plotForm.fillColor = plot.fillColor || styles.fillColor
+  plotForm.strokeColor = plot.strokeColor || styles.strokeColor
+  plotForm.fillOpacity = Number(plot.fillOpacity) || 0.45
+  plotForm.strokeOpacity = Number(plot.strokeOpacity) || 0.9
+  plotForm.strokeWeight = Number(plot.strokeWeight) || 2
+}
+
+const syncPlotFromEditor = (value: PlotMapItem) => {
+  fillFormByPlot(value)
 }
 
 const handleAdd = () => {
@@ -385,24 +398,24 @@ const handleExport = () => {
 }
 
 const resetForm = () => {
-  Object.assign(plotForm, {
-    plotId: undefined,
-    plotNo: '',
-    location: '',
-    area: 0,
-    soilType: '',
-    fertilityLevel: '',
-    status: '0',
-    remark: '',
-    remarkText: '',
-    boundaryPoints: [],
-    centerLng: undefined,
-    centerLat: undefined,
-    ...getStatusStyle('0'),
-    fillOpacity: 0.45,
-    strokeOpacity: 0.9,
-    strokeWeight: 2
-  })
+  const styles = getStatusStyle('0')
+  plotForm.plotId = undefined
+  plotForm.plotNo = ''
+  plotForm.location = ''
+  plotForm.area = 0
+  plotForm.soilType = ''
+  plotForm.fertilityLevel = ''
+  plotForm.status = '0'
+  plotForm.remark = ''
+  plotForm.remarkText = ''
+  plotForm.boundaryPoints = []
+  plotForm.centerLng = undefined
+  plotForm.centerLat = undefined
+  plotForm.fillColor = styles.fillColor
+  plotForm.strokeColor = styles.strokeColor
+  plotForm.fillOpacity = 0.45
+  plotForm.strokeOpacity = 0.9
+  plotForm.strokeWeight = 2
 
   plotFormRef.value?.clearValidate?.()
 }
@@ -412,9 +425,35 @@ const cancel = () => {
   resetForm()
 }
 
+const validatePlotBeforeSubmit = () => {
+  if (!Number.isFinite(Number(plotForm.area)) || Number(plotForm.area) <= 0) {
+    ElMessage.warning('请先确认地块面积，面积必须大于 0。')
+    return false
+  }
+
+  if (plotForm.boundaryPoints.length < 3) {
+    ElMessage.warning('请先在地图中绘制完整地块边界，至少需要 3 个点。')
+    return false
+  }
+
+  if (!Number.isFinite(Number(plotForm.centerLng)) || !Number.isFinite(Number(plotForm.centerLat))) {
+    ElMessage.warning('请先在地图中定位地块中心坐标。')
+    return false
+  }
+
+  return true
+}
+
 const submitForm = () => {
   plotFormRef.value.validate(async (valid: boolean) => {
     if (!valid) return
+    if (!validatePlotBeforeSubmit()) return
+
+    const geoJson = buildGeoJson(plotForm.boundaryPoints)
+    if (!geoJson) {
+      ElMessage.warning('地块边界数据不完整，请重新绘制后再提交。')
+      return
+    }
 
     const payload = {
       plotId: plotForm.plotId,
@@ -423,8 +462,8 @@ const submitForm = () => {
       area: plotForm.area,
       centerLng: plotForm.centerLng,
       centerLat: plotForm.centerLat,
-      boundaryPoints: plotForm.boundaryPoints.length ? JSON.stringify(plotForm.boundaryPoints) : '',
-      geoJson: buildGeoJson(plotForm.boundaryPoints),
+      boundaryPoints: JSON.stringify(plotForm.boundaryPoints),
+      geoJson,
       soilType: plotForm.soilType,
       fertilityLevel: plotForm.fertilityLevel,
       status: plotForm.status,
@@ -436,16 +475,20 @@ const submitForm = () => {
       remark: buildPlotRemark(plotForm.remarkText, plotForm)
     }
 
-    if (isEdit.value) {
-      await updatePlot(payload)
-      ElMessage.success('修改成功')
-    } else {
-      await addPlot(payload)
-      ElMessage.success('新增成功')
-    }
+    try {
+      if (isEdit.value) {
+        await updatePlot(payload)
+        ElMessage.success('修改成功')
+      } else {
+        await addPlot(payload)
+        ElMessage.success('新增成功')
+      }
 
-    dialogVisible.value = false
-    getList()
+      dialogVisible.value = false
+      getList()
+    } catch (error: any) {
+      ElMessage.error(error?.message || (isEdit.value ? '修改地块失败' : '新增地块失败'))
+    }
   })
 }
 
@@ -461,6 +504,8 @@ watch(
     }
   }
 )
+
+
 
 onMounted(async () => {
   await nextTick()

@@ -4,47 +4,39 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e89acaa6-9add-43e4-96d5-763e826a20ae" name="Changes" comment="页面功能完成，溯源，文件上传模块功能实现，地图模块完成，登录注册模块需要优化">
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-base/target/classes/org/zajry/farm_cultivation_base/FarmCultivationBaseApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-base/target/classes/org/zajry/farm_cultivation_base/FarmCultivationBaseApplication.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-base/target/classes/org/zajry/farm_cultivation_base/controller/BaseCropController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-base/target/classes/org/zajry/farm_cultivation_base/controller/BaseCropController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-base/target/classes/org/zajry/farm_cultivation_base/controller/BaseEmployeeController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-base/target/classes/org/zajry/farm_cultivation_base/controller/BaseEmployeeController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-base/target/classes/org/zajry/farm_cultivation_base/controller/TestController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-base/target/classes/org/zajry/farm_cultivation_base/controller/TestController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-base/target/classes/org/zajry/farm_cultivation_base/domain/BaseEmployee.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-base/target/classes/org/zajry/farm_cultivation_base/domain/BaseEmployee.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/annotation/RequiresPermissions.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/annotation/RequiresPermissions.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/domain/Result.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/domain/Result.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/domain/base/BaseCrop.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/domain/base/BaseCrop.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/domain/base/BaseEmployee.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/domain/base/BaseEmployee.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/domain/input/InputUsageRecord.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/domain/input/InputUsageRecord.class" afterDir="false" />
+    <list default="true" id="e89acaa6-9add-43e4-96d5-763e826a20ae" name="Changes" comment="登录注册模块优化完成">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/api/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/api/user.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/components/plot-map/PlotEditorMap.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/components/plot-map/PlotEditorMap.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/layout/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/layout/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/store/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/store/user.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/farm/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/farm/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/login/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/login/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/login/register.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/login/register.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/plant/audit.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/plant/audit.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/src/views/plant/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/src/views/plant/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-admin/tsconfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-admin/tsconfig.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-common/src/main/java/org/zajry/farm_cultivation_common/domain/plant/PlantPlan.java" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-common/src/main/java/org/zajry/farm_cultivation_common/domain/plant/PlantPlan.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/domain/plant/PlantPlan.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/domain/plant/PlantPlan.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/domain/task/TaskInfo.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/domain/task/TaskInfo.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/exception/GlobalExceptionHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/exception/GlobalExceptionHandler.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/interceptor/PermissionInterceptor.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-common/target/classes/org/zajry/farm_cultivation_common/interceptor/PermissionInterceptor.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-file/target/classes/org/zajry/farm_cultivation_file/FarmCultivationFileApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-file/target/classes/org/zajry/farm_cultivation_file/FarmCultivationFileApplication.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-file/target/classes/org/zajry/farm_cultivation_file/controller/SysFileController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-file/target/classes/org/zajry/farm_cultivation_file/controller/SysFileController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-file/target/classes/org/zajry/farm_cultivation_file/domain/FileBindRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-file/target/classes/org/zajry/farm_cultivation_file/domain/FileBindRequest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-file/target/classes/org/zajry/farm_cultivation_file/domain/SysFileBizLink.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-file/target/classes/org/zajry/farm_cultivation_file/domain/SysFileBizLink.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-file/target/classes/org/zajry/farm_cultivation_file/domain/SysFileRecord.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-file/target/classes/org/zajry/farm_cultivation_file/domain/SysFileRecord.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-file/target/classes/org/zajry/farm_cultivation_file/service/impl/SysFileServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-file/target/classes/org/zajry/farm_cultivation_file/service/impl/SysFileServiceImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-gateway/target/classes/org/zajry/farm_cultivation_gateway/FarmCultivationGatewayApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-gateway/target/classes/org/zajry/farm_cultivation_gateway/FarmCultivationGatewayApplication.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-gateway/target/classes/org/zajry/farm_cultivation_gateway/config/GatewayCorsConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-gateway/target/classes/org/zajry/farm_cultivation_gateway/config/GatewayCorsConfig.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-gateway/target/classes/org/zajry/farm_cultivation_gateway/controller/TestController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-gateway/target/classes/org/zajry/farm_cultivation_gateway/controller/TestController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/FarmCultivationInputApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/FarmCultivationInputApplication.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/controller/InputCatalogController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/controller/InputCatalogController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/controller/InputCategoryController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/controller/InputCategoryController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/controller/InputSupplierController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/controller/InputSupplierController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/controller/TestController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/controller/TestController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/domain/InputCatalog.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/domain/InputCatalog.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/domain/InputCategory.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/domain/InputCategory.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/domain/InputSupplier.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/domain/InputSupplier.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/mapper/InputCatalogMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/mapper/InputCatalogMapper.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/mapper/InputCategoryMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/mapper/InputCategoryMapper.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/mapper/InputSupplierMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/mapper/InputSupplierMapper.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/IInputCatalogService.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/IInputCatalogService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/IInputCategoryService.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/IInputCategoryService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/IInputSupplierService.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/IInputSupplierService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/impl/InputCatalogServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/impl/InputCatalogServiceImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/impl/InputCategoryServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/impl/InputCategoryServiceImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/impl/InputSupplierServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-input/target/classes/org/zajry/farm_cultivation_input/service/impl/InputSupplierServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-plant/src/main/java/org/zajry/farm_cultivation_plant/service/impl/PlantPlanServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-plant/src/main/java/org/zajry/farm_cultivation_plant/service/impl/PlantPlanServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-plant/target/classes/org/zajry/farm_cultivation_plant/service/impl/PlantPlanServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-plant/target/classes/org/zajry/farm_cultivation_plant/service/impl/PlantPlanServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-task/target/classes/org/zajry/farm_cultivation_task/controller/TaskInfoController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-task/target/classes/org/zajry/farm_cultivation_task/controller/TaskInfoController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-trace/src/main/java/org/zajry/farm_cultivation_trace/service/impl/TraceRecordServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-trace/src/main/java/org/zajry/farm_cultivation_trace/service/impl/TraceRecordServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-trace/src/main/resources/bootstrap.yml" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-trace/src/main/resources/bootstrap.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/bootstrap.yml" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/bootstrap.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/FarmCultivationTraceApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/FarmCultivationTraceApplication.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/controller/TraceRecordController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/controller/TraceRecordController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/controller/TraceReportController.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/controller/TraceReportController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/domain/TraceGenerateResult.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/domain/TraceGenerateResult.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/domain/TraceRecord.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/domain/TraceRecord.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/domain/TraceReport.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/domain/TraceReport.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/service/impl/TraceRecordServiceImpl$PdfPageState.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/service/impl/TraceRecordServiceImpl$PdfPageState.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/service/impl/TraceRecordServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/service/impl/TraceRecordServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/service/impl/TraceReportServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/service/impl/TraceReportServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/util/QRCodeUtils.class" beforeDir="false" afterPath="$PROJECT_DIR$/farm-cultivation-trace/target/classes/org/zajry/farm_cultivation_trace/util/QRCodeUtils.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/fegin-api/src/main/java/org/zajry/example/client/FileRecordClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/fegin-api/src/main/java/org/zajry/example/client/FileRecordClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/fegin-api/target/classes/org/zajry/example/client/FileRecordClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/fegin-api/target/classes/org/zajry/example/client/FileRecordClient.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -221,12 +213,12 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Spring Boot.FarmCultivationGatewayApplication" />
-        <item itemvalue="Spring Boot.FarmCultivationUserApplication" />
-        <item itemvalue="Spring Boot.FarmCultivationBaseApplication" />
         <item itemvalue="Spring Boot.FarmCultivationTaskApplication" />
-        <item itemvalue="Spring Boot.FarmCultivationInputApplication" />
+        <item itemvalue="Spring Boot.FarmCultivationBaseApplication" />
         <item itemvalue="Spring Boot.FarmCultivationPlantApplication" />
+        <item itemvalue="Spring Boot.FarmCultivationUserApplication" />
+        <item itemvalue="Spring Boot.FarmCultivationInputApplication" />
+        <item itemvalue="Spring Boot.FarmCultivationGatewayApplication" />
       </list>
     </recent_temporary>
   </component>
@@ -261,7 +253,8 @@
       <workItem from="1777548644909" duration="35764000" />
       <workItem from="1777920658547" duration="11233000" />
       <workItem from="1778334255742" duration="10026000" />
-      <workItem from="1779184309401" duration="3683000" />
+      <workItem from="1779184309401" duration="15586000" />
+      <workItem from="1779370614956" duration="1391000" />
     </task>
     <task id="LOCAL-00001" summary="完成溯源，网关，种植计划，任务，用户，投入品，基础数据等基本功能，文件和生成溯源信息接口未完成">
       <option name="closed" value="true" />
@@ -319,7 +312,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779236253770</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="页面功能完成，溯源，文件上传模块功能实现，地图模块完成，登录注册模块需要优化">
+      <option name="closed" value="true" />
+      <created>1779236472899</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1779236472899</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -373,6 +374,7 @@
     <MESSAGE value="首页控制台信息展示完成，其余功能页面待实现，文件和生成溯源信息接口未完成" />
     <MESSAGE value="页面功能完成，溯源，文件上传模块功能实现，地图模块完成" />
     <MESSAGE value="页面功能完成，溯源，文件上传模块功能实现，地图模块完成，登录注册模块需要优化" />
-    <option name="LAST_COMMIT_MESSAGE" value="页面功能完成，溯源，文件上传模块功能实现，地图模块完成，登录注册模块需要优化" />
+    <MESSAGE value="登录注册模块优化完成" />
+    <option name="LAST_COMMIT_MESSAGE" value="登录注册模块优化完成" />
   </component>
 </project>

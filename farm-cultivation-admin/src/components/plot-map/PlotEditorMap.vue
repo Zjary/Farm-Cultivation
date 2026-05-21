@@ -1,13 +1,6 @@
 <template>
   <div class="plot-editor-map">
     <div class="editor-map-toolbar">
-      <div class="location-search">
-        <el-input v-model="localPlot.location" placeholder="输入位置后可定位到地图" clearable @change="emitPlotChange">
-          <template #append>
-            <el-button @click="locateByLocation">定位</el-button>
-          </template>
-        </el-input>
-      </div>
       <div class="editor-actions">
         <el-button type="primary" @click="startPolygonDraw">绘制边界</el-button>
         <el-button @click="enablePolygonEdit">编辑边界</el-button>
@@ -52,6 +45,7 @@ const localPlot = reactive<PlotMapItem>({
 })
 
 let updatingFromParent = false
+let updatingFromUser = false
 let AMapRef: any = null
 let mapInstance: any = null
 let mouseTool: any = null
@@ -65,11 +59,31 @@ const clonePlot = (source: PlotMapItem): PlotMapItem => ({
 })
 
 const applyPlot = (source: PlotMapItem) => {
-  Object.assign(localPlot, clonePlot(source))
+  localPlot.plotId = source.plotId
+  localPlot.plotNo = source.plotNo
+  localPlot.location = source.location
+  localPlot.area = source.area
+  localPlot.soilType = source.soilType
+  localPlot.fertilityLevel = source.fertilityLevel
+  localPlot.status = source.status
+  localPlot.remark = source.remark
+  localPlot.remarkText = source.remarkText
+  localPlot.centerLng = source.centerLng
+  localPlot.centerLat = source.centerLat
+  localPlot.fillColor = source.fillColor
+  localPlot.strokeColor = source.strokeColor
+  localPlot.fillOpacity = source.fillOpacity
+  localPlot.strokeOpacity = source.strokeOpacity
+  localPlot.strokeWeight = source.strokeWeight
+  localPlot.boundaryPoints = [...source.boundaryPoints]
 }
 
 const emitPlotChange = () => {
+  updatingFromUser = true
   emit('update:modelValue', clonePlot(localPlot))
+  nextTick(() => {
+    updatingFromUser = false
+  })
 }
 
 const closePolygonEditor = () => {
@@ -155,7 +169,9 @@ const syncFormByPolygon = () => {
     localPlot.area = Number(getMapAreaMu(points).toFixed(2))
   }
 
-  emitPlotChange()
+  if (!updatingFromParent) {
+    emitPlotChange()
+  }
 }
 
 const mountPolygon = (points: BoundaryPoint[], shouldSyncForm = true) => {
@@ -183,7 +199,7 @@ const locateMapCenter = () => {
   if (!mapInstance) return
 
   if (localPlot.boundaryPoints.length >= 3) {
-    mountPolygon(localPlot.boundaryPoints)
+    mountPolygon(localPlot.boundaryPoints, false)  // 不同步表单，避免循环更新
   } else if (localPlot.centerLng && localPlot.centerLat) {
     mapInstance.setCenter([localPlot.centerLng, localPlot.centerLat])
     mapInstance.setZoom(17)
@@ -240,9 +256,18 @@ const locateByLocation = () => {
 
   geocoder.getLocation(localPlot.location, (status: string, result: any) => {
     if (status === 'complete' && result.geocodes?.length) {
-      mapInstance?.setCenter(result.geocodes[0].location)
+      const location = result.geocodes[0].location
+      const lng = Number(location?.lng ?? location?.getLng?.())
+      const lat = Number(location?.lat ?? location?.getLat?.())
+      if (Number.isFinite(lng) && Number.isFinite(lat)) {
+        localPlot.centerLng = Number(lng.toFixed(6))
+        localPlot.centerLat = Number(lat.toFixed(6))
+      }
+      mapInstance?.setCenter(location)
       mapInstance?.setZoom(17)
-      emitPlotChange()
+      if (!updatingFromParent) {
+        emitPlotChange()
+      }
       return
     }
 
@@ -282,6 +307,10 @@ const initMap = async () => {
 watch(
   () => props.modelValue,
   async (value) => {
+    if (updatingFromUser) {
+      return
+    }
+
     updatingFromParent = true
     applyPlot(value)
 
@@ -309,8 +338,12 @@ watch(
   () => {
     if (updatingFromParent) return
 
+    updatingFromUser = true
     syncPolygonStyle()
     emitPlotChange()
+    nextTick(() => {
+      updatingFromUser = false
+    })
   }
 )
 
@@ -352,11 +385,6 @@ defineExpose({
   background: linear-gradient(135deg, #ffffff 0%, #f8fbf7 100%);
 }
 
-.location-search {
-  flex: 1 1 360px;
-  min-width: 260px;
-}
-
 .editor-actions {
   display: flex;
   gap: 8px;
@@ -387,12 +415,8 @@ defineExpose({
     flex-direction: column;
   }
 
-  .location-search,
   .editor-actions {
     width: 100%;
-  }
-
-  .editor-actions {
     justify-content: flex-start;
   }
 }

@@ -95,7 +95,7 @@ export function addUser(data: any) {
  */
 export function updateUser(data: any) {
   return request({
-    url: '/user',
+    url: '/user/user',
     method: 'put',
     data: data
   })
@@ -107,7 +107,7 @@ export function updateUser(data: any) {
  */
 export function delUser(userId: number | string) {
   return request({
-    url: '/user/' + userId,
+    url: '/user/user/' + userId,
     method: 'delete'
   })
 }

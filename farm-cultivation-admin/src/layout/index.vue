@@ -3,7 +3,7 @@
     <!-- Sidebar -->
     <el-aside :width="isCollapse ? '64px' : '210px'" class="aside">
       <div class="logo">
-        <img src="/vite.svg" alt="Logo" />
+        <img src="/faviconv1.png" alt="Logo" />
         <span v-show="!isCollapse">农业种植溯源系统</span>
       </div>
       <el-menu
@@ -220,7 +220,7 @@ const handleCommand = (command: string) => {
       background-color: #2b2f3a;
 
       img {
-        width: 30px;
+        width: 40px;
         margin-right: 10px;
       }
       span {

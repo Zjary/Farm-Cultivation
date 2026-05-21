@@ -157,20 +157,32 @@ const goToLogin = () => {
 .login-container {
   min-height: 100vh;
   width: 100%;
-  background-color: #2d3a4b;
+  background: url('/public/login-bg.png') no-repeat center center;
+  background-size: cover;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 0;
+  }
 
   .login-form {
     position: relative;
+    z-index: 1;
     width: 400px;
     max-width: 100%;
     padding: 35px 35px 15px 35px;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
     border-radius: 8px;
-    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.15);
 
     .title-container {
       position: relative;

@@ -182,7 +182,6 @@ public class TraceRecordServiceImpl implements ITraceRecordService {
         traceMap.put("standardSections", buildStandardSections(plan, traceMap));
         record.setTraceData(JSON.toJSONString(traceMap));
         traceRecordMapper.updateTraceRecord(record);
-        generateReportFile(record, plan, traceMap);
 
         return result;
     }
@@ -393,11 +392,11 @@ public class TraceRecordServiceImpl implements ITraceRecordService {
     private String normalizePublicPageBaseUrl(String configuredBaseUrl) {
         String baseUrl = configuredBaseUrl == null ? "" : configuredBaseUrl.trim();
         if (baseUrl.isEmpty()) {
-            return "http://192.168.0.199:3000";
+            return "http://192.168.0.200:3000";
         }
         String normalized = baseUrl.toLowerCase();
         if (normalized.contains("127.0.0.1") || normalized.contains("localhost")) {
-            return "http://192.168.0.199:3000";
+            return "http://192.168.0.200:3000";
         }
         return baseUrl;
     }

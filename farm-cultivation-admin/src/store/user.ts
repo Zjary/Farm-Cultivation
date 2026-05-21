@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { login as loginApi, getUser } from '@/api/user'
+import { login as loginApi, getInfo as getInfoApi, getUser } from '@/api/user'
 
 /**
  * 用户状态存储仓库，管理登录 Token 和用户信息
@@ -68,10 +68,18 @@ export const useUserStore = defineStore('user', () => {
       }
       
       if (!userId.value) {
-        throw new Error('缺少用户ID，无法获取用户信息')
+        const currentUser: any = await getInfoApi()
+        const current = currentUser?.user || currentUser?.data?.user || currentUser || {}
+        const currentUserId = current.userId || current.user_id || current.id
+        if (currentUserId) {
+          userId.value = Number(currentUserId)
+          localStorage.setItem('userId', String(currentUserId))
+        } else {
+          throw new Error('缺少用户ID，无法获取用户信息')
+        }
       }
 
-     const res: any = await getUser(userId.value)
+      const res: any = await getUser(userId.value)
       const user = res.user || res || {}
       name.value = user.username || user.userName || ''
       avatar.value = user.avatar || ''

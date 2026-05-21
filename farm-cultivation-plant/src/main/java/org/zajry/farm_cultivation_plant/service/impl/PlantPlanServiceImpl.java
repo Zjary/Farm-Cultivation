@@ -112,7 +112,7 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
         if (current == null) {
             throw new IllegalArgumentException("种植计划不存在");
         }
-        if (!"0".equals(current.getStatus()) && !"4".equals(current.getStatus())) {
+        if (!"0".equals(current.getStatus()) && !"1".equals(current.getStatus()) && !"4".equals(current.getStatus())) {
             throw new IllegalArgumentException("当前计划状态不允许直接编辑，请通过计划变更流程处理");
         }
         validatePlanReferences(plantPlan);
@@ -126,8 +126,8 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
         if (current == null) {
             throw new IllegalArgumentException("种植计划不存在");
         }
-        if (!"0".equals(current.getStatus()) && !"4".equals(current.getStatus())) {
-            throw new IllegalArgumentException("仅草稿或已驳回计划允许删除");
+        if (!"0".equals(current.getStatus()) && !"1".equals(current.getStatus()) && !"4".equals(current.getStatus())) {
+            throw new IllegalArgumentException("仅草稿、审核中或已驳回计划允许删除");
         }
         return plantPlanMapper.deletePlantPlanById(planId);
     }

@@ -64,7 +64,6 @@ import { ref, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import { ElMessage } from 'element-plus'
-import { login as userLogin } from '@/api/user'
 
 const router = useRouter()
 const route = useRoute()
@@ -87,27 +86,16 @@ const rememberMe = ref(false)
 const handleLogin = async () => {
   loading.value = true
   try {
-    const response = await userLogin({
+    await userStore.login({
       username: loginForm.username,
       password: loginForm.password
     })
-    
-    // 存储 token 到用户状态管理中
-    const tokenData = response.data || response
-    const token = tokenData.token || tokenData.data?.token
-    if (token) {
-      userStore.token = token
-      localStorage.setItem('token', token)
-      
-      // 设置用户名
-      userStore.name = loginForm.username
-      
-      ElMessage.success('登录成功')
-      const redirect = route.query.redirect as string || '/'
-      router.push(redirect)
-    } else {
-      ElMessage.error('登录失败：未获取到令牌')
-    }
+
+    await userStore.getInfo()
+
+    ElMessage.success('登录成功')
+    const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/'
+    await router.replace(redirect)
   } catch (error: any) {
     console.error('Login error:', error)
     ElMessage.error(error.message || '登录失败')
@@ -125,20 +113,32 @@ const goToRegister = () => {
 .login-container {
   min-height: 100vh;
   width: 100%;
-  background-color: #2d3a4b;
+  background: url('/public/login-bg.png') no-repeat center center;
+  background-size: cover;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 0;
+  }
 
   .login-form {
     position: relative;
+    z-index: 1;
     width: 400px;
     max-width: 100%;
     padding: 35px 35px 15px 35px;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
     border-radius: 8px;
-    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.15);
 
     .title-container {
       position: relative;

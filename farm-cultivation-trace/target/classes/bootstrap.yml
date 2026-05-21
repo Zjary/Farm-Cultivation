@@ -36,4 +36,4 @@ spring:
     import: optional:nacos:${spring.application.name}-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}  # ????
 
 trace:
-  public-page-base-url: http://192.168.0.199:3000
+  public-page-base-url: http://192.168.0.200:3000

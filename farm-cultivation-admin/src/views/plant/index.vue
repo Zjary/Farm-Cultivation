@@ -169,7 +169,7 @@
             range-separator="至"
             start-placeholder="开始"
             end-placeholder="结束"
-            value-format="YYYY-MM-DD"
+            value-format="YYYY-MM-DD HH:mm:ss"
             style="width: 100%"
           />
         </el-form-item>
@@ -214,8 +214,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, reactive, onMounted, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { listPlan, getPlan, addPlan, updatePlan, delPlan, changePlanStatus } from '@/api/plant'
 import { listPlot, listCrop } from '@/api/base'
@@ -224,6 +224,7 @@ import { listUsageRecord } from '@/api/input'
 import { generateTraceData } from '@/api/trace'
 
 const router = useRouter()
+const route = useRoute()
 
 const statusOptions: Record<string, string> = {
   '0': '草稿',
@@ -290,6 +291,17 @@ const fmtDate = (v: any) => {
   if (v == null || v === '') return ''
   const s = typeof v === 'string' ? v : String(v)
   return s.length >= 10 ? s.slice(0, 10) : s
+}
+
+const formatDateTime = (v: any) => {
+  if (v == null || v === '') return ''
+  const date = new Date(v)
+  if (Number.isNaN(date.getTime())) {
+    const text = String(v)
+    return text.length >= 19 ? text.slice(0, 19) : text
+  }
+  const pad = (value: number) => String(value).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
 }
 
 const cropLabel = (row: any) => {
@@ -455,7 +467,7 @@ const fillFormFromRow = (data: any) => {
     expectedYield: data.expectedYield != null ? Number(data.expectedYield) : undefined,
     remark: data.remark || '',
     status: data.status || '0',
-    dateRange: data.startTime && data.endTime ? [fmtDate(data.startTime), fmtDate(data.endTime)] : []
+    dateRange: data.startTime && data.endTime ? [formatDateTime(data.startTime), formatDateTime(data.endTime)] : []
   })
 }
 
@@ -469,7 +481,8 @@ const buildPayload = () => {
     seedCropId: planForm.seedCropId,
     expectedArea: planForm.expectedArea,
     expectedYield: planForm.expectedYield,
-    remark: planForm.remark
+    remark: planForm.remark,
+    status: planForm.status  // 添加状态字段
   }
   if (planForm.dateRange && planForm.dateRange.length === 2) {
     payload.startTime = planForm.dateRange[0]
@@ -575,8 +588,29 @@ const handleCurrentChange = (val: number) => {
   getList()
 }
 
+const openEditFromQuery = (planId: number | undefined) => {
+  if (!planId) return
+  handleEdit({ planId })
+}
+
 onMounted(() => {
   loadOptions()
   getList()
+  const editPlanId = route.query.editPlanId
+  if (editPlanId) {
+    openEditFromQuery(Number(editPlanId))
+    router.replace({ query: {} })
+  }
 })
+
+watch(
+  () => route.query.editPlanId,
+  (value) => {
+    const planId = value ? Number(value) : undefined
+    if (planId && !Number.isNaN(planId)) {
+      openEditFromQuery(planId)
+    }
+  },
+  { immediate: true }
+)
 </script>
