@@ -225,7 +225,10 @@ const isLowStock = (item: any) => {
   if (item.isLowStock === true) return true
   const quantity = Number(item.quantity)
   const minStock = Number(item.minStock)
-  return Number.isFinite(quantity) && Number.isFinite(minStock) && quantity <= minStock
+  if (Number.isFinite(minStock) && minStock > 0) {
+    return Number.isFinite(quantity) && quantity <= minStock
+  }
+  return false
 }
 
 const groupByDay = (list: any[]) => {
@@ -389,7 +392,7 @@ onMounted(() => {
   }
   
   .mapMain {
-    height: 410px;
+    height: 490px;
     background-color: #fff;
     position: relative;
     border-radius: 8px;

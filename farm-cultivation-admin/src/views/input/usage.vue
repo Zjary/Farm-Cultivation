@@ -21,9 +21,9 @@
 
       <el-table v-loading="loading" :data="usageList" border style="width: 100%">
         <el-table-column type="index" label="序号" width="60" align="center" />
-        <el-table-column prop="plotName" label="地块名称" width="150" align="center" />
+        <el-table-column prop="plotName" label="地块名称" min-width="150" align="center" />
         <el-table-column prop="cropName" label="作物" width="120" align="center" />
-        <el-table-column prop="catalogName" label="投入品" width="150" align="center" />
+        <el-table-column prop="catalogName" label="投入品" min-width="150" align="center" />
         <el-table-column prop="usageQuantity" label="使用数量" width="120" align="center" />
         <el-table-column prop="unit" label="单位" width="80" align="center" />
         <el-table-column prop="operatorName" label="操作人" width="100" align="center" />

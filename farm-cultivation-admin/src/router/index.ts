@@ -207,6 +207,12 @@ export const constantRoutes: RouteRecordRaw[] = [
     meta: { title: '质量溯源', icon: 'Connection' },
     children: [
       {
+        path: 'generate',
+        name: 'TraceGenerate',
+        component: () => import('@/views/trace/generate.vue'),
+        meta: { title: '溯源生成', icon: 'Connection', perms: 'trace:record:generate' }
+      },
+      {
         path: 'record',
         name: 'TraceRecord',
         component: () => import('@/views/trace/index.vue'),
@@ -217,12 +223,6 @@ export const constantRoutes: RouteRecordRaw[] = [
         name: 'TraceReport',
         component: () => import('@/views/trace/report.vue'),
         meta: { title: '溯源报告', icon: 'TrendCharts', perms: 'trace:report:list' }
-      },
-      {
-        path: 'generate',
-        name: 'TraceGenerate',
-        component: () => import('@/views/trace/generate.vue'),
-        meta: { title: '溯源生成', icon: 'Connection', perms: 'trace:record:generate' }
       }
     ]
   },

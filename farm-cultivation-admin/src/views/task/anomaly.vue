@@ -27,7 +27,11 @@
         <el-table-column prop="anomalyId" label="ID" width="70" align="center" />
         <el-table-column prop="type" label="类型" width="120" align="center" />
         <el-table-column prop="plotName" label="地块" width="120" align="center" />
-        <el-table-column prop="taskId" label="关联任务" width="100" align="center" />
+        <el-table-column label="关联任务" width="120" align="center">
+          <template #default="scope">
+            {{ taskNameMap[Number(scope.row.taskId)] || scope.row.taskId || '-' }}
+          </template>
+        </el-table-column>
         <el-table-column prop="reporterName" label="上报人" width="100" align="center" />
         <el-table-column prop="content" label="描述" min-width="200" show-overflow-tooltip />
         <el-table-column prop="status" label="状态" width="100" align="center">
@@ -83,7 +87,17 @@
           <el-input v-model="form.content" type="textarea" :rows="4" placeholder="异常详情" />
         </el-form-item>
         <el-form-item label="现场照片">
-          <el-input v-model="form.photos" placeholder="图片 URL，多个逗号分隔" />
+          <el-upload
+            action="/api/file/file/upload"
+            list-type="picture-card"
+            :on-success="handlePhotoSuccess"
+            :before-upload="beforePhotoUpload"
+            :on-remove="handlePhotoRemove"
+            :file-list="photoList"
+            multiple
+          >
+            <el-icon><Plus /></el-icon>
+          </el-upload>
         </el-form-item>
         <el-form-item label="处理状态">
           <el-radio-group v-model="form.status">
@@ -104,8 +118,10 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { Plus } from '@element-plus/icons-vue'
 import { listAnomaly, getAnomaly, addAnomaly, updateAnomaly, delAnomaly, listTask } from '@/api/task'
 import { listPlot } from '@/api/base'
+import { uploadFile, bindBizFiles, listBizFiles } from '@/api/file'
 import { useUserStore } from '@/store/user'
 import { normalizePageRows } from '@/utils/tablePaging'
 
@@ -117,6 +133,9 @@ const list = ref<any[]>([])
 const plotOptions = ref<any[]>([])
 const taskOptions = ref<any[]>([])
 const plotNameMap = reactive<Record<number, string>>({})
+const taskNameMap = reactive<Record<number, string>>({})
+const photoList = ref<any[]>([])
+const uploadedPhotoIds = ref<number[]>([])
 
 const searchForm = reactive({ type: '', status: '' })
 const queryParams = reactive({ pageNum: 1, pageSize: 10 })
@@ -193,8 +212,14 @@ const loadOptions = () => {
       }))
     }
   })
-  listTask({ pageNum: 1, pageSize: 200 }).then((res: any) => {
-    taskOptions.value = Array.isArray(res) ? res : []
+  listTask({ pageNum: 1, pageSize: 500 }).then((res: any) => {
+    const tasks = Array.isArray(res) ? res : (Array.isArray(res?.data) ? res.data : [])
+    taskOptions.value = tasks
+    tasks.forEach((t: any) => {
+      if (t.taskId != null) {
+        taskNameMap[Number(t.taskId)] = t.taskName || t.taskNo || ''
+      }
+    })
   })
 }
 
@@ -209,10 +234,66 @@ const resetSearch = () => {
   handleSearch()
 }
 
+const beforePhotoUpload = (file: File) => {
+  const isImage = file.type.startsWith('image/')
+  const isLt10M = file.size / 1024 / 1024 < 10
+  if (!isImage) {
+    ElMessage.error('只能上传图片文件')
+    return false
+  }
+  if (!isLt10M) {
+    ElMessage.error('图片大小不能超过 10MB')
+    return false
+  }
+  return true
+}
+
+const handlePhotoSuccess = (response: any) => {
+  const fileId = response?.data?.fileId || response?.fileId
+  if (fileId) {
+    uploadedPhotoIds.value.push(Number(fileId))
+  }
+}
+
+const handlePhotoRemove = (file: any) => {
+  const fileId = file?.response?.data?.fileId || file?.response?.fileId || file?.fileId
+  if (fileId) {
+    const idx = uploadedPhotoIds.value.indexOf(Number(fileId))
+    if (idx >= 0) uploadedPhotoIds.value.splice(idx, 1)
+  }
+}
+
+const loadPhotosForRecord = (anomalyId: number) => {
+  listBizFiles({ bizType: 'task_anomaly_attachment', bizId: anomalyId }).then((res: any) => {
+    const files = Array.isArray(res) ? res : (Array.isArray(res?.data) ? res.data : [])
+    photoList.value = files.map((f: any) => ({
+      uid: f.fileId,
+      fileId: f.fileId,
+      name: f.fileName || f.originalName || '',
+      url: f.url || f.filePath || ''
+    }))
+    uploadedPhotoIds.value = files.map((f: any) => Number(f.fileId))
+  }).catch(() => {
+    photoList.value = []
+    uploadedPhotoIds.value = []
+  })
+}
+
+const bindPhotosToAnomaly = (anomalyId: number) => {
+  if (uploadedPhotoIds.value.length === 0) return
+  bindBizFiles({
+    bizType: 'task_anomaly_attachment',
+    bizId: anomalyId,
+    fileIds: uploadedPhotoIds.value
+  }).catch(() => {})
+}
+
 const openAdd = () => {
   isEdit.value = false
   dialogTitle.value = '异常上报'
   resetForm()
+  photoList.value = []
+  uploadedPhotoIds.value = []
   visible.value = true
 }
 
@@ -222,9 +303,12 @@ const handleEdit = (row: any) => {
   resetForm()
   getAnomaly(row.anomalyId).then((res: any) => {
     Object.assign(form, res || row)
+    loadPhotosForRecord(row.anomalyId)
     visible.value = true
   }).catch(() => {
     Object.assign(form, row)
+    photoList.value = []
+    uploadedPhotoIds.value = []
     visible.value = true
   })
 }
@@ -245,7 +329,11 @@ const submitForm = () => {
     if (!ok) return
     const payload = { ...form }
     const request = isEdit.value ? updateAnomaly(payload) : addAnomaly(payload)
-    request.then(() => {
+    request.then((res: any) => {
+      const anomalyId = res?.data?.anomalyId || res?.anomalyId || payload.anomalyId
+      if (anomalyId) {
+        bindPhotosToAnomaly(anomalyId)
+      }
       ElMessage.success(isEdit.value ? '已更新' : '已上报')
       visible.value = false
       getList()

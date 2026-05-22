@@ -10,6 +10,7 @@
         <result property="supplierId"  column="supplier_id"  />
         <result property="batchNo"     column="batch_no"     />
         <result property="quantity"    column="quantity"    />
+        <result property="minStock"    column="min_stock"    />
         <result property="unitPrice"   column="unit_price"   />
         <result property="expiryDate"  column="expiry_date"  />
         <result property="createTime"  column="create_time"  />
@@ -20,7 +21,7 @@
     </resultMap>
 
     <sql id="selectInputInventoryVo">
-        select i.inventory_id, i.catalog_id, i.supplier_id, i.batch_no, i.quantity, i.unit_price, i.expiry_date, i.create_time, i.update_time, c.catalog_name, c.unit, s.supplier_name
+        select i.inventory_id, i.catalog_id, i.supplier_id, i.batch_no, i.quantity, i.min_stock, i.unit_price, i.expiry_date, i.create_time, i.update_time, c.catalog_name, c.unit, s.supplier_name
         from input_inventory i
         left join input_catalog c on i.catalog_id = c.catalog_id
         left join input_supplier s on i.supplier_id = s.supplier_id
@@ -65,6 +66,7 @@
         <if test="supplierId != null">supplier_id,</if>
         <if test="batchNo != null and batchNo != ''">batch_no,</if>
         <if test="quantity != null">quantity,</if>
+        <if test="minStock != null">min_stock,</if>
         <if test="unitPrice != null">unit_price,</if>
         <if test="expiryDate != null">expiry_date,</if>
         create_time
@@ -73,6 +75,7 @@
         <if test="supplierId != null">#{supplierId},</if>
         <if test="batchNo != null and batchNo != ''">#{batchNo},</if>
         <if test="quantity != null">#{quantity},</if>
+        <if test="minStock != null">#{minStock},</if>
         <if test="unitPrice != null">#{unitPrice},</if>
         <if test="expiryDate != null">#{expiryDate},</if>
         sysdate()
@@ -86,6 +89,7 @@
             <if test="supplierId != null">supplier_id = #{supplierId},</if>
             <if test="batchNo != null and batchNo != ''">batch_no = #{batchNo},</if>
             <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="minStock != null">min_stock = #{minStock},</if>
             <if test="unitPrice != null">unit_price = #{unitPrice},</if>
             <if test="expiryDate != null">expiry_date = #{expiryDate},</if>
             update_time = sysdate()

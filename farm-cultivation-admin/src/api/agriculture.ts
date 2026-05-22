@@ -1,5 +1,7 @@
 import request from '@/utils/request'
 
+const STATS_PARAMS = { pageNum: 1, pageSize: 10000 }
+
 /**
  * 基地概况统计信息
  */
@@ -7,7 +9,8 @@ import request from '@/utils/request'
 export function getPlotStatistics() {
   return request({
     url: '/base/plot/list',
-    method: 'get'
+    method: 'get',
+    params: STATS_PARAMS
   })
 }
 
@@ -17,7 +20,8 @@ export function getCropStatistics() {
     url: '/base/crop/list',
     method: 'get',
     params: {
-      cropType: '0'
+      cropType: '0',
+      ...STATS_PARAMS
     }
   })
 }
@@ -27,7 +31,8 @@ export function getPersonStatistics() {
   return request({
     //还存在管理员
     url: '/user/user/list',
-    method: 'get'
+    method: 'get',
+    params: STATS_PARAMS
   })
 }
 
@@ -35,7 +40,8 @@ export function getPersonStatistics() {
 export function getTaskStatistics() {
   return request({
     url: '/task/info/list',
-    method: 'get'
+    method: 'get',
+    params: STATS_PARAMS
   })
 }
 
@@ -43,7 +49,8 @@ export function getTaskStatistics() {
 export function getFileStatistics() {
   return request({
     url: '/file/file/list',
-    method: 'get'
+    method: 'get',
+    params: STATS_PARAMS
   })
 }
 
@@ -53,7 +60,8 @@ export function getFileStatistics() {
 export function getCollaborationTaskStatistics() {
   return request({
     url: '/task/info/list',
-    method: 'get'
+    method: 'get',
+    params: STATS_PARAMS
   })
 }
 
@@ -64,7 +72,8 @@ export function getCollaborationTaskStatistics() {
 export function getInputStatistics() {
   return request({
     url: '/input/inventory/list',
-    method: 'get'
+    method: 'get',
+    params: STATS_PARAMS
   })
 }
 
@@ -76,7 +85,8 @@ export function getInputStatistics() {
 export function getTraceStatistics() {
   return request({
     url: '/trace/record/list',
-    method: 'get'
+    method: 'get',
+    params: STATS_PARAMS
   })
 }
 
@@ -87,6 +97,7 @@ export function getTraceStatistics() {
 export function getPlantStatistics() {
   return request({
     url: '/plant/plan/list',
-    method: 'get'
+    method: 'get',
+    params: STATS_PARAMS
   })
 }

@@ -48,7 +48,8 @@ public class InputInventoryServiceImpl implements IInputInventoryService {
 
     private void checkStatus(InputInventory inventory) {
         if (inventory.getMinStock() != null && inventory.getQuantity() != null) {
-            inventory.setIsLowStock(inventory.getQuantity().compareTo(inventory.getMinStock()) <= 0);
+            boolean isThresholdSet = inventory.getMinStock().compareTo(BigDecimal.ZERO) > 0;
+            inventory.setIsLowStock(isThresholdSet && inventory.getQuantity().compareTo(inventory.getMinStock()) <= 0);
         }
         if (inventory.getExpiryDate() != null) {
             inventory.setIsExpired(inventory.getExpiryDate().before(new Date()));

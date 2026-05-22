@@ -39,7 +39,10 @@ public class InputStockRecordServiceImpl implements IInputStockRecordService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public int insertStockRecord(InputStockRecord stockRecord) {
+        validateStockRecord(stockRecord);
+        applyInventoryEffect(stockRecord);
         return inputStockRecordMapper.insertStockRecord(stockRecord);
     }
 

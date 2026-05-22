@@ -1,18 +1,20 @@
 <template>
   <div class="card-container">
     <el-card shadow="never">
-      <template #header>
-        <div class="page-header">
-          <span>溯源生成</span>
+      <div class="table-header">
+        <el-form :inline="true" :model="searchForm" class="demo-form-inline">
+          <el-form-item label="计划名称">
+            <el-input v-model="searchForm.keyword" placeholder="请输入计划名称/编号" clearable />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" icon="Search" @click="handleSearch">查询</el-button>
+            <el-button icon="Refresh" @click="resetSearch">重置</el-button>
+          </el-form-item>
+        </el-form>
+        <div class="table-actions">
           <el-button icon="Refresh" @click="loadPlans">刷新计划</el-button>
         </div>
-      </template>
-
-      <el-form :inline="true" :model="searchForm" class="search-form">
-        <el-form-item label="计划名称">
-          <el-input v-model="searchForm.keyword" placeholder="请输入计划名称/编号" clearable />
-        </el-form-item>
-      </el-form>
+      </div>
 
       <el-table v-loading="loading" :data="filteredPlans" border>
         <el-table-column type="index" label="序号" width="70" align="center" />
@@ -39,6 +41,18 @@
           </template>
         </el-table-column>
       </el-table>
+
+      <div class="pagination-container">
+        <el-pagination
+          v-model:current-page="queryParams.pageNum"
+          v-model:page-size="queryParams.pageSize"
+          :page-sizes="[10, 20, 50, 100]"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="filteredPlans.length"
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+        />
+      </div>
     </el-card>
   </div>
 </template>
@@ -57,6 +71,11 @@ const planList = ref<any[]>([])
 
 const searchForm = reactive({
   keyword: ''
+})
+
+const queryParams = reactive({
+  pageNum: 1,
+  pageSize: 10
 })
 
 const filteredPlans = computed(() => {
@@ -80,6 +99,23 @@ function resolvePlanStatus(status: string | number) {
     '3': '已归档'
   }
   return statusMap[String(status)] || '未知'
+}
+
+function handleSearch() {
+  queryParams.pageNum = 1
+}
+
+function resetSearch() {
+  searchForm.keyword = ''
+  queryParams.pageNum = 1
+}
+
+function handleSizeChange() {
+  queryParams.pageNum = 1
+}
+
+function handleCurrentChange(val: number) {
+  queryParams.pageNum = val
 }
 
 async function loadPlans() {
@@ -121,17 +157,4 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-.card-container {
-  padding: 20px;
-}
-
-.page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.search-form {
-  margin-bottom: 16px;
-}
 </style>
