@@ -105,7 +105,7 @@ const handleLogin = async () => {
 }
 
 const goToRegister = () => {
-  ElMessage.info('注册功能开发中...')
+  router.push('/register')
 }
 </script>
 

@@ -27,7 +27,7 @@ export function getInfo() {
  */
 export function logout() {
   return request({
-    url: '/logout',
+    url: 'user/logout',
     method: 'post'
   })
 }
@@ -38,7 +38,7 @@ export function logout() {
  */
 export function register(data: any) {
   return request({
-    url: '/register',
+    url: 'user/register',
     method: 'post',
     data: data
   })
@@ -49,7 +49,7 @@ export function register(data: any) {
  */
 export function getCaptcha() {
   return request({
-    url: '/captcha',
+    url: 'user/captcha',
     method: 'get'
   })
 }

@@ -98,10 +98,10 @@
           <data-panel title="投入品库存概览" more="库存管理" link="/process/input-inventory">
             <div class="main">
               <el-row class="h100" :gutter="10">
-                <el-col :md="12" class="h100">
+                <el-col :md="14" class="h100">
                   <div ref="inputInventoryChart" class="h100"></div>
                 </el-col>
-                <el-col :md="12" class="h100 flex fdc jcsa">
+                <el-col :md="10" class="h100 flex fdc jcsa">
                   <data-box
                     v-for="item in inputStatsList"
                     :key="item.name"
@@ -165,12 +165,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted, nextTick } from 'vue'
+import { ref, reactive, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import * as echarts from 'echarts'
 import DataPanel from './components/DataPanel.vue'
 import DataBox from './components/DataBox.vue'
 import AmapPreview from './components/AmapPreview.vue'
 import { getPlotStatistics, getCropStatistics, getPersonStatistics, getFileStatistics, getCollaborationTaskStatistics, getInputStatistics, getTraceStatistics, getPlantStatistics } from '@/api/agriculture'
+import { listAnomaly } from '@/api/task'
 
 // 基地概况数据
 const baseInfo = reactive({
@@ -224,6 +225,7 @@ const countByStatus = (list: any[], status: string) => list.filter(item => Strin
 const isLowStock = (item: any) => {
   if (item.isLowStock === true) return true
   const quantity = Number(item.quantity)
+  if (Number.isFinite(quantity) && quantity < 10) return true
   const minStock = Number(item.minStock)
   if (Number.isFinite(minStock) && minStock > 0) {
     return Number.isFinite(quantity) && quantity <= minStock
@@ -243,7 +245,7 @@ const groupByDay = (list: any[]) => {
  * 加载首页数据
  */
 const loadDashboardData = async () => {
-  const [plotsRes, cropsRes, usersRes, plansRes, filesRes, tasksRes, inputsRes, tracesRes] = await Promise.allSettled([
+  const [plotsRes, cropsRes, usersRes, plansRes, filesRes, tasksRes, inputsRes, tracesRes, anomalyRes] = await Promise.allSettled([
     getPlotStatistics(),
     getCropStatistics(),
     getPersonStatistics(),
@@ -251,7 +253,8 @@ const loadDashboardData = async () => {
     getFileStatistics(),
     getCollaborationTaskStatistics(),
     getInputStatistics(),
-    getTraceStatistics()
+    getTraceStatistics(),
+    listAnomaly({ pageNum: 1, pageSize: 10000 })
   ])
 
   const plots = safeList(plotsRes)
@@ -262,6 +265,7 @@ const loadDashboardData = async () => {
   const tasks = safeList(tasksRes)
   const inputs = safeList(inputsRes)
   const traces = safeList(tracesRes)
+  const anomalies = safeList(anomalyRes)
 
   baseInfo.diCount = plots.length
   baseInfo.areaCount = plots.reduce((sum: number, p: any) => sum + (Number(p.area) || 0), 0).toFixed(2)
@@ -277,7 +281,7 @@ const loadDashboardData = async () => {
   taskStatusList.value[0].value = countByStatus(tasks, '0')
   taskStatusList.value[1].value = countByStatus(tasks, '1') + countByStatus(tasks, '4')
   taskStatusList.value[2].value = countByStatus(tasks, '2')
-  taskStatusList.value[3].value = countByStatus(tasks, '3') + countByStatus(tasks, '5')
+  taskStatusList.value[3].value = anomalies.length
 
   inputStatsList.value[0].value = inputs.length
   inputStatsList.value[1].value = inputs.filter(isLowStock).length
@@ -287,74 +291,134 @@ const loadDashboardData = async () => {
   })
 }
 
+// 图表实例缓存，避免重复 init
+let chartInstances: echarts.ECharts[] = []
+
+const disposeCharts = () => {
+  chartInstances.forEach(c => { try { c.dispose() } catch { /* ignore */ } })
+  chartInstances = []
+}
+
+const safeInitChart = (dom: HTMLElement | null): echarts.ECharts | null => {
+  if (!dom) return null
+  const exist = echarts.getInstanceByDom(dom)
+  if (exist) exist.dispose()
+  const chart = echarts.init(dom)
+  chartInstances.push(chart)
+  return chart
+}
+
+const pieDataWithColor = (items: { name: string; value: number; color: string }[]) =>
+  items
+    .filter(it => it.value > 0)
+    .map(it => ({ name: it.name, value: it.value, itemStyle: { color: it.color } }))
+
 /**
  * 初始化图表
  */
 const initCharts = (inputs: any[], traces: any[]) => {
+  disposeCharts()
+
   // 任务状态饼图
-  if (taskStatusChart.value) {
-    const chart = echarts.init(taskStatusChart.value)
-    chart.setOption({
-      tooltip: { trigger: 'item' },
-      series: [{
-        type: 'pie',
-        radius: ['40%', '70%'],
-        avoidLabelOverlap: false,
-        label: { show: false },
-        data: taskStatusList.value
-      }]
-    })
+  const taskDom = taskStatusChart.value
+  if (taskDom) {
+    const chart = safeInitChart(taskDom)
+    if (chart) {
+      chart.setOption({
+        tooltip: { trigger: 'item' },
+        series: [{
+          type: 'pie',
+          radius: ['40%', '70%'],
+          avoidLabelOverlap: false,
+          label: { show: false },
+          data: pieDataWithColor(taskStatusList.value)
+        }]
+      })
+    }
   }
 
   // 投入品库存分布
-  if (inputInventoryChart.value) {
-    const chart = echarts.init(inputInventoryChart.value)
-    chart.setOption({
-      tooltip: { trigger: 'item' },
-      series: [{
-        type: 'pie',
-        radius: '70%',
-        data: [
-          { name: '库存项', value: inputs.length },
-          { name: '预警项', value: inputs.filter(isLowStock).length }
-        ]
-      }]
-    })
+  const inputDom = inputInventoryChart.value
+  if (inputDom) {
+    const chart = safeInitChart(inputDom)
+    if (chart) {
+      const total = inputs.length
+      const lowCount = inputs.filter(isLowStock).length
+      chart.setOption({
+        tooltip: { trigger: 'item' },
+        series: [{
+          type: 'pie',
+          radius: '70%',
+          data: [
+            { name: '库存项', value: total, itemStyle: { color: '#409EFF' } },
+            { name: '预警项', value: lowCount, itemStyle: { color: '#F56C6C' } }
+          ]
+        }]
+      })
+    }
   }
 
   // 溯源趋势折线图
-  if (traceTrendChart.value) {
-    const chart = echarts.init(traceTrendChart.value)
-    const byDay = groupByDay(traces)
-    const days = Object.keys(byDay).sort()
-    chart.setOption({
-      tooltip: { trigger: 'axis' },
-      xAxis: { type: 'category', data: days.length ? days : ['暂无数据'] },
-      yAxis: { type: 'value' },
-      series: [{
-        data: days.length ? days.map(day => byDay[day]) : [0],
-        type: 'line',
-        smooth: true
-      }]
-    })
+  const traceDom = traceTrendChart.value
+  if (traceDom) {
+    const chart = safeInitChart(traceDom)
+    if (chart) {
+      const byDay = groupByDay(traces)
+      const days = Object.keys(byDay).sort()
+      chart.setOption({
+        tooltip: { trigger: 'axis' },
+        grid: { left: 40, right: 20, top: 20, bottom: 30 },
+        xAxis: {
+          type: 'category',
+          data: days.length ? days : ['暂无数据'],
+          axisLabel: {
+            rotate: days.length > 7 ? 30 : 0,
+            formatter: (val: string) => val.length >= 10 ? val.slice(5) : val
+          }
+        },
+        yAxis: { type: 'value', minInterval: 1 },
+        series: [{
+          name: '溯源记录',
+          data: days.length ? days.map(day => byDay[day]) : [0],
+          type: 'line',
+          smooth: true,
+          areaStyle: { opacity: 0.15 },
+          itemStyle: { color: '#5470c6' }
+        }]
+      })
+    }
   }
 
   // 计划状态环形图
-  if (planStatusChart.value) {
-    const chart = echarts.init(planStatusChart.value)
-    chart.setOption({
-      tooltip: { trigger: 'item' },
-      series: [{
-        type: 'pie',
-        radius: ['40%', '70%'],
-        data: planStatusList.value
-      }]
-    })
+  const planDom = planStatusChart.value
+  if (planDom) {
+    const chart = safeInitChart(planDom)
+    if (chart) {
+      chart.setOption({
+        tooltip: { trigger: 'item' },
+        series: [{
+          type: 'pie',
+          radius: ['40%', '70%'],
+          label: { show: false },
+          data: pieDataWithColor(planStatusList.value)
+        }]
+      })
+    }
   }
+}
+
+const handleResize = () => {
+  chartInstances.forEach(c => { try { c.resize() } catch { /* ignore */ } })
 }
 
 onMounted(() => {
   loadDashboardData()
+  window.addEventListener('resize', handleResize)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', handleResize)
+  disposeCharts()
 })
 </script>
 
@@ -374,16 +438,17 @@ onMounted(() => {
     flex-direction: column;
     justify-content: flex-start;
     gap: 10px;
+    height: 558px;
 
     .trace-panel,
     .plan-panel {
-      flex: 0 0 auto;
-      height: 240px;
+      flex: 1;
+      min-height: 0;
     }
 
-    .trace-panel .main,
-    .plan-panel .main {
-      height: 100%;
+    .trace-panel :deep(.panel-content),
+    .plan-panel :deep(.panel-content) {
+      overflow: hidden;
     }
 
     .plan-panel {

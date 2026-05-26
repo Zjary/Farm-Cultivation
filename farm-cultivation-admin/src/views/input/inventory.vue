@@ -33,12 +33,10 @@
         <el-table-column prop="batchNo" label="批次号" width="120" align="center" />
         <el-table-column prop="quantity" label="库存数量" width="130" align="center">
           <template #default="scope">
+            <span v-if="isLowStockAlert(scope.row)" style="color: #F56C6C; font-size: 12px; margin-left: 4px">⚠  </span>
             <el-tag :type="isLowStockAlert(scope.row) ? 'danger' : 'success'">
               {{ scope.row.quantity }}
-            </el-tag>
-            <span v-if="isLowStockAlert(scope.row)" style="color: #F56C6C; font-size: 12px; margin-left: 4px">
-              ⚠ 库存不足
-            </span>
+            </el-tag>        
           </template>
         </el-table-column>
         <el-table-column prop="unit" label="单位" width="80" align="center" />
@@ -285,8 +283,8 @@ const resetSearch = () => {
 }
 
 const isLowStockAlert = (row: any) => {
-  if (row.isLowStock === true) return true
   const qty = Number(row.quantity)
+  if (qty < 10) return true
   const min = Number(row.minStock)
   if (Number.isFinite(min) && min > 0) {
     return qty <= min
