@@ -36,6 +36,9 @@ public class BasePlotServiceImpl implements IBasePlotService {
 
     @Override
     public int insertBasePlot(BasePlot basePlot) {
+        if (basePlot.getStatus() == null || basePlot.getStatus().isBlank()) {
+            basePlot.setStatus("0");
+        }
         basePlot.setCreateTime(new Date());
         return basePlotMapper.insertBasePlot(basePlot);
     }
@@ -51,5 +54,15 @@ public class BasePlotServiceImpl implements IBasePlotService {
     @CacheEvict(value = "plot", key = "#plotId")
     public int deleteBasePlotById(Long plotId) {
         return basePlotMapper.deleteBasePlotById(plotId);
+    }
+
+    @Override
+    @CacheEvict(value = "plot", key = "#plotId")
+    public int updatePlotStatus(Long plotId, String status) {
+        BasePlot plot = new BasePlot();
+        plot.setPlotId(plotId);
+        plot.setStatus(status);
+        plot.setUpdateTime(new Date());
+        return basePlotMapper.updateBasePlot(plot);
     }
 }

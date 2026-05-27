@@ -152,8 +152,11 @@ const handleSave = () => {
     userId: userInfo.userId,
     menuIds: allCheckedKeys
   })
-    .then(() => {
+    .then(async () => {
       ElMessage.success('保存成功')
+      if (userInfo.userId === userStore.userId) {
+        await userStore.refreshPermissions()
+      }
     })
     .catch(() => {
       ElMessage.error('保存失败')

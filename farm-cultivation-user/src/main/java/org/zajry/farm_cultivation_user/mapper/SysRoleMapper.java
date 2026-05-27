@@ -37,4 +37,9 @@ public interface SysRoleMapper {
      * 批量删除角色
      */
     int deleteRoleByIds(Long[] roleIds);
+
+    /**
+     * 查询用户关联的角色
+     */
+    List<SysRole> selectRolesByUserId(Long userId);
 }

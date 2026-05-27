@@ -52,4 +52,9 @@ public interface ISysMenuService {
      * 将菜单集合写入该用户下每一个关联角色（多角色时各角色菜单一致）
      */
     int assignMenusToUser(Long userId, Long[] menuIds);
+
+    /**
+     * 查询用户侧边栏菜单树（含祖先目录节点）
+     */
+    List<SysMenu> selectMenuTreeByUserId(Long userId);
 }

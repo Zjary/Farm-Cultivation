@@ -64,7 +64,6 @@ CREATE TABLE `input_inventory` (
   `supplier_id` bigint(20) NOT NULL COMMENT '供应商ID',
   `batch_no` varchar(50) NOT NULL COMMENT '批次号',
   `quantity` decimal(12,2) DEFAULT '0.00' COMMENT '库存数量',
-  `min_stock` decimal(12,2) DEFAULT '0.00' COMMENT '最低库存预警值',
   `unit_price` decimal(10,2) DEFAULT '0.00' COMMENT '单价',
   `expiry_date` date DEFAULT NULL COMMENT '过期日期',
   `create_time` datetime DEFAULT NULL COMMENT '创建时间',

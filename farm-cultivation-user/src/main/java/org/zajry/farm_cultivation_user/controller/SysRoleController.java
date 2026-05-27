@@ -12,7 +12,7 @@ import java.util.List;
  * 角色信息Controller
  */
 @RestController
-@RequestMapping("/role")
+@RequestMapping({"/role", "/user/role"})
 public class SysRoleController {
 
     @Autowired

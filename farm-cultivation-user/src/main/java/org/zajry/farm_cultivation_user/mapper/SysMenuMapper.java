@@ -42,4 +42,9 @@ public interface SysMenuMapper {
      * 根据角色ID查询菜单权限
      */
     List<SysMenu> selectMenuTreeByRoleId(Long roleId);
+
+    /**
+     * 查询用户拥有的菜单权限标识（去重）
+     */
+    List<String> selectPermsByUserId(Long userId);
 }

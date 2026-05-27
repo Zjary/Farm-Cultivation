@@ -25,7 +25,7 @@
           </el-form-item>
         </el-form>
         <div class="table-actions">
-          <el-button type="primary" icon="Plus" v-hasPermi="['menu:add']" @click="handleAdd(0)">新增根菜单</el-button>
+          <!-- <el-button type="primary" icon="Plus" v-hasPermi="['system:menu:list']" @click="handleAdd(0)">新增根菜单</el-button> -->
         </div>
       </div>
 
@@ -61,9 +61,9 @@
         </el-table-column>
         <el-table-column label="操作" min-width="280" fixed="right" align="center">
           <template #default="scope">
-            <el-button link type="primary" icon="Plus" v-hasPermi="['menu:add']" @click="handleAdd(scope.row.menuId)">新增</el-button>
-            <el-button link type="primary" icon="Edit" v-hasPermi="['menu:edit']" @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button link type="danger" icon="Delete" v-hasPermi="['menu:delete']" @click="handleDelete(scope.row)">删除</el-button>
+            <!-- <el-button link type="primary" icon="Plus" v-hasPermi="['system:menu:list']" @click="handleAdd(scope.row.menuId)">新增</el-button> -->
+            <el-button link type="primary" icon="Edit" v-hasPermi="['system:menu:list']" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button link type="danger" icon="Delete" v-hasPermi="['system:menu:list']" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -99,7 +99,7 @@
           <el-input v-model="menuForm.component" placeholder="请输入组件路径" />
         </el-form-item>
         <el-form-item label="权限标识">
-          <el-input v-model="menuForm.perms" placeholder="请输入权限标识" />
+          <el-input v-model="menuForm.perms" placeholder="须与前端路由 meta.perms 一致，如 plant:plan:list" />
         </el-form-item>
         <el-form-item label="图标">
           <el-input v-model="menuForm.icon" placeholder="请输入图标名称" />
@@ -135,6 +135,9 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { addMenu, changeMenuStatus, delMenu, getAllMenus, getMenuById, updateMenu } from '@/api/user'
+import { useUserStore } from '@/store/user'
+
+const userStore = useUserStore()
 
 const loading = ref(false)
 const menuTree = ref<any[]>([])
@@ -286,7 +289,8 @@ function submitMenuForm() {
     await request(payload)
     ElMessage.success(isEdit.value ? '修改成功' : '新增成功')
     dialogVisible.value = false
-    loadMenus()
+    await loadMenus()
+    await userStore.refreshPermissions()
   })
 }
 
@@ -296,7 +300,8 @@ function handleDelete(row: any) {
   }).then(async () => {
     await delMenu(row.menuId)
     ElMessage.success('删除成功')
-    loadMenus()
+    await loadMenus()
+    await userStore.refreshPermissions()
   }).catch(() => {})
 }
 
@@ -310,6 +315,7 @@ function handleStatusChange(row: any) {
       status: row.status
     })
     ElMessage.success(`${text}成功`)
+    await userStore.refreshPermissions()
   }).catch(() => {
     row.status = row.status === '0' ? '1' : '0'
   })

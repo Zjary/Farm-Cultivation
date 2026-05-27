@@ -20,7 +20,7 @@
       </template>
       <sidebar-item
         v-for="child in item.children"
-        :key="child.path"
+        :key="`${child.meta?.menuId || child.path}-${child.meta?.title}`"
         :is-nest="true"
         :item="child"
         :base-path="resolvePath(child.path)"

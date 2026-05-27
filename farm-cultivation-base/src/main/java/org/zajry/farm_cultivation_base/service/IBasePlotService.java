@@ -13,4 +13,5 @@ public interface IBasePlotService {
     int insertBasePlot(BasePlot basePlot);
     int updateBasePlot(BasePlot basePlot);
     int deleteBasePlotById(Long plotId);
+    int updatePlotStatus(Long plotId, String status);
 }

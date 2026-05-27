@@ -47,7 +47,7 @@ export function normalizePlantPagedResult(res: any) {
 
 export function listPlan(query: any) {
   return request({
-    url: '/plant/plan/list',
+    url: 'plant/plan/list',
     method: 'get',
     params: query
   }).then(normalizePlantPagedResult)
@@ -55,14 +55,14 @@ export function listPlan(query: any) {
 
 export function getPlan(planId: number) {
   return request({
-    url: '/plant/plan/' + planId,
+    url: 'plant/plan/' + planId,
     method: 'get'
   })
 }
 
 export function addPlan(data: any) {
   return request({
-    url: '/plant/plan',
+    url: 'plant/plan',
     method: 'post',
     data: data
   })
@@ -70,7 +70,7 @@ export function addPlan(data: any) {
 
 export function updatePlan(data: any) {
   return request({
-    url: '/plant/plan',
+    url: 'plant/plan',
     method: 'put',
     data: data
   })
@@ -78,14 +78,14 @@ export function updatePlan(data: any) {
 
 export function delPlan(planId: number | string) {
   return request({
-    url: '/plant/plan/' + planId,
+    url: 'plant/plan/' + planId,
     method: 'delete'
   })
 }
 
 export function changePlanStatus(planId: number, status: string) {
   return request({
-    url: '/plant/plan/changeStatus',
+    url: 'plant/plan/changeStatus',
     method: 'put',
     data: { planId, status }
   })
@@ -94,7 +94,7 @@ export function changePlanStatus(planId: number, status: string) {
 /** 计划审核记录 */
 export function listPlanAudit(query: any) {
   return request({
-    url: '/plant/plan/audit/list',
+    url: 'plant/plan/audit/list',
     method: 'get',
     params: query
   }).then(normalizePlantPagedResult)
@@ -102,7 +102,7 @@ export function listPlanAudit(query: any) {
 
 export function addPlanAudit(data: any) {
   return request({
-    url: '/plant/plan/audit',
+    url: 'plant/plan/audit',
     method: 'post',
     data: data
   })
@@ -111,7 +111,7 @@ export function addPlanAudit(data: any) {
 /** 计划变更记录 */
 export function listPlanChange(query: any) {
   return request({
-    url: '/plant/plan/change/list',
+    url: 'plant/plan/change/list',
     method: 'get',
     params: query
   }).then(normalizePlantPagedResult)
@@ -119,7 +119,7 @@ export function listPlanChange(query: any) {
 
 export function addPlanChange(data: any) {
   return request({
-    url: '/plant/plan/change',
+    url: 'plant/plan/change',
     method: 'post',
     data: data
   })
@@ -127,7 +127,7 @@ export function addPlanChange(data: any) {
 
 export function updatePlanChange(data: any) {
   return request({
-    url: '/plant/plan/change',
+    url: 'plant/plan/change',
     method: 'put',
     data: data
   })
@@ -135,7 +135,7 @@ export function updatePlanChange(data: any) {
 
 export function listHarvest(query: any) {
   return request({
-    url: '/plant/harvest/list',
+    url: 'plant/harvest/list',
     method: 'get',
     params: query
   }).then(normalizePlantPagedResult)
@@ -143,14 +143,14 @@ export function listHarvest(query: any) {
 
 export function getHarvest(harvestId: number) {
   return request({
-    url: '/plant/harvest/' + harvestId,
+    url: 'plant/harvest/' + harvestId,
     method: 'get'
   })
 }
 
 export function addHarvest(data: any) {
   return request({
-    url: '/plant/harvest',
+    url: 'plant/harvest',
     method: 'post',
     data
   })
@@ -158,7 +158,7 @@ export function addHarvest(data: any) {
 
 export function updateHarvest(data: any) {
   return request({
-    url: '/plant/harvest',
+    url: 'plant/harvest',
     method: 'put',
     data
   })
@@ -166,14 +166,14 @@ export function updateHarvest(data: any) {
 
 export function finishHarvest(harvestId: number | string) {
   return request({
-    url: '/plant/harvest/finish/' + harvestId,
+    url: 'plant/harvest/finish/' + harvestId,
     method: 'put'
   })
 }
 
 export function delHarvest(harvestId: number | string) {
   return request({
-    url: '/plant/harvest/' + harvestId,
+    url: 'plant/harvest/' + harvestId,
     method: 'delete'
   })
 }

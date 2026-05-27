@@ -1,12 +1,12 @@
 import request from '@/utils/request'
 
 /**
- * 文件上传接口（通常后端会返回 MinIO 的直连地址或后端转发地址）
- * @param data 包含文件对象的 FormData
+ * 文件上传接口（通常后端会返�?MinIO 的直连地址或后端转发地址�?
+ * @param data 包含文件对象�?FormData
  */
 export function uploadFile(data: any) {
   return request({
-    url: '/file/file/upload',
+    url: 'file/file/upload',
     method: 'post',
     data: data
   })
@@ -17,7 +17,7 @@ export function uploadFile(data: any) {
  */
 export function listFile(query: any) {
   return request({
-    url: '/file/file/list',
+    url: 'file/file/list',
     method: 'get',
     params: query
   })
@@ -29,7 +29,7 @@ export function listFile(query: any) {
  */
 export function delFile(fileId: number | string) {
   return request({
-    url: '/file/file/' + fileId,
+    url: 'file/file/' + fileId,
     method: 'delete'
   })
 }
@@ -39,28 +39,28 @@ export function delFile(fileId: number | string) {
  */
 export function getFile(fileId: number | string) {
   return request({
-    url: '/file/file/' + fileId,
+    url: 'file/file/' + fileId,
     method: 'get'
   })
 }
 
 /**
- * 按业务对象查询附件
+ * 按业务对象查询附�?
  */
 export function listBizFiles(query: { bizType: string; bizId: number | string }) {
   return request({
-    url: '/file/file/biz/list',
+    url: 'file/file/biz/list',
     method: 'get',
     params: query
   })
 }
 
 /**
- * 批量绑定文件到业务对象
+ * 批量绑定文件到业务对�?
  */
 export function bindBizFiles(data: any) {
   return request({
-    url: '/file/file/biz/bind',
+    url: 'file/file/biz/bind',
     method: 'post',
     data: data
   })

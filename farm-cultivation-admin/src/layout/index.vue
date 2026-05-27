@@ -7,6 +7,7 @@
         <span v-show="!isCollapse">农业种植溯源系统</span>
       </div>
       <el-menu
+        :key="userStore.menuRevision"
         :default-active="activeMenu"
         class="el-menu-vertical"
         :collapse="isCollapse"
@@ -15,7 +16,12 @@
         active-text-color="#409EFF"
         router
       >
-        <sidebar-item v-for="route in routes" :key="route.path" :item="route" :base-path="route.path" />
+        <sidebar-item
+          v-for="route in routes"
+          :key="`${route.meta?.menuId || route.path}-${route.meta?.title}`"
+          :item="route"
+          :base-path="route.path"
+        />
       </el-menu>
     </el-aside>
 
@@ -67,6 +73,7 @@ import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
 import { useUserStore } from '@/store/user'
+import { buildSidebarFromDbMenus } from '@/utils/sidebarMenu'
 import SidebarItem from './components/SidebarItem.vue'
 import Breadcrumb from './components/Breadcrumb.vue'
 
@@ -114,7 +121,7 @@ function buildSidebarRoutes(sourceRoutes: readonly RouteRecordRaw[]) {
 
     if (route.path === '/user') {
       const userChildren = route.children || []
-      const children = ['UserManagement', 'RoleManagement', 'MenuManagement', 'PersonManagement']
+      const children = ['PersonManagement', 'UserManagement', 'RoleManagement', 'MenuManagement']
         .map(name => userChildren.find(child => child.name === name))
         .filter(Boolean)
         .map(child => normalizeChild(child as RouteRecordRaw, '/user'))
@@ -183,7 +190,13 @@ function filterSidebarRoutes(sourceRoutes: RouteRecordRaw[]): RouteRecordRaw[] {
   }, [])
 }
 
-const routes = computed(() => filterSidebarRoutes(buildSidebarRoutes(router.options.routes)))
+const routes = computed(() => {
+  const dbSidebar = buildSidebarFromDbMenus(userStore.menuTree)
+  if (dbSidebar.length) {
+    return dbSidebar
+  }
+  return filterSidebarRoutes(buildSidebarRoutes(router.options.routes))
+})
 const activeMenu = computed(() => route.path)
 
 const toggleSidebar = () => {

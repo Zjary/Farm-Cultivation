@@ -8,7 +8,7 @@ const STATS_PARAMS = { pageNum: 1, pageSize: 10000 }
 //获取地块统计信息 -地块数量
 export function getPlotStatistics() {
   return request({
-    url: '/base/plot/list',
+    url: 'base/plot/list',
     method: 'get',
     params: STATS_PARAMS
   })
@@ -17,7 +17,7 @@ export function getPlotStatistics() {
 //获取种植作物统计信息 -种植种类
 export function getCropStatistics() {
   return request({
-    url: '/base/crop/list',
+    url: 'base/crop/list',
     method: 'get',
     params: {
       cropType: '0',
@@ -30,7 +30,7 @@ export function getCropStatistics() {
 export function getPersonStatistics() {
   return request({
     //还存在管理员
-    url: '/user/user/list',
+    url: 'user/user/list',
     method: 'get',
     params: STATS_PARAMS
   })
@@ -39,7 +39,7 @@ export function getPersonStatistics() {
 //获取农事任务统计信息 -任务总数
 export function getTaskStatistics() {
   return request({
-    url: '/task/info/list',
+    url: 'task/info/list',
     method: 'get',
     params: STATS_PARAMS
   })
@@ -48,7 +48,7 @@ export function getTaskStatistics() {
 //获取文件统计信息 -文件总数
 export function getFileStatistics() {
   return request({
-    url: '/file/file/list',
+    url: 'file/file/list',
     method: 'get',
     params: STATS_PARAMS
   })
@@ -59,7 +59,7 @@ export function getFileStatistics() {
  */
 export function getCollaborationTaskStatistics() {
   return request({
-    url: '/task/info/list',
+    url: 'task/info/list',
     method: 'get',
     params: STATS_PARAMS
   })
@@ -67,11 +67,11 @@ export function getCollaborationTaskStatistics() {
 
 
 /**
- * 投入品统计信息
+ * 投入品统计信�?
  */
 export function getInputStatistics() {
   return request({
-    url: '/input/inventory/list',
+    url: 'input/inventory/list',
     method: 'get',
     params: STATS_PARAMS
   })
@@ -84,7 +84,7 @@ export function getInputStatistics() {
 //溯源报告列表
 export function getTraceStatistics() {
   return request({
-    url: '/trace/record/list',
+    url: 'trace/record/list',
     method: 'get',
     params: STATS_PARAMS
   })
@@ -96,7 +96,7 @@ export function getTraceStatistics() {
 //种植计划列表
 export function getPlantStatistics() {
   return request({
-    url: '/plant/plan/list',
+    url: 'plant/plan/list',
     method: 'get',
     params: STATS_PARAMS
   })

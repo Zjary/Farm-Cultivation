@@ -17,7 +17,7 @@ export function login(data: any) {
  */
 export function getInfo() {
   return request({
-    url: '/user/info',
+    url: 'user/info',
     method: 'get'
   })
 }
@@ -60,7 +60,7 @@ export function getCaptcha() {
  */
 export function listUser(query: any) {
   return request({
-    url: '/user/user/list',
+    url: 'user/user/list',
     method: 'get',
     params: query
   })
@@ -72,7 +72,7 @@ export function listUser(query: any) {
  */
 export function getUser(userId: number) {
   return request({
-    url: '/user/user/' + userId,
+    url: 'user/user/' + userId,
     method: 'get'
   })
 }
@@ -83,7 +83,7 @@ export function getUser(userId: number) {
  */
 export function addUser(data: any) {
   return request({
-    url: '/user',
+    url: 'user/user',
     method: 'post',
     data: data
   })
@@ -95,7 +95,7 @@ export function addUser(data: any) {
  */
 export function updateUser(data: any) {
   return request({
-    url: '/user/user',
+    url: 'user/user',
     method: 'put',
     data: data
   })
@@ -107,7 +107,7 @@ export function updateUser(data: any) {
  */
 export function delUser(userId: number | string) {
   return request({
-    url: '/user/user/' + userId,
+    url: 'user/user/' + userId,
     method: 'delete'
   })
 }
@@ -123,7 +123,7 @@ export function resetUserPwd(userId: number, password: string) {
     password
   }
   return request({
-    url: '/system/user/resetPwd',
+    url: 'user/user/resetPwd',
     method: 'put',
     data: data
   })
@@ -137,7 +137,7 @@ export function resetUserPwd(userId: number, password: string) {
 /** 后端无单独 status 接口，通过 PUT /user 动态更新 status 字段 */
 export function updateUserStatus(userId: number, status: string) {
   return request({
-    url: '/user/user',
+    url: 'user/user',
     method: 'put',
     data: { userId, status }
   })
@@ -147,7 +147,7 @@ export function updateUserStatus(userId: number, status: string) {
 
 export function listRole(query?: Record<string, unknown>) {
   return request({
-    url: '/user/role/list',
+    url: 'user/role/list',
     method: 'get',
     params: query
   })
@@ -155,14 +155,14 @@ export function listRole(query?: Record<string, unknown>) {
 
 export function getRole(roleId: number) {
   return request({
-    url: '/role/' + roleId,
+    url: 'user/role/' + roleId,
     method: 'get'
   })
 }
 
 export function addRole(data: Record<string, unknown>) {
   return request({
-    url: '/role',
+    url: 'user/role',
     method: 'post',
     data
   })
@@ -170,7 +170,7 @@ export function addRole(data: Record<string, unknown>) {
 
 export function updateRole(data: Record<string, unknown>) {
   return request({
-    url: '/role',
+    url: 'user/role',
     method: 'put',
     data
   })
@@ -178,14 +178,14 @@ export function updateRole(data: Record<string, unknown>) {
 
 export function delRole(roleId: number | string) {
   return request({
-    url: '/role/' + roleId,
+    url: 'user/role/' + roleId,
     method: 'delete'
   })
 }
 
 export function changeRoleStatus(data: { roleId: number; status: string }) {
   return request({
-    url: '/role/status',
+    url: 'user/role/status',
     method: 'put',
     data
   })
@@ -194,7 +194,7 @@ export function changeRoleStatus(data: { roleId: number; status: string }) {
 /** 全量菜单树（勾选分配用） */
 export function getMenuTreeselect() {
   return request({
-    url: '/user/menu/treeselect',
+    url: 'user/menu/treeselect',
     method: 'get'
   })
 }
@@ -202,7 +202,7 @@ export function getMenuTreeselect() {
 /** 某角色已关联菜单树 */
 export function getRoleMenuTreeselect(roleId: number) {
   return request({
-    url: '/user/menu/roleMenuTreeselect/' + roleId,
+    url: 'user/menu/roleMenuTreeselect/' + roleId,
     method: 'get'
   })
 }
@@ -217,7 +217,7 @@ export function assignRoleMenus(roleId: number, menuIds: number[]) {
     qs.append('menuIds', String(id))
   }
   return request({
-    url: '/role/menu?' + qs.toString(),
+    url: 'user/role/menu?' + qs.toString(),
     method: 'put'
   })
 }
@@ -226,7 +226,7 @@ export function assignRoleMenus(roleId: number, menuIds: number[]) {
 
 export function getAllMenus(query?: Record<string, unknown>) {
   return request({
-    url: '/user/menu/list',
+    url: 'user/menu/list',
     method: 'get',
     params: query
   })
@@ -234,14 +234,14 @@ export function getAllMenus(query?: Record<string, unknown>) {
 
 export function getMenuById(menuId: number) {
   return request({
-    url: '/user/menu/' + menuId,
+    url: 'user/menu/' + menuId,
     method: 'get'
   })
 }
 
 export function addMenu(data: Record<string, unknown>) {
   return request({
-    url: '/user/menu',
+    url: 'user/menu',
     method: 'post',
     data
   })
@@ -249,7 +249,7 @@ export function addMenu(data: Record<string, unknown>) {
 
 export function updateMenu(data: Record<string, unknown>) {
   return request({
-    url: '/user/menu',
+    url: 'user/menu',
     method: 'put',
     data
   })
@@ -257,14 +257,14 @@ export function updateMenu(data: Record<string, unknown>) {
 
 export function delMenu(menuId: number | string) {
   return request({
-    url: '/user/menu/' + menuId,
+    url: 'user/menu/' + menuId,
     method: 'delete'
   })
 }
 
 export function changeMenuStatus(data: { menuId: number; status: string }) {
   return request({
-    url: '/user/menu/status',
+    url: 'user/menu/status',
     method: 'put',
     data
   })
@@ -274,14 +274,14 @@ export function changeMenuStatus(data: { menuId: number; status: string }) {
 
 export function getUserCheckedMenuIds(userId: number) {
   return request({
-    url: '/user/menu/checkedByUser/' + userId,
+    url: 'user/menu/checkedByUser/' + userId,
     method: 'get'
   })
 }
 
 export function updateUserMenuPermissions(data: { userId: number; menuIds: number[] }) {
   return request({
-    url: '/user/menu/assignUser',
+    url: 'user/menu/assignUser',
     method: 'put',
     data: {
       userId: data.userId,
@@ -294,7 +294,7 @@ export function updateUserMenuPermissions(data: { userId: number; menuIds: numbe
 
 export function listPerson(query?: Record<string, unknown>) {
   return request({
-    url: '/user/person/list',
+    url: 'user/person/list',
     method: 'get',
     params: query
   })
@@ -302,14 +302,14 @@ export function listPerson(query?: Record<string, unknown>) {
 
 export function getPerson(personId: number) {
   return request({
-    url: '/user/person/' + personId,
+    url: 'user/person/' + personId,
     method: 'get'
   })
 }
 
 export function addPerson(data: Record<string, unknown>) {
   return request({
-    url: '/user/person/add',
+    url: 'user/person/add',
     method: 'post',
     data
   })
@@ -317,7 +317,7 @@ export function addPerson(data: Record<string, unknown>) {
 
 export function updatePerson(data: Record<string, unknown>) {
   return request({
-    url: '/user/person/edit',
+    url: 'user/person/edit',
     method: 'put',
     data
   })
@@ -325,7 +325,7 @@ export function updatePerson(data: Record<string, unknown>) {
 
 export function delPerson(personId: number | string) {
   return request({
-    url: '/user/person/' + personId,
+    url: 'user/person/' + personId,
     method: 'delete'
   })
 }
@@ -333,7 +333,7 @@ export function delPerson(personId: number | string) {
 /** 角色下拉（正常状态） */
 export function optionSelectRole() {
   return request({
-    url: '/user/role/optionSelect',
+    url: 'user/role/optionSelect',
     method: 'get'
   })
 }

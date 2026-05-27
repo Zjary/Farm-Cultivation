@@ -37,11 +37,11 @@ export function normalizePagedResult(res: any) {
 }
 
 /**
- * 获取农场下的所有地块列表
+ * 获取农场下的所有地块列�?
  */
 export function listPlot(query: any) {
   return request({
-    url: '/base/plot/list',
+    url: 'base/plot/list',
     method: 'get',
     params: query
   }).then(normalizePagedResult)
@@ -52,7 +52,7 @@ export function listPlot(query: any) {
  */
 export function getPlot(plotId: number) {
   return request({
-    url: '/base/plot/' + plotId,
+    url: 'base/plot/' + plotId,
     method: 'get'
   })
 }
@@ -62,7 +62,7 @@ export function getPlot(plotId: number) {
  */
 export function listCrop(query: any) {
   return request({
-    url: '/base/crop/list',
+    url: 'base/crop/list',
     method: 'get',
     params: query
   }).then(normalizePagedResult)
@@ -73,7 +73,7 @@ export function listCrop(query: any) {
  */
 export function getCrop(cropId: number) {
   return request({
-    url: '/base/crop/' + cropId,
+    url: 'base/crop/' + cropId,
     method: 'get'
   })
 }
@@ -83,7 +83,7 @@ export function getCrop(cropId: number) {
  */
 export function addPlot(data: any) {
   return request({
-    url: '/base/plot',
+    url: 'base/plot',
     method: 'post',
     data: data
   })
@@ -94,7 +94,7 @@ export function addPlot(data: any) {
  */
 export function updatePlot(data: any) {
   return request({
-    url: '/base/plot',
+    url: 'base/plot',
     method: 'put',
     data: data
   })
@@ -105,7 +105,7 @@ export function updatePlot(data: any) {
  */
 export function delPlot(plotId: number | string) {
   return request({
-    url: '/base/plot/' + plotId,
+    url: 'base/plot/' + plotId,
     method: 'delete'
   })
 }
@@ -115,7 +115,7 @@ export function delPlot(plotId: number | string) {
  */
 export function addCrop(data: any) {
   return request({
-    url: '/base/crop',
+    url: 'base/crop',
     method: 'post',
     data: data
   })
@@ -126,7 +126,7 @@ export function addCrop(data: any) {
  */
 export function updateCrop(data: any) {
   return request({
-    url: '/base/crop',
+    url: 'base/crop',
     method: 'put',
     data: data
   })
@@ -137,7 +137,7 @@ export function updateCrop(data: any) {
  */
 export function delCrop(cropId: number | string) {
   return request({
-    url: '/base/crop/' + cropId,
+    url: 'base/crop/' + cropId,
     method: 'delete'
   })
 }
@@ -147,7 +147,7 @@ export function delCrop(cropId: number | string) {
  */
 export function listEmployee(query: any) {
   return request({
-    url: '/base/employee/list',
+    url: 'base/employee/list',
     method: 'get',
     params: query
   }).then(normalizePagedResult)
@@ -158,7 +158,7 @@ export function listEmployee(query: any) {
  */
 export function getEmployee(employeeId: number) {
   return request({
-    url: '/base/employee/' + employeeId,
+    url: 'base/employee/' + employeeId,
     method: 'get'
   })
 }
@@ -168,7 +168,7 @@ export function getEmployee(employeeId: number) {
  */
 export function addEmployee(data: any) {
   return request({
-    url: '/base/employee',
+    url: 'base/employee',
     method: 'post',
     data: data
   })
@@ -179,7 +179,7 @@ export function addEmployee(data: any) {
  */
 export function updateEmployee(data: any) {
   return request({
-    url: '/base/employee',
+    url: 'base/employee',
     method: 'put',
     data: data
   })
@@ -190,7 +190,7 @@ export function updateEmployee(data: any) {
  */
 export function delEmployee(employeeId: number | string) {
   return request({
-    url: '/base/employee/' + employeeId,
+    url: 'base/employee/' + employeeId,
     method: 'delete'
   })
 }

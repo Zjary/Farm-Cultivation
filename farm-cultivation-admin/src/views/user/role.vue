@@ -21,7 +21,7 @@
           </el-form-item>
         </el-form>
         <div class="table-actions">
-          <el-button type="primary" icon="Plus" v-hasPermi="['role:add']" @click="handleAdd">新增角色</el-button>
+          <el-button type="primary" icon="Plus" v-hasPermi="['system:role:list']" @click="handleAdd">新增角色</el-button>
         </div>
       </div>
 
@@ -43,9 +43,9 @@
         <el-table-column prop="remark" label="备注" min-width="180" align="center" show-overflow-tooltip />
         <el-table-column label="操作" min-width="260" fixed="right" align="center">
           <template #default="scope">
-            <el-button link type="primary" icon="Edit" v-hasPermi="['role:edit']" @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button link type="success" icon="Menu" v-hasPermi="['role:edit']" @click="handleAssignMenus(scope.row)">分配菜单</el-button>
-            <el-button link type="danger" icon="Delete" v-hasPermi="['role:delete']" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button link type="primary" icon="Edit" v-hasPermi="['system:role:list']" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button link type="success" icon="Menu" v-hasPermi="['system:role:list']" @click="handleAssignMenus(scope.row)">分配菜单</el-button>
+            <el-button link type="danger" icon="Delete" v-hasPermi="['system:role:list']" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -102,6 +102,9 @@
 import { nextTick, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { addRole, assignRoleMenus, changeRoleStatus, delRole, getRole, getMenuTreeselect, getRoleMenuTreeselect, listRole, updateRole } from '@/api/user'
+import { useUserStore } from '@/store/user'
+
+const userStore = useUserStore()
 
 const loading = ref(false)
 const roleList = ref<any[]>([])
@@ -270,6 +273,7 @@ async function submitRoleMenus() {
   const halfChecked = menuTreeRef.value.getHalfCheckedKeys() as number[]
   const menuIds = Array.from(new Set([...checked, ...halfChecked]))
   await assignRoleMenus(currentRoleId.value, menuIds)
+  await userStore.refreshPermissions()
   ElMessage.success('角色菜单分配成功')
   menuDialogVisible.value = false
 }

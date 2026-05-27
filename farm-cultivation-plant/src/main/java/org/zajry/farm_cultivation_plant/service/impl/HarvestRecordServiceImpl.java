@@ -1,7 +1,11 @@
 package org.zajry.farm_cultivation_plant.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
+import org.zajry.example.client.BasePlotClient;
+import org.zajry.farm_cultivation_common.domain.Result;
+import org.zajry.farm_cultivation_common.domain.base.BasePlot;
 import org.zajry.farm_cultivation_common.domain.plant.PlantPlan;
 import org.zajry.farm_cultivation_plant.domain.HarvestRecord;
 import org.zajry.farm_cultivation_plant.mapper.HarvestRecordMapper;
@@ -16,6 +20,10 @@ import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 public class HarvestRecordServiceImpl implements IHarvestRecordService {
+
+    @Lazy
+    @Autowired
+    private BasePlotClient basePlotClient;
 
     @Autowired
     private HarvestRecordMapper harvestRecordMapper;
@@ -104,7 +112,27 @@ public class HarvestRecordServiceImpl implements IHarvestRecordService {
             update.setHarvestDate(new Date());
         }
         update.setUpdateTime(new Date());
-        return harvestRecordMapper.updateHarvestRecord(update);
+        int rows = harvestRecordMapper.updateHarvestRecord(update);
+        if (rows > 0 && current.getPlotId() != null) {
+            updatePlotStatus(current.getPlotId(), "2");
+        }
+        return rows;
+    }
+
+    private void updatePlotStatus(Long plotId, String status) {
+        BasePlot plot = new BasePlot();
+        plot.setPlotId(plotId);
+        plot.setStatus(status);
+        try {
+            Result<Integer> result = basePlotClient.updateStatus(plot);
+            if (result == null || result.getCode() == null || result.getCode() != 200) {
+                throw new IllegalArgumentException("更新地块状态失败");
+            }
+        } catch (IllegalArgumentException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new IllegalArgumentException("更新地块状态失败");
+        }
     }
 
     @Override

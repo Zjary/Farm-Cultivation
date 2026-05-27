@@ -4,8 +4,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.zajry.farm_cultivation_user.domain.SysMenu;
+import org.zajry.farm_cultivation_user.domain.SysRole;
 
 import org.zajry.farm_cultivation_user.mapper.SysMenuMapper;
+import org.zajry.farm_cultivation_user.mapper.SysRoleMapper;
 import org.zajry.farm_cultivation_user.mapper.SysRoleMenuMapper;
 import org.zajry.farm_cultivation_user.mapper.SysUserRoleMapper;
 import org.zajry.farm_cultivation_user.service.ISysMenuService;
@@ -13,6 +15,7 @@ import org.zajry.farm_cultivation_user.service.ISysRoleService;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -30,6 +33,9 @@ public class SysMenuServiceImpl implements ISysMenuService {
 
     @Autowired
     private SysUserRoleMapper userRoleMapper;
+
+    @Autowired
+    private SysRoleMapper roleMapper;
 
     @Autowired
     private SysRoleMenuMapper roleMenuMapper;
@@ -147,5 +153,72 @@ public class SysMenuServiceImpl implements ISysMenuService {
             n += roleService.assignMenu(roleId, menuIds);
         }
         return n;
+    }
+
+    @Override
+    public List<SysMenu> selectMenuTreeByUserId(Long userId) {
+        List<SysRole> roles = roleMapper.selectRolesByUserId(userId);
+        boolean isAdmin = roles != null && roles.stream()
+                .anyMatch(role -> role != null && "admin".equals(role.getRoleKey()));
+
+        if (isAdmin) {
+            List<SysMenu> all = menuMapper.selectMenuList(new SysMenu());
+            List<SysMenu> sidebarMenus = new ArrayList<>();
+            for (SysMenu menu : all) {
+                if (isSidebarMenu(menu)) {
+                    sidebarMenus.add(menu);
+                }
+            }
+            return buildMenuTree(sidebarMenus);
+        }
+
+        List<Long> menuIds = selectMenuIdsByUserId(userId);
+        if (menuIds == null || menuIds.isEmpty()) {
+            return new ArrayList<>();
+        }
+        Set<Long> idSet = new LinkedHashSet<>(menuIds);
+        List<SysMenu> all = menuMapper.selectMenuList(new SysMenu());
+        Map<Long, SysMenu> byId = new HashMap<>();
+        for (SysMenu menu : all) {
+            if (menu.getMenuId() != null) {
+                byId.put(menu.getMenuId(), menu);
+            }
+        }
+        boolean changed = true;
+        while (changed) {
+            changed = false;
+            for (Long menuId : new ArrayList<>(idSet)) {
+                SysMenu menu = byId.get(menuId);
+                if (menu == null) {
+                    continue;
+                }
+                Long parentId = menu.getParentId();
+                if (parentId != null && parentId != 0L && !idSet.contains(parentId)) {
+                    idSet.add(parentId);
+                    changed = true;
+                }
+            }
+        }
+        List<SysMenu> filtered = new ArrayList<>();
+        for (SysMenu menu : all) {
+            if (!idSet.contains(menu.getMenuId()) || !isSidebarMenu(menu)) {
+                continue;
+            }
+            filtered.add(menu);
+        }
+        return buildMenuTree(filtered);
+    }
+
+    private static boolean isSidebarMenu(SysMenu menu) {
+        if (menu == null || menu.getMenuId() == null) {
+            return false;
+        }
+        if ("F".equals(menu.getMenuType())) {
+            return false;
+        }
+        if ("1".equals(menu.getStatus())) {
+            return false;
+        }
+        return !"1".equals(menu.getVisible());
     }
 }

@@ -73,6 +73,20 @@ public class BasePlotController {
     }
 
     /**
+     * 更新地块状态（0空闲 1种植中 2休耕）
+     */
+    @PutMapping("/status")
+    public Result<Integer> updateStatus(@RequestBody BasePlot basePlot) {
+        if (basePlot.getPlotId() == null) {
+            return Result.error("地块ID不能为空");
+        }
+        if (basePlot.getStatus() == null || basePlot.getStatus().isBlank()) {
+            return Result.error("地块状态不能为空");
+        }
+        return Result.success(basePlotService.updatePlotStatus(basePlot.getPlotId(), basePlot.getStatus()));
+    }
+
+    /**
      * 删除地块信息
      */
     @DeleteMapping("/{plotIds}")

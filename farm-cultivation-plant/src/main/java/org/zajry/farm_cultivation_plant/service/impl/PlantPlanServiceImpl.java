@@ -85,6 +85,9 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
     @Override
     public int insertPlantPlan(PlantPlan plantPlan) {
         validatePlanReferences(plantPlan);
+        if (plantPlan.getPlotId() != null) {
+            validatePlotAvailable(plantPlan.getPlotId(), null);
+        }
         if (plantPlan.getPlanNo() == null || plantPlan.getPlanNo().isBlank()) {
             String suffix = LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE)
                     + ThreadLocalRandom.current().nextInt(1000, 9999);
@@ -103,7 +106,11 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
             plantPlan.setSeason("");
         }
         plantPlan.setCreateTime(new Date());
-        return plantPlanMapper.insertPlantPlan(plantPlan);
+        int rows = plantPlanMapper.insertPlantPlan(plantPlan);
+        if (rows > 0 && plantPlan.getPlotId() != null) {
+            updatePlotStatus(plantPlan.getPlotId(), "1");
+        }
+        return rows;
     }
 
     @Override
@@ -116,8 +123,22 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
             throw new IllegalArgumentException("当前计划状态不允许直接编辑，请通过计划变更流程处理");
         }
         validatePlanReferences(plantPlan);
+        Long oldPlotId = current.getPlotId();
+        Long newPlotId = plantPlan.getPlotId() != null ? plantPlan.getPlotId() : oldPlotId;
+        if (newPlotId != null && !newPlotId.equals(oldPlotId)) {
+            validatePlotAvailable(newPlotId, plantPlan.getPlanId());
+        }
         plantPlan.setUpdateTime(new Date());
-        return plantPlanMapper.updatePlantPlan(plantPlan);
+        int rows = plantPlanMapper.updatePlantPlan(plantPlan);
+        if (rows > 0) {
+            if (oldPlotId != null && !oldPlotId.equals(newPlotId)) {
+                releasePlotIfUnused(oldPlotId, plantPlan.getPlanId());
+            }
+            if (newPlotId != null && !newPlotId.equals(oldPlotId)) {
+                updatePlotStatus(newPlotId, "1");
+            }
+        }
+        return rows;
     }
 
     @Override
@@ -129,7 +150,11 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
         if (!"0".equals(current.getStatus()) && !"1".equals(current.getStatus()) && !"4".equals(current.getStatus())) {
             throw new IllegalArgumentException("仅草稿、审核中或已驳回计划允许删除");
         }
-        return plantPlanMapper.deletePlantPlanById(planId);
+        int rows = plantPlanMapper.deletePlantPlanById(planId);
+        if (rows > 0 && current.getPlotId() != null) {
+            releasePlotIfUnused(current.getPlotId(), planId);
+        }
+        return rows;
     }
 
     @Override
@@ -183,6 +208,67 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
         if (!"1".equals(seedCrop.getCropType())) {
             throw new IllegalArgumentException("请选择有效的种子档案");
         }
+    }
+
+    private void validatePlotAvailable(Long plotId, Long excludePlanId) {
+        org.zajry.farm_cultivation_common.domain.base.BasePlot plot = fetchPlot(plotId);
+        if ("0".equals(plot.getStatus())) {
+            return;
+        }
+        if ("1".equals(plot.getStatus()) && excludePlanId != null && !hasOtherActivePlans(plotId, excludePlanId)) {
+            return;
+        }
+        throw new IllegalArgumentException("所选地块不是空闲状态，无法绑定种植计划");
+    }
+
+    private org.zajry.farm_cultivation_common.domain.base.BasePlot fetchPlot(Long plotId) {
+        try {
+            Result<org.zajry.farm_cultivation_common.domain.base.BasePlot> plotResult = basePlotClient.getInfo(plotId);
+            if (plotResult != null && plotResult.getCode() != null && plotResult.getCode() == 200 && plotResult.getData() != null) {
+                return plotResult.getData();
+            }
+        } catch (Exception ignored) {
+        }
+        throw new IllegalArgumentException("地块不存在");
+    }
+
+    private void updatePlotStatus(Long plotId, String status) {
+        org.zajry.farm_cultivation_common.domain.base.BasePlot plot = new org.zajry.farm_cultivation_common.domain.base.BasePlot();
+        plot.setPlotId(plotId);
+        plot.setStatus(status);
+        Result<Integer> result = basePlotClient.updateStatus(plot);
+        if (result == null || result.getCode() == null || result.getCode() != 200) {
+            throw new IllegalArgumentException("更新地块状态失败");
+        }
+    }
+
+    private void releasePlotIfUnused(Long plotId, Long excludePlanId) {
+        if (hasOtherActivePlans(plotId, excludePlanId)) {
+            return;
+        }
+        updatePlotStatus(plotId, "0");
+    }
+
+    private boolean hasOtherActivePlans(Long plotId, Long excludePlanId) {
+        PlantPlan query = new PlantPlan();
+        query.setPlotId(plotId);
+        List<PlantPlan> plans = plantPlanMapper.selectPlantPlanList(query);
+        if (plans == null || plans.isEmpty()) {
+            return false;
+        }
+        for (PlantPlan plan : plans) {
+            if (plan.getPlanId() != null && plan.getPlanId().equals(excludePlanId)) {
+                continue;
+            }
+            if (!"0".equals(plan.getDelFlag())) {
+                continue;
+            }
+            String status = plan.getStatus();
+            if ("0".equals(status) || "1".equals(status) || "2".equals(status)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private org.zajry.farm_cultivation_common.domain.base.BaseCrop fetchCrop(Long cropId, String errorMessage) {

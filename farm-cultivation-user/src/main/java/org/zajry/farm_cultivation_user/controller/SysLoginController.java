@@ -1,12 +1,15 @@
 package org.zajry.farm_cultivation_user.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 import org.zajry.farm_cultivation_common.domain.Result;
 import org.zajry.farm_cultivation_user.domain.LoginBody;
 import org.zajry.farm_cultivation_user.domain.SysUser;
+import org.zajry.farm_cultivation_user.domain.UserInfoVo;
 import org.zajry.farm_cultivation_user.service.ISysLoginService;
 
 import java.util.HashMap;
@@ -28,7 +31,18 @@ public class SysLoginController {
         String token = loginService.login(loginBody);
         Map<String, Object> map = new HashMap<>();
         map.put("token", token);
+        if (token != null && token.startsWith("mock_token_")) {
+            map.put("userId", Long.parseLong(token.substring("mock_token_".length())));
+        }
         return Result.success(map);
+    }
+
+    /**
+     * 获取当前登录用户信息（含角色与菜单权限）
+     */
+    @GetMapping("/info")
+    public Result<UserInfoVo> getInfo(@RequestHeader(value = "Authorization", required = false) String authorization) {
+        return Result.success(loginService.getUserInfo(authorization));
     }
 
     /**

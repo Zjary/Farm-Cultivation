@@ -274,9 +274,8 @@ router.beforeEach(async (to, _from, next) => {
     return
   }
   const token = localStorage.getItem('token')
-  if (to.path === '/login') {
-    // 已登录状态访问登录页，重定向到首页
-    if (token) {
+  if (to.path === '/login' || to.path === '/register') {
+    if (token && to.path === '/login') {
       next('/')
     } else {
       next()

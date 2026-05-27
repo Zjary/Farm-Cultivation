@@ -3,6 +3,8 @@ package org.zajry.example.client;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.zajry.farm_cultivation_common.domain.Result;
 import org.zajry.farm_cultivation_common.domain.base.BasePlot;
 
@@ -10,4 +12,7 @@ import org.zajry.farm_cultivation_common.domain.base.BasePlot;
 public interface BasePlotClient {
     @GetMapping("/plot/{plotId}")
     Result<BasePlot> getInfo(@PathVariable("plotId") Long plotId);
+
+    @PutMapping("/plot/status")
+    Result<Integer> updateStatus(@RequestBody BasePlot basePlot);
 }

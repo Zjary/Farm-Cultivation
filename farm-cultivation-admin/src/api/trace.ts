@@ -5,7 +5,7 @@ import request from '@/utils/request'
  */
 export function listTrace(query: any) {
   return request({
-    url: '/trace/record/list',
+    url: 'trace/record/list',
     method: 'get',
     params: query
   })
@@ -16,21 +16,21 @@ export function listTrace(query: any) {
  */
 export function getTraceDetail(traceNo: number | string) {
   return request({
-    url: '/trace/record/no/' + traceNo,
+    url: 'trace/record/no/' + traceNo,
     method: 'get'
   })
 }
 
 export function getTraceRecord(traceId: number | string) {
   return request({
-    url: '/trace/record/' + traceId,
+    url: 'trace/record/' + traceId,
     method: 'get'
   })
 }
 
 export function updateTraceRecord(data: any) {
   return request({
-    url: '/trace/record',
+    url: 'trace/record',
     method: 'put',
     data: data
   })
@@ -38,17 +38,17 @@ export function updateTraceRecord(data: any) {
 
 export function delTraceRecord(traceId: number | string) {
   return request({
-    url: '/trace/record/' + traceId,
+    url: 'trace/record/' + traceId,
     method: 'delete'
   })
 }
 
 /**
- * 生成溯源码/二维码
+ * 生成溯源�?二维�?
  */
 export function generateQRCode(data: any) {
   return request({
-    url: '/trace/record/qrcode',
+    url: 'trace/record/qrcode',
     method: 'post',
     data: data
   })
@@ -59,7 +59,7 @@ export function generateQRCode(data: any) {
  */
 export function getTraceStats() {
   return request({
-    url: '/trace/report/stats',
+    url: 'trace/report/stats',
     method: 'get'
   })
 }
@@ -69,7 +69,7 @@ export function getTraceStats() {
  */
 export function generateTraceData(planId: number | string) {
   return request({
-    url: '/trace/record/generate/' + planId,
+    url: 'trace/record/generate/' + planId,
     method: 'post'
   })
 }
@@ -79,7 +79,7 @@ export function generateTraceData(planId: number | string) {
  */
 export function listReport(query: any) {
   return request({
-    url: '/trace/report/list',
+    url: 'trace/report/list',
     method: 'get',
     params: query
   })
@@ -87,14 +87,14 @@ export function listReport(query: any) {
 
 export function getReport(reportId: number | string) {
   return request({
-    url: '/trace/report/' + reportId,
+    url: 'trace/report/' + reportId,
     method: 'get'
   })
 }
 
 export function updateReport(data: any) {
   return request({
-    url: '/trace/report',
+    url: 'trace/report',
     method: 'put',
     data: data
   })
@@ -102,7 +102,7 @@ export function updateReport(data: any) {
 
 export function delReport(reportId: number | string) {
   return request({
-    url: '/trace/report/' + reportId,
+    url: 'trace/report/' + reportId,
     method: 'delete'
   })
 }

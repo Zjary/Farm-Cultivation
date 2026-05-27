@@ -369,7 +369,7 @@ const getList = () => {
 }
 
 const loadOptions = () => {
-  listPlot({ pageNum: 1, pageSize: 500 }).then((res: any) => {
+  listPlot({ pageNum: 1, pageSize: 500, status: '0' }).then((res: any) => {
     plotOptions.value = Array.isArray(res.rows) ? res.rows : []
   })
   listCrop({ cropType: '0', pageNum: 1, pageSize: 500 }).then((res: any) => {
@@ -454,6 +454,9 @@ const goHarvest = (row: any) => {
 }
 
 const fillFormFromRow = (data: any) => {
+  if (data.plotId && data.plot && !plotOptions.value.some((p: any) => p.plotId === data.plotId)) {
+    plotOptions.value = [data.plot, ...plotOptions.value]
+  }
   Object.assign(planForm, {
     planId: data.planId,
     planNo: data.planNo || '',

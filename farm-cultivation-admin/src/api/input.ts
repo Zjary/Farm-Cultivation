@@ -39,7 +39,7 @@ export function normalizeInputPagedResult(res: any) {
 
 export function listCategory(query: any) {
   return request({
-    url: '/input/category/list',
+    url: 'input/category/list',
     method: 'get',
     params: query
   })
@@ -47,14 +47,14 @@ export function listCategory(query: any) {
 
 export function getCategory(categoryId: number) {
   return request({
-    url: '/input/category/' + categoryId,
+    url: 'input/category/' + categoryId,
     method: 'get'
   })
 }
 
 export function addCategory(data: any) {
   return request({
-    url: '/input/category',
+    url: 'input/category',
     method: 'post',
     data: data
   })
@@ -62,7 +62,7 @@ export function addCategory(data: any) {
 
 export function updateCategory(data: any) {
   return request({
-    url: '/input/category',
+    url: 'input/category',
     method: 'put',
     data: data
   })
@@ -70,14 +70,14 @@ export function updateCategory(data: any) {
 
 export function delCategory(categoryId: number) {
   return request({
-    url: '/input/category/' + categoryId,
+    url: 'input/category/' + categoryId,
     method: 'delete'
   })
 }
 
 export function listCatalog(query: any) {
   return request({
-    url: '/input/catalog/list',
+    url: 'input/catalog/list',
     method: 'get',
     params: query
   })
@@ -85,14 +85,14 @@ export function listCatalog(query: any) {
 
 export function getCatalog(catalogId: number) {
   return request({
-    url: '/input/catalog/' + catalogId,
+    url: 'input/catalog/' + catalogId,
     method: 'get'
   })
 }
 
 export function addCatalog(data: any) {
   return request({
-    url: '/input/catalog',
+    url: 'input/catalog',
     method: 'post',
     data: data
   })
@@ -100,7 +100,7 @@ export function addCatalog(data: any) {
 
 export function updateCatalog(data: any) {
   return request({
-    url: '/input/catalog',
+    url: 'input/catalog',
     method: 'put',
     data: data
   })
@@ -108,14 +108,14 @@ export function updateCatalog(data: any) {
 
 export function delCatalog(catalogId: number) {
   return request({
-    url: '/input/catalog/' + catalogId,
+    url: 'input/catalog/' + catalogId,
     method: 'delete'
   })
 }
 
 export function listSupplier(query: any) {
   return request({
-    url: '/input/supplier/list',
+    url: 'input/supplier/list',
     method: 'get',
     params: query
   })
@@ -123,14 +123,14 @@ export function listSupplier(query: any) {
 
 export function getSupplier(supplierId: number) {
   return request({
-    url: '/input/supplier/' + supplierId,
+    url: 'input/supplier/' + supplierId,
     method: 'get'
   })
 }
 
 export function addSupplier(data: any) {
   return request({
-    url: '/input/supplier',
+    url: 'input/supplier',
     method: 'post',
     data: data
   })
@@ -138,7 +138,7 @@ export function addSupplier(data: any) {
 
 export function updateSupplier(data: any) {
   return request({
-    url: '/input/supplier',
+    url: 'input/supplier',
     method: 'put',
     data: data
   })
@@ -146,14 +146,14 @@ export function updateSupplier(data: any) {
 
 export function delSupplier(supplierId: number) {
   return request({
-    url: '/input/supplier/' + supplierId,
+    url: 'input/supplier/' + supplierId,
     method: 'delete'
   })
 }
 
 export function listInventory(query: any) {
   return request({
-    url: '/input/inventory/list',
+    url: 'input/inventory/list',
     method: 'get',
     params: query
   }).then(normalizeInputPagedResult)
@@ -161,14 +161,14 @@ export function listInventory(query: any) {
 
 export function getInventory(inventoryId: number) {
   return request({
-    url: '/input/inventory/' + inventoryId,
+    url: 'input/inventory/' + inventoryId,
     method: 'get'
   })
 }
 
 export function addInventory(data: any) {
   return request({
-    url: '/input/inventory',
+    url: 'input/inventory',
     method: 'post',
     data: data
   })
@@ -176,7 +176,7 @@ export function addInventory(data: any) {
 
 export function updateInventory(data: any) {
   return request({
-    url: '/input/inventory',
+    url: 'input/inventory',
     method: 'put',
     data: data
   })
@@ -184,14 +184,14 @@ export function updateInventory(data: any) {
 
 export function delInventory(inventoryId: number) {
   return request({
-    url: '/input/inventory/' + inventoryId,
+    url: 'input/inventory/' + inventoryId,
     method: 'delete'
   })
 }
 
 export function listStockRecord(query: any) {
   return request({
-    url: '/input/stockRecord/list',
+    url: 'input/stockRecord/list',
     method: 'get',
     params: query
   }).then(normalizeInputPagedResult)
@@ -199,7 +199,7 @@ export function listStockRecord(query: any) {
 
 export function stockIn(data: any) {
   return request({
-    url: '/input/inventory/stockIn',
+    url: 'input/inventory/stockIn',
     method: 'post',
     data: data
   })
@@ -207,7 +207,7 @@ export function stockIn(data: any) {
 
 export function stockOut(data: any) {
   return request({
-    url: '/input/inventory/stockOut',
+    url: 'input/inventory/stockOut',
     method: 'post',
     data: data
   })
@@ -219,14 +219,14 @@ export function addStockRecord(data: any) {
 
 export function getStockRecord(recordId: number) {
   return request({
-    url: '/input/stockRecord/' + recordId,
+    url: 'input/stockRecord/' + recordId,
     method: 'get'
   })
 }
 
 export function updateStockRecord(data: any) {
   return request({
-    url: '/input/stockRecord',
+    url: 'input/stockRecord',
     method: 'put',
     data: data
   })
@@ -234,14 +234,14 @@ export function updateStockRecord(data: any) {
 
 export function delStockRecord(recordId: number | string) {
   return request({
-    url: '/input/stockRecord/' + recordId,
+    url: 'input/stockRecord/' + recordId,
     method: 'delete'
   })
 }
 
 export function listUsageRecord(query: any) {
   return request({
-    url: '/input/usage/list',
+    url: 'input/usage/list',
     method: 'get',
     params: query
   }).then(normalizeInputPagedResult)
@@ -249,7 +249,7 @@ export function listUsageRecord(query: any) {
 
 export function addUsageRecord(data: any) {
   return request({
-    url: '/input/usage',
+    url: 'input/usage',
     method: 'post',
     data: data
   })
@@ -257,14 +257,14 @@ export function addUsageRecord(data: any) {
 
 export function getUsageRecord(usageId: number) {
   return request({
-    url: '/input/usage/' + usageId,
+    url: 'input/usage/' + usageId,
     method: 'get'
   })
 }
 
 export function updateUsageRecord(data: any) {
   return request({
-    url: '/input/usage',
+    url: 'input/usage',
     method: 'put',
     data: data
   })
@@ -272,7 +272,7 @@ export function updateUsageRecord(data: any) {
 
 export function delUsageRecord(usageId: number | string) {
   return request({
-    url: '/input/usage/' + usageId,
+    url: 'input/usage/' + usageId,
     method: 'delete'
   })
 }
