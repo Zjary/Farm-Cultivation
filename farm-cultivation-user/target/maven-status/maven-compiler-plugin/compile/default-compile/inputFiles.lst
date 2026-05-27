@@ -20,6 +20,7 @@ D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\fa
 D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\service\ISysMenuService.java
 D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\service\IPersonService.java
 D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\domain\PersonForm.java
+D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\domain\UserInfoVo.java
 D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\mapper\SysUserRoleMapper.java
 D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\domain\PersonLink.java
 D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\domain\SysUser.java
