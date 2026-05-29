@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 import org.zajry.farm_cultivation_common.domain.Result;
+import org.zajry.farm_cultivation_common.utils.JwtUtils;
 import org.zajry.farm_cultivation_user.domain.LoginBody;
 import org.zajry.farm_cultivation_user.domain.SysUser;
 import org.zajry.farm_cultivation_user.domain.UserInfoVo;
@@ -31,9 +32,7 @@ public class SysLoginController {
         String token = loginService.login(loginBody);
         Map<String, Object> map = new HashMap<>();
         map.put("token", token);
-        if (token != null && token.startsWith("mock_token_")) {
-            map.put("userId", Long.parseLong(token.substring("mock_token_".length())));
-        }
+        map.put("userId", JwtUtils.getUserIdFromToken(token));
         return Result.success(map);
     }
 

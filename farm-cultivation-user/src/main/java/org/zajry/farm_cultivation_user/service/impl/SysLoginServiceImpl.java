@@ -1,9 +1,11 @@
 package org.zajry.farm_cultivation_user.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
+import org.zajry.farm_cultivation_common.utils.JwtUtils;
 import org.zajry.farm_cultivation_user.domain.LoginBody;
 import org.zajry.farm_cultivation_user.domain.SysRole;
 import org.zajry.farm_cultivation_user.domain.SysUser;
@@ -20,15 +22,14 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * 登录校验业务层处理
  */
 @Service
 public class SysLoginServiceImpl implements ISysLoginService {
-    private static final Pattern TOKEN_PATTERN = Pattern.compile("^mock_token_(\\d+)$");
+
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @Autowired
     private SysUserMapper userMapper;
@@ -51,10 +52,10 @@ public class SysLoginServiceImpl implements ISysLoginService {
         if (user == null) {
             throw new RuntimeException("用户不存在");
         }
-        if (!user.getPassword().equals(loginBody.getPassword())) {
+        if (!passwordEncoder.matches(loginBody.getPassword(), user.getPassword())) {
             throw new RuntimeException("密码错误");
         }
-        return "mock_token_" + user.getUserId();
+        return JwtUtils.createToken(user.getUserId(), user.getUsername());
     }
 
     @Override
@@ -69,6 +70,7 @@ public class SysLoginServiceImpl implements ISysLoginService {
         if (userMapper.selectUserByUserName(user.getUsername()) != null) {
             throw new RuntimeException("用户名已存在");
         }
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
         user.setStatus("0");
         user.setDelFlag("0");
 
@@ -129,10 +131,9 @@ public class SysLoginServiceImpl implements ISysLoginService {
         if (raw.startsWith("Bearer ")) {
             raw = raw.substring(7).trim();
         }
-        Matcher matcher = TOKEN_PATTERN.matcher(raw);
-        if (!matcher.matches()) {
+        if (!JwtUtils.validateToken(raw)) {
             return null;
         }
-        return Long.parseLong(matcher.group(1));
+        return JwtUtils.getUserIdFromToken(raw);
     }
 }

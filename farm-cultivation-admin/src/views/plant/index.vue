@@ -118,7 +118,7 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="地块" prop="plotId">
-              <el-select v-model="planForm.plotId" placeholder="选择地块" style="width: 100%" filterable>
+              <el-select v-model="planForm.plotId" placeholder="选择地块" style="width: 100%" filterable @change="onPlotChange">
                 <el-option
                   v-for="p in plotOptions"
                   :key="p.plotId"
@@ -130,7 +130,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="作物" prop="cropId">
-              <el-select v-model="planForm.cropId" placeholder="选择作物" style="width: 100%" filterable>
+              <el-select v-model="planForm.cropId" placeholder="选择作物" style="width: 100%" filterable @change="onCropChange">
                 <el-option
                   v-for="c in cropOptions"
                   :key="c.cropId"
@@ -370,7 +370,8 @@ const getList = () => {
 }
 
 const loadOptions = () => {
-  listPlot({ pageNum: 1, pageSize: 500 }).then((res: any) => {
+  // 仅加载空闲状态的地块（status='0'），种植中和休耕的地块不可选
+  listPlot({ pageNum: 1, pageSize: 500, status: '0' }).then((res: any) => {
     plotOptions.value = Array.isArray(res.rows) ? res.rows : []
   })
   listCrop({ cropType: '0', pageNum: 1, pageSize: 500 }).then((res: any) => {
@@ -379,6 +380,33 @@ const loadOptions = () => {
   listCrop({ cropType: '1', pageNum: 1, pageSize: 500 }).then((res: any) => {
     seedCropOptions.value = Array.isArray(res.rows) ? res.rows : []
   })
+}
+
+/** 选择地块后自动带出预计面积 */
+const onPlotChange = (plotId: number | undefined) => {
+  if (plotId == null) {
+    planForm.expectedArea = undefined
+    return
+  }
+  const selected = plotOptions.value.find((p: any) => p.plotId === plotId)
+  if (selected && selected.area != null) {
+    planForm.expectedArea = Number(selected.area)
+  }
+}
+
+/** 选择作物后，若该作物有对应的种子档案，自动带出 */
+const onCropChange = (cropId: number | undefined) => {
+  if (cropId == null) {
+    planForm.seedCropId = undefined
+    return
+  }
+  const selectedCrop = cropOptions.value.find((c: any) => c.cropId === cropId)
+  if (!selectedCrop) return
+  // 在种子档案中查找同名同品种的种子，找不到则清空
+  const matchedSeed = seedCropOptions.value.find(
+    (s: any) => s.cropName === selectedCrop.cropName && s.variety === selectedCrop.variety
+  )
+  planForm.seedCropId = matchedSeed ? matchedSeed.cropId : undefined
 }
 
 const resetFormModel = () => {

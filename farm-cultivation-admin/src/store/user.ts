@@ -20,8 +20,7 @@ export const useUserStore = defineStore('user', () => {
       token.value = newToken
       localStorage.setItem('token', newToken)
 
-      const tokenUserId = /^mock_token_(\d+)$/.exec(newToken)?.[1]
-      const savedUserId = response.userId || tokenUserId
+      const savedUserId = response.userId
       if (savedUserId) {
         userId.value = Number(savedUserId)
         localStorage.setItem('userId', String(savedUserId))
