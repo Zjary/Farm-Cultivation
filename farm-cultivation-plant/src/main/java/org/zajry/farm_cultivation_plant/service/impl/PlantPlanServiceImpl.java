@@ -107,7 +107,7 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
         }
         plantPlan.setCreateTime(new Date());
         int rows = plantPlanMapper.insertPlantPlan(plantPlan);
-        if (rows > 0 && plantPlan.getPlotId() != null) {
+        if (rows > 0 && plantPlan.getPlotId() != null && "2".equals(plantPlan.getStatus())) {
             updatePlotStatus(plantPlan.getPlotId(), "1");
         }
         return rows;
@@ -135,7 +135,9 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
                 releasePlotIfUnused(oldPlotId, plantPlan.getPlanId());
             }
             if (newPlotId != null && !newPlotId.equals(oldPlotId)) {
-                updatePlotStatus(newPlotId, "1");
+                if ("2".equals(current.getStatus())) {
+                    updatePlotStatus(newPlotId, "1");
+                }
             }
         }
         return rows;
@@ -170,7 +172,15 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
         p.setPlanId(planId);
         p.setStatus(status);
         p.setUpdateTime(new Date());
-        return plantPlanMapper.updatePlantPlan(p);
+        int rows = plantPlanMapper.updatePlantPlan(p);
+        if (rows > 0 && current.getPlotId() != null) {
+            if ("2".equals(status)) {
+                updatePlotStatus(current.getPlotId(), "1");
+            } else if ("3".equals(status) || "6".equals(status)) {
+                releasePlotIfUnused(current.getPlotId(), planId);
+            }
+        }
+        return rows;
     }
 
     private boolean isAllowedStatusTransition(String currentStatus, String targetStatus) {
@@ -181,7 +191,7 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
             case "0":
                 return "1".equals(targetStatus);
             case "1":
-                return false;
+                return "2".equals(targetStatus);
             case "2":
                 return "3".equals(targetStatus) || "6".equals(targetStatus);
             case "3":
@@ -264,7 +274,7 @@ public class PlantPlanServiceImpl implements IPlantPlanService {
                 continue;
             }
             String status = plan.getStatus();
-            if ("0".equals(status) || "1".equals(status) || "2".equals(status)) {
+            if ("2".equals(status)) {
                 return true;
             }
         }

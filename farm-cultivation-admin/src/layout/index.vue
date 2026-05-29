@@ -4,7 +4,7 @@
     <el-aside :width="isCollapse ? '64px' : '210px'" class="aside">
       <div class="logo">
         <img src="/faviconv1.png" alt="Logo" />
-        <span v-show="!isCollapse">农业种植溯源系统</span>
+        <span v-show="!isCollapse">耕种作业管理系统</span>
       </div>
       <el-menu
         :key="userStore.menuRevision"
@@ -62,7 +62,7 @@
 
       <!-- Footer -->
       <el-footer class="footer">
-        Copyright © 2026 农业种植溯源系统. All Rights Reserved.
+        Copyright © 2026 农场耕种作业管理系统. All Rights Reserved.
       </el-footer>
     </el-container>
   </el-container>

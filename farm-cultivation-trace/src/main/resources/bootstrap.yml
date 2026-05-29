@@ -21,19 +21,19 @@ spring:
   application:
     name: farm-cultivation-trace # 服务名称
   profiles:
-    active: dev #????????dev
+    active: dev
   cloud:
     nacos:
-      server-addr: localhost:8848 # Nacos??
+      server-addr: localhost:8848 # Nacos
       discovery:
         namespace: 7e1c2b4e-1356-4677-b373-e2ae05d37378
       config:
-        file-extension: yaml # ?????
+        file-extension: yaml
         namespace: 7e1c2b4e-1356-4677-b373-e2ae05d37378
         import-check:
-          enabled: false  # ??????
+          enabled: false
   config:
     import: optional:nacos:${spring.application.name}-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}  # ????
 
 trace:
-  public-page-base-url: http://192.168.0.200:3000
+  public-page-base-url: http://192.168.43.38:3000

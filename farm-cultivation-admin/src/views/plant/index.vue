@@ -76,6 +76,7 @@
             <el-button link type="warning" v-if="scope.row.status === '0' || scope.row.status === '4'" @click="submitAudit(scope.row)">
               {{ scope.row.status === '4' ? '重新提交审核' : '提交审核' }}
             </el-button>
+            <el-button link type="success" v-if="scope.row.status === '1'" @click="patchStatus(scope.row, '2')">开始执行</el-button>
             <el-button link type="success" v-if="scope.row.status === '2'" @click="patchStatus(scope.row, '3')">完成</el-button>
             <el-button link type="danger" v-if="scope.row.status === '2'" @click="patchStatus(scope.row, '6')">终止</el-button>
             <el-button link type="info" v-if="scope.row.status === '3'" @click="patchStatus(scope.row, '5')">归档</el-button>
@@ -369,7 +370,7 @@ const getList = () => {
 }
 
 const loadOptions = () => {
-  listPlot({ pageNum: 1, pageSize: 500, status: '0' }).then((res: any) => {
+  listPlot({ pageNum: 1, pageSize: 500 }).then((res: any) => {
     plotOptions.value = Array.isArray(res.rows) ? res.rows : []
   })
   listCrop({ cropType: '0', pageNum: 1, pageSize: 500 }).then((res: any) => {
@@ -521,6 +522,7 @@ const submitForm = () => {
 const patchStatus = (row: any, status: string) => {
   const labels: Record<string, string> = {
     '1': '提交审核',
+    '2': '开始执行',
     '3': '标记为已完成',
     '5': '归档该计划',
     '6': '终止该计划'
