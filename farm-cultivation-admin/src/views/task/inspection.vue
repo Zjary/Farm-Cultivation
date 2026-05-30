@@ -12,28 +12,30 @@
           </el-form-item>
         </el-form>
         <div class="table-actions">
-          <el-button type="primary" icon="Plus" @click="openDialog">提交验收</el-button>
+          <el-button v-if="isAdmin" type="primary" icon="Plus" @click="openDialog">提交验收</el-button>
         </div>
       </div>
 
       <el-table v-loading="loading" :data="list" border style="width: 100%">
         <el-table-column prop="inspectionId" label="验收ID" width="90" align="center" />
-        <el-table-column prop="taskId" label="任务ID" width="90" align="center" />
+        <el-table-column prop="taskName" label="关联任务" min-width="140" align="center" show-overflow-tooltip />
         <el-table-column prop="inspectorName" label="验收人" width="120" align="center" />
         <el-table-column prop="score" label="评分" width="80" align="center" />
         <el-table-column prop="inspectionOpinion" label="意见" min-width="180" show-overflow-tooltip />
         <el-table-column prop="status" label="结果" width="100" align="center">
           <template #default="scope">
-            <el-tag :type="scope.row.status === '0' ? 'success' : 'danger'">
-              {{ scope.row.status === '0' ? '通过' : '不通过' }}
+            <el-tag :type="scope.row.status === '0' ? 'success' : scope.row.status === '1' ? 'danger' : 'warning'">
+              {{ statusLabel(scope.row.status) }}
             </el-tag>
           </template>
         </el-table-column>
         <el-table-column prop="inspectionTime" label="验收时间" width="180" align="center" />
-        <el-table-column label="操作" width="160" fixed="right" align="center">
+        <el-table-column label="操作" width="240" fixed="right" align="center">
           <template #default="scope">
-            <el-button link type="primary" @click="handleEdit(scope.row)">修改</el-button>
-            <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button v-if="isAdmin && scope.row.status === '2'" link type="success" @click="review(scope.row, '0')">通过</el-button>
+            <el-button v-if="isAdmin && scope.row.status === '2'" link type="danger" @click="review(scope.row, '1')">驳回</el-button>
+            <el-button v-if="isAdmin" link type="primary" @click="handleEdit(scope.row)">修改</el-button>
+            <el-button v-if="isAdmin" link type="danger" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -69,6 +71,7 @@
         </el-form-item>
         <el-form-item label="结果" prop="status">
           <el-radio-group v-model="form.status">
+            <el-radio value="2">待审核</el-radio>
             <el-radio value="0">通过</el-radio>
             <el-radio value="1">不通过</el-radio>
           </el-radio-group>
@@ -86,13 +89,22 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { listInspection, getInspection, addInspection, updateInspection, delInspection, listTask } from '@/api/task'
 import { normalizePageRows } from '@/utils/tablePaging'
 import { useUserStore } from '@/store/user'
 
 const userStore = useUserStore()
+
+const isAdmin = computed(() => userStore.roles.includes('admin'))
+
+const statusLabel = (s: string) => {
+  if (s === '0') return '通过'
+  if (s === '1') return '不通过'
+  if (s === '2') return '待审核'
+  return s || '-'
+}
 
 const loading = ref(false)
 const total = ref(0)
@@ -114,7 +126,7 @@ const form = reactive({
   inspectorName: '',
   score: 80,
   inspectionOpinion: '',
-  status: '0',
+  status: '2',
   inspectionTime: ''
 })
 
@@ -131,7 +143,7 @@ const resetForm = () => {
   form.inspectorName = userStore.name || ''
   form.score = 80
   form.inspectionOpinion = ''
-  form.status = '0'
+  form.status = '2'
   form.inspectionTime = ''
 }
 
@@ -211,6 +223,19 @@ const submit = () => {
     request.then(() => {
       ElMessage.success(isEdit.value ? '验收已更新' : '验收已提交')
       visible.value = false
+      getList()
+      loadTasks()
+    })
+  })
+}
+
+const review = (row: any, status: string) => {
+  const label = status === '0' ? '通过' : '驳回'
+  ElMessageBox.confirm(`确认${label}该验收？`, '审核', {
+    type: 'warning'
+  }).then(() => {
+    updateInspection({ inspectionId: row.inspectionId, status }).then(() => {
+      ElMessage.success(`已${label}`)
       getList()
       loadTasks()
     })

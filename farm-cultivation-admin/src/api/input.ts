@@ -276,3 +276,28 @@ export function delUsageRecord(usageId: number | string) {
     method: 'delete'
   })
 }
+
+// ======== Product Orchestration API ========
+
+export function getProduct(catalogId: number) {
+  return request({
+    url: 'input/product/' + catalogId,
+    method: 'get'
+  })
+}
+
+export function createProduct(data: any) {
+  return request({
+    url: 'input/product',
+    method: 'post',
+    data
+  })
+}
+
+export function updateProduct(data: any) {
+  return request({
+    url: 'input/product',
+    method: 'put',
+    data
+  })
+}

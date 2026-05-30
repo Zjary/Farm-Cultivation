@@ -83,6 +83,11 @@
 
         <el-row :gutter="16">
           <el-col :span="12">
+            <el-form-item label="计划名称">
+              <el-input v-model="form.nextPlanName" placeholder="计划名称" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
             <el-form-item label="目标地块">
               <el-select v-model="form.nextPlotId" placeholder="不变可保持当前" style="width: 100%" filterable>
                 <el-option
@@ -184,6 +189,7 @@ const formRef = ref()
 const form = reactive({
   planId: undefined as number | undefined,
   changeReason: '',
+  nextPlanName: '',
   nextPlotId: undefined as number | undefined,
   nextCropId: undefined as number | undefined,
   nextExpectedArea: undefined as number | undefined,
@@ -285,6 +291,7 @@ const resetSearch = () => {
 const resetForm = () => {
   form.planId = undefined
   form.changeReason = ''
+  form.nextPlanName = ''
   form.nextPlotId = undefined
   form.nextCropId = undefined
   form.nextExpectedArea = undefined
@@ -314,6 +321,7 @@ const handlePlanChange = async (planId: number) => {
   }
   const data: any = await getPlan(planId)
   selectedPlan.value = data
+  form.nextPlanName = data.planName || ''
   form.nextPlotId = data.plotId
   form.nextCropId = data.cropId
   form.nextExpectedArea = data.expectedArea != null ? Number(data.expectedArea) : undefined
@@ -335,6 +343,10 @@ const buildChangePayload = () => {
   const fields: Record<string, any> = {}
   const summaryParts: string[] = []
 
+  if ((form.nextPlanName || '') !== (selectedPlan.value.planName || '')) {
+    fields.planName = form.nextPlanName
+    summaryParts.push(`计划名称调整为 ${form.nextPlanName || '空'}`)
+  }
   if (form.nextPlotId != null && Number(form.nextPlotId) !== Number(selectedPlan.value.plotId)) {
     fields.plotId = form.nextPlotId
     summaryParts.push('调整地块')

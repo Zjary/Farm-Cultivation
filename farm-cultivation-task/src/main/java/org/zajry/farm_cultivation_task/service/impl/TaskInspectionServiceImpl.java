@@ -33,6 +33,12 @@ public class TaskInspectionServiceImpl implements ITaskInspectionService {
 
     @Override
     public int insertTaskInspection(TaskInspection taskInspection) {
+        if (taskInspection.getStatus() == null || taskInspection.getStatus().isBlank()) {
+            taskInspection.setStatus("2"); // 默认待审核
+        }
+        if (taskInspection.getInspectionTime() == null) {
+            taskInspection.setInspectionTime(new java.util.Date());
+        }
         int rows = taskInspectionMapper.insertTaskInspection(taskInspection);
         syncTaskStatus(taskInspection, rows);
         return rows;
@@ -41,6 +47,13 @@ public class TaskInspectionServiceImpl implements ITaskInspectionService {
     @Override
     public int updateTaskInspection(TaskInspection taskInspection) {
         int rows = taskInspectionMapper.updateTaskInspection(taskInspection);
+        // 前端审核时只传 inspectionId + status，补全 taskId 再同步
+        if (rows > 0 && taskInspection.getTaskId() == null && taskInspection.getInspectionId() != null) {
+            TaskInspection full = taskInspectionMapper.selectTaskInspectionById(taskInspection.getInspectionId());
+            if (full != null) {
+                taskInspection.setTaskId(full.getTaskId());
+            }
+        }
         syncTaskStatus(taskInspection, rows);
         return rows;
     }
@@ -51,16 +64,21 @@ public class TaskInspectionServiceImpl implements ITaskInspectionService {
     }
 
     private void syncTaskStatus(TaskInspection taskInspection, int rows) {
-        if (rows > 0 && taskInspection.getTaskId() != null) {
-            TaskInfo update = new TaskInfo();
-            update.setTaskId(taskInspection.getTaskId());
-            if ("0".equals(taskInspection.getStatus())) {
-                update.setStatus("2");
-            } else {
-                update.setStatus("5");
-            }
-            taskInfoMapper.updateTaskInfo(update);
+        if (rows <= 0 || taskInspection.getTaskId() == null) {
+            return;
         }
+        // 待审核状态不同步任务状态
+        if ("2".equals(taskInspection.getStatus())) {
+            return;
+        }
+        TaskInfo update = new TaskInfo();
+        update.setTaskId(taskInspection.getTaskId());
+        if ("0".equals(taskInspection.getStatus())) {
+            update.setStatus("2"); // 验收通过 → 任务完成
+        } else {
+            update.setStatus("5"); // 验收不通过
+        }
+        taskInfoMapper.updateTaskInfo(update);
     }
 }
 

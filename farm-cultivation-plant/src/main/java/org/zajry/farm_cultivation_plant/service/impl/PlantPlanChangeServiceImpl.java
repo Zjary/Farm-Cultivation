@@ -102,6 +102,9 @@ public class PlantPlanChangeServiceImpl implements IPlantPlanChangeService {
             if (fields.hasNonNull("plotId")) {
                 patch.setPlotId(fields.get("plotId").asLong());
             }
+            if (fields.hasNonNull("planName")) {
+                patch.setPlanName(fields.get("planName").asText());
+            }
             if (fields.hasNonNull("cropId")) {
                 patch.setCropId(fields.get("cropId").asLong());
             }

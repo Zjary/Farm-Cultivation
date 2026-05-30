@@ -1,5 +1,7 @@
+D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\domain\InputCatalogSupplier.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\controller\InputSupplierController.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\domain\InputCategory.java
+D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\domain\InputProductForm.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\impl\InputInventoryServiceImpl.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\IInputUsageRecordService.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\controller\InputCatalogController.java
@@ -7,6 +9,7 @@ D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\f
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\mapper\InputSupplierMapper.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\controller\TestController.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\IInputCatalogService.java
+D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\controller\InputProductController.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\impl\InputCategoryServiceImpl.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\controller\InputCategoryController.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\FarmCultivationInputApplication.java
@@ -16,9 +19,12 @@ D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\f
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\controller\InputStockRecordController.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\domain\InputInventory.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\impl\InputStockRecordServiceImpl.java
+D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\IInputProductService.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\domain\InputCatalog.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\domain\InputSupplier.java
+D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\mapper\InputCatalogSupplierMapper.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\IInputCategoryService.java
+D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\domain\InputProductView.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\IInputInventoryService.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\impl\InputCatalogServiceImpl.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\IInputSupplierService.java
@@ -26,6 +32,7 @@ D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\f
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\mapper\InputUsageRecordMapper.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\impl\InputSupplierServiceImpl.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\IInputStockRecordService.java
+D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\impl\InputProductServiceImpl.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\controller\InputUsageRecordController.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\service\impl\InputUsageRecordServiceImpl.java
 D:\develop\java\FarmCultivation\farm-cultivation-input\src\main\java\org\zajry\farm_cultivation_input\mapper\InputCategoryMapper.java

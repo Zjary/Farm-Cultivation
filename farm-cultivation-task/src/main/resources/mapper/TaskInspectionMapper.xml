@@ -13,23 +13,28 @@
         <result property="inspectionOpinion" column="inspection_opinion" />
         <result property="status"           column="status"           />
         <result property="inspectionTime"    column="inspection_time"    />
+        <result property="taskName"         column="task_name"         />
     </resultMap>
 
     <sql id="selectTaskInspectionVo">
-        select inspection_id, task_id, inspector_id, inspector_name, score, inspection_opinion, status, inspection_time from task_inspection
+        select i.inspection_id, i.task_id, i.inspector_id, i.inspector_name,
+               i.score, i.inspection_opinion, i.status, i.inspection_time,
+               t.task_name
+        from task_inspection i
+        left join task_info t on i.task_id = t.task_id
     </sql>
 
     <select id="selectTaskInspectionList" parameterType="org.zajry.farm_cultivation_task.domain.TaskInspection" resultMap="TaskInspectionResult">
         <include refid="selectTaskInspectionVo"/>
         <where>
-            <if test="taskId != null"> and task_id = #{taskId}</if>
-            <if test="status != null and status != ''"> and status = #{status}</if>
+            <if test="taskId != null"> and i.task_id = #{taskId}</if>
+            <if test="status != null and status != ''"> and i.status = #{status}</if>
         </where>
     </select>
 
     <select id="selectTaskInspectionById" parameterType="Long" resultMap="TaskInspectionResult">
         <include refid="selectTaskInspectionVo"/>
-        where inspection_id = #{inspectionId}
+        where i.inspection_id = #{inspectionId}
     </select>
 
     <insert id="insertTaskInspection" parameterType="org.zajry.farm_cultivation_task.domain.TaskInspection" useGeneratedKeys="true" keyProperty="inspectionId">

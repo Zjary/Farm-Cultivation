@@ -11,7 +11,7 @@ public interface ISysLoginService {
     /**
      * 登录验证
      */
-    String login(LoginBody loginBody);
+    String login(LoginBody loginBody, String ip);
 
     /**
      * 注册

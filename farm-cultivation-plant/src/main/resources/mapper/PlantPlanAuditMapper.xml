@@ -10,25 +10,32 @@
         <result property="auditStatus" column="audit_status"/>
         <result property="auditOpinion" column="audit_opinion"/>
         <result property="auditTime" column="audit_time"/>
+        <result property="planName" column="plan_name"/>
     </resultMap>
 
+    <sql id="selectAuditVo">
+        select a.audit_id, a.plan_id, a.audit_user_id, a.audit_user_name, a.audit_status, a.audit_opinion, a.audit_time,
+               p.plan_name
+        from plant_plan_audit a
+        left join plant_plan p on a.plan_id = p.plan_id
+    </sql>
+
     <select id="selectById" resultMap="AuditResult">
-        select audit_id, plan_id, audit_user_id, audit_user_name, audit_status, audit_opinion, audit_time
-        from plant_plan_audit where audit_id = #{auditId}
+        <include refid="selectAuditVo"/>
+        where a.audit_id = #{auditId}
     </select>
 
     <sql id="auditWhere">
         <where>
-            <if test="planId != null">and plan_id = #{planId}</if>
-            <if test="auditStatus != null and auditStatus != ''">and audit_status = #{auditStatus}</if>
+            <if test="planId != null">and a.plan_id = #{planId}</if>
+            <if test="auditStatus != null and auditStatus != ''">and a.audit_status = #{auditStatus}</if>
         </where>
     </sql>
 
     <select id="selectList" resultMap="AuditResult">
-        select audit_id, plan_id, audit_user_id, audit_user_name, audit_status, audit_opinion, audit_time
-        from plant_plan_audit
+        <include refid="selectAuditVo"/>
         <include refid="auditWhere"/>
-        order by audit_time desc
+        order by a.audit_time desc
         <if test="pageNum != null and pageSize != null">
             <bind name="offset" value="(pageNum - 1) * pageSize"/>
             limit #{pageSize} offset #{offset}
@@ -37,7 +44,8 @@
 
     <select id="countList" resultType="long">
         select count(1)
-        from plant_plan_audit
+        from plant_plan_audit a
+        left join plant_plan p on a.plan_id = p.plan_id
         <include refid="auditWhere"/>
     </select>
 

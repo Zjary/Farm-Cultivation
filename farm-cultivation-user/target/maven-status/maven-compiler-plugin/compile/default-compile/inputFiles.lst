@@ -8,6 +8,7 @@ D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\fa
 D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\FarmCultivationUserApplication.java
 D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\domain\PersonView.java
 D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\service\impl\SysLoginServiceImpl.java
+D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\runner\PasswordMigrationRunner.java
 D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\domain\UserMenuAssignRequest.java
 D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\service\impl\SysMenuServiceImpl.java
 D:\develop\java\FarmCultivation\farm-cultivation-user\src\main\java\org\zajry\farm_cultivation_user\mapper\SysRoleMenuMapper.java

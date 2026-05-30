@@ -42,10 +42,10 @@
         <el-table-column prop="createTime" label="时间" width="170" align="center" />
         <el-table-column label="操作" width="280" fixed="right" align="center">
           <template #default="scope">
-            <el-button link type="primary" @click="handleEdit(scope.row)">修改</el-button>
-            <el-button v-if="scope.row.status !== '2'" link type="primary" @click="patchStatus(scope.row, '1')">处理中</el-button>
-            <el-button v-if="scope.row.status !== '2'" link type="success" @click="patchStatus(scope.row, '2')">已处理</el-button>
-            <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button v-if="canEdit(scope.row)" link type="primary" @click="handleEdit(scope.row)">修改</el-button>
+            <el-button v-if="canEdit(scope.row) && scope.row.status !== '2'" link type="primary" @click="patchStatus(scope.row, '1')">处理中</el-button>
+            <el-button v-if="canEdit(scope.row) && scope.row.status !== '2'" link type="success" @click="patchStatus(scope.row, '2')">已处理</el-button>
+            <el-button v-if="canEdit(scope.row)" link type="danger" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -116,7 +116,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
 import { listAnomaly, getAnomaly, addAnomaly, updateAnomaly, delAnomaly, listTask } from '@/api/task'
@@ -126,6 +126,12 @@ import { useUserStore } from '@/store/user'
 import { normalizePageRows } from '@/utils/tablePaging'
 
 const userStore = useUserStore()
+
+const isAdmin = computed(() => userStore.roles.includes('admin'))
+
+const canEdit = (row: any) => {
+  return isAdmin.value || userStore.userId === Number(row.reporterId)
+}
 
 const loading = ref(false)
 const total = ref(0)

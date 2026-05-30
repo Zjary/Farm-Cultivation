@@ -61,7 +61,7 @@
         </el-table-column>
         <el-table-column label="操作" min-width="280" fixed="right" align="center">
           <template #default="scope">
-            <!-- <el-button link type="primary" icon="Plus" v-hasPermi="['system:menu:list']" @click="handleAdd(scope.row.menuId)">新增</el-button> -->
+            <el-button link type="primary" icon="Plus" v-hasPermi="['system:menu:list']" @click="handleAdd(scope.row.menuId)">新增</el-button>
             <el-button link type="primary" icon="Edit" v-hasPermi="['system:menu:list']" @click="handleEdit(scope.row)">编辑</el-button>
             <el-button link type="danger" icon="Delete" v-hasPermi="['system:menu:list']" @click="handleDelete(scope.row)">删除</el-button>
           </template>

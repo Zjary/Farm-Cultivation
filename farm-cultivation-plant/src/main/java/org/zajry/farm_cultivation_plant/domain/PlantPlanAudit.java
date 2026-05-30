@@ -19,4 +19,7 @@ public class PlantPlanAudit {
     private Date auditTime;
     private Integer pageNum;
     private Integer pageSize;
+
+    /** 计划名称（冗余字段，通过 JOIN 获取） */
+    private String planName;
 }

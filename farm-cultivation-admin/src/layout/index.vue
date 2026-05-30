@@ -96,7 +96,7 @@ const processMenuGroups = [
   {
     path: '/process-input',
     meta: { title: '投入品管理', icon: 'Goods' },
-    children: ['InputCatalog', 'InputCategory', 'InputSupplier', 'InputInventory', 'StockRecord', 'UsageRecord']
+    children: ['InputProductWizard', 'InputCatalog', 'InputCategory', 'InputSupplier', 'InputInventory', 'StockRecord', 'UsageRecord']
   }
 ]
 

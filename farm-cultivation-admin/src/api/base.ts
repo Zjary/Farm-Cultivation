@@ -37,7 +37,7 @@ export function normalizePagedResult(res: any) {
 }
 
 /**
- * 获取农场下的所有地块列�?
+ * 获取农场下的所有地块列表
  */
 export function listPlot(query: any) {
   return request({

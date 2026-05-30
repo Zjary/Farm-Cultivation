@@ -61,11 +61,7 @@
       <el-table v-loading="historyLoading" :data="auditList" border style="width: 100%">
         <el-table-column prop="auditId" label="审核ID" width="90" align="center" />
         <el-table-column prop="planId" label="计划ID" width="90" align="center" />
-        <el-table-column label="计划名称" min-width="160" align="center" show-overflow-tooltip>
-          <template #default="scope">
-            {{ planNameMap[scope.row.planId] || '-' }}
-          </template>
-        </el-table-column>
+        <el-table-column prop="planName" label="计划名称" min-width="160" align="center" show-overflow-tooltip />
         <el-table-column prop="auditUserName" label="审核人" width="120" align="center" />
         <el-table-column prop="auditStatus" label="结论" width="100" align="center">
           <template #default="scope">

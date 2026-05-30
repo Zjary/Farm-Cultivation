@@ -158,6 +158,12 @@ export const constantRoutes: RouteRecordRaw[] = [
         meta: { title: '异常上报', icon: 'Warning', perms: 'task:anomaly:list' }
       },
       {
+        path: 'input-product',
+        name: 'InputProductWizard',
+        component: () => import('@/views/input/product-wizard.vue'),
+        meta: { title: '投入品快速录入', icon: 'Plus', perms: 'input:catalog:add' }
+      },
+      {
         path: 'input-catalog',
         name: 'InputCatalog',
         component: () => import('@/views/input/catalog.vue'),

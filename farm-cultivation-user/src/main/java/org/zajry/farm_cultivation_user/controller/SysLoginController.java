@@ -13,6 +13,7 @@ import org.zajry.farm_cultivation_user.domain.SysUser;
 import org.zajry.farm_cultivation_user.domain.UserInfoVo;
 import org.zajry.farm_cultivation_user.service.ISysLoginService;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -28,8 +29,9 @@ public class SysLoginController {
      * 登录
      */
     @PostMapping("/login")
-    public Result<Map<String, Object>> login(@RequestBody LoginBody loginBody) {
-        String token = loginService.login(loginBody);
+    public Result<Map<String, Object>> login(@RequestBody LoginBody loginBody, HttpServletRequest request) {
+        String ip = getClientIp(request);
+        String token = loginService.login(loginBody, ip);
         Map<String, Object> map = new HashMap<>();
         map.put("token", token);
         map.put("userId", JwtUtils.getUserIdFromToken(token));
@@ -58,5 +60,29 @@ public class SysLoginController {
     @PostMapping("/logout")
     public Result<String> logout(@RequestBody SysUser user) {
         return Result.success("登出成功");
+    }
+
+    /**
+     * 获取客户端真实IP，优先从代理头获取
+     */
+    private String getClientIp(HttpServletRequest request) {
+        String ip = request.getHeader("X-Forwarded-For");
+        if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
+            ip = request.getHeader("Proxy-Client-IP");
+        }
+        if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
+            ip = request.getHeader("WL-Proxy-Client-IP");
+        }
+        if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
+            ip = request.getHeader("X-Real-IP");
+        }
+        if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
+            ip = request.getRemoteAddr();
+        }
+        // 多级代理时取第一个非unknown的IP
+        if (ip != null && ip.contains(",")) {
+            ip = ip.split(",")[0].trim();
+        }
+        return ip;
     }
 }

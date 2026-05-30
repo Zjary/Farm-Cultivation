@@ -47,7 +47,8 @@ public class SysLoginServiceImpl implements ISysLoginService {
     private ISysMenuService menuService;
 
     @Override
-    public String login(LoginBody loginBody) {
+    @Transactional
+    public String login(LoginBody loginBody, String ip) {
         SysUser user = userMapper.selectUserByUserName(loginBody.getUsername());
         if (user == null) {
             throw new RuntimeException("用户不存在");
@@ -55,6 +56,10 @@ public class SysLoginServiceImpl implements ISysLoginService {
         if (!passwordEncoder.matches(loginBody.getPassword(), user.getPassword())) {
             throw new RuntimeException("密码错误");
         }
+        // 更新最近登录时间和登录IP
+        user.setLoginDate(new java.util.Date());
+        user.setLoginIp(ip);
+        userMapper.updateUser(user);
         return JwtUtils.createToken(user.getUserId(), user.getUsername());
     }
 

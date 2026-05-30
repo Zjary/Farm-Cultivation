@@ -25,7 +25,7 @@
           </el-form-item>
         </el-form>
         <div class="table-actions">
-          <el-button type="primary" icon="Plus" @click="handleAdd">发布任务</el-button>
+          <el-button v-if="isAdmin" type="primary" icon="Plus" @click="handleAdd">发布任务</el-button>
         </div>
       </div>
 
@@ -46,12 +46,12 @@
         </el-table-column>
         <el-table-column label="操作" width="320" fixed="right" align="center">
           <template #default="scope">
-            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button link type="success" v-if="scope.row.status === '0'" @click="patchStatus(scope.row, '1')">领取</el-button>
-            <el-button link type="warning" v-if="scope.row.status === '1'" @click="patchStatus(scope.row, '4')">提交验收</el-button>
+            <el-button v-if="canEdit(scope.row)" link type="primary" icon="Edit" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button v-if="canEdit(scope.row) && scope.row.status === '0'" link type="success" @click="patchStatus(scope.row, '1')">领取</el-button>
+            <el-button v-if="canEdit(scope.row) && scope.row.status === '1'" link type="warning" @click="submitForInspection(scope.row)">提交验收</el-button>
             <el-button link type="info" @click="goExecution(scope.row)">反馈</el-button>
             <el-button link type="success" @click="goAttachments(scope.row)">附件</el-button>
-            <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button v-if="canEdit(scope.row)" link type="danger" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -97,7 +97,7 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="关联计划" prop="planId">
-              <el-select v-model="taskForm.planId" placeholder="选择计划" style="width: 100%" filterable>
+              <el-select v-model="taskForm.planId" placeholder="选择计划" style="width: 100%" filterable @change="onPlanChange">
                 <el-option v-for="item in planOptions" :key="item.planId" :label="item.planName || item.planNo" :value="item.planId" />
               </el-select>
             </el-form-item>
@@ -131,16 +131,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { listTask, getTask, addTask, updateTask, delTask } from '@/api/task'
+import { listTask, getTask, addTask, updateTask, delTask, addInspection } from '@/api/task'
 import { listPlot } from '@/api/base'
 import { listUser } from '@/api/user'
 import { listPlan } from '@/api/plant'
 import { normalizePageRows } from '@/utils/tablePaging'
+import { useUserStore } from '@/store/user'
 
 const router = useRouter()
+const userStore = useUserStore()
+
+const isAdmin = computed(() => userStore.roles.includes('admin'))
+
+const canEdit = (row: any) => {
+  return isAdmin.value || userStore.userId === Number(row.executorId)
+}
 
 const taskTypes = ['播种', '施肥', '灌溉', '除草', '喷药', '采收']
 
@@ -267,13 +275,23 @@ const getOptions = () => {
   })
 }
 
+const onPlanChange = (planId: number) => {
+  if (!planId) {
+    return
+  }
+  const plan = planOptions.value.find((p: any) => p.planId === planId)
+  if (plan && plan.plotId != null) {
+    taskForm.plotId = plan.plotId
+  }
+}
+
 const onExecutorChange = (userId: number) => {
   const u = userOptions.value.find((x: any) => x.userId === userId)
   taskForm.executorName = u ? (u.nickname || u.username || '') : ''
 }
 
 const patchStatus = (row: any, status: string) => {
-  const labels: Record<string, string> = { '1': '领取任务并开始执行', '4': '确认现场作业完成，进入待验收' }
+  const labels: Record<string, string> = { '1': '领取任务并开始执行' }
   ElMessageBox.confirm(labels[status] || '确认操作？', '提示', {
     type: 'warning'
   }).then(() => {
@@ -284,8 +302,26 @@ const patchStatus = (row: any, status: string) => {
   })
 }
 
+const submitForInspection = (row: any) => {
+  ElMessageBox.confirm('确认提交验收？将创建待审核的验收记录。', '提示', {
+    type: 'warning'
+  }).then(() => {
+    addInspection({
+      taskId: row.taskId,
+      inspectorId: userStore.userId || undefined,
+      inspectorName: userStore.name || '',
+      status: '2' // 待审核
+    }).then(() => {
+      updateTask({ taskId: row.taskId, status: '4' }).then(() => {
+        ElMessage.success('已提交验收，等待审核')
+        getList()
+      })
+    })
+  })
+}
+
 const goExecution = (row: any) => {
-  router.push({ path: '/process/task-execution', query: { taskId: String(row.taskId) } })
+  router.push({ path: '/process/task-execution', query: { taskId: String(row.taskId), autoAdd: '1' } })
 }
 
 const goAttachments = (row: any) => {

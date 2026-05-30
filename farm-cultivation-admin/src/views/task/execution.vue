@@ -18,7 +18,7 @@
           </el-form-item>
         </el-form>
         <div class="table-actions">
-          <el-button type="primary" icon="Plus" @click="handleAdd">登记反馈</el-button>
+          <el-button v-if="isAdmin" type="primary" icon="Plus" @click="handleAdd">登记反馈</el-button>
         </div>
       </div>
 
@@ -39,9 +39,9 @@
         </el-table-column>
         <el-table-column label="操作" width="220" fixed="right" align="center">
           <template #default="scope">
-            <el-button link type="primary" @click="handleEdit(scope.row)">修改</el-button>
-            <el-button link type="success" @click="handleFinish(scope.row)">完结</el-button>
-            <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button v-if="isAdmin" link type="primary" @click="handleEdit(scope.row)">修改</el-button>
+            <el-button v-if="isAdmin" link type="success" @click="handleFinish(scope.row)">完结</el-button>
+            <el-button v-if="isAdmin" link type="danger" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -157,7 +157,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Delete } from '@element-plus/icons-vue'
@@ -165,8 +165,12 @@ import { listExecution, getExecution, addExecution, updateExecution, delExecutio
 import { uploadFile, bindBizFiles, listBizFiles } from '@/api/file'
 import { listCatalog } from '@/api/input'
 import { normalizePageRows } from '@/utils/tablePaging'
+import { useUserStore } from '@/store/user'
 
 const route = useRoute()
+const userStore = useUserStore()
+
+const isAdmin = computed(() => userStore.roles.includes('admin'))
 
 const loading = ref(false)
 const total = ref(0)
@@ -247,18 +251,20 @@ const resetForm = () => {
 }
 
 const loadTasks = () => {
-  listTask({ pageNum: 1, pageSize: 500 }).then((res: any) => {
-    taskOptions.value = Array.isArray(res) ? res : []
-  })
-  listCatalog({ status: '0', pageNum: 1, pageSize: 200 }).then((res: any) => {
-    const catalogs = Array.isArray(res) ? res : []
-    catalogOptions.value = catalogs
-    catalogs.forEach((item: any) => {
-      if (item.catalogId != null) {
-        catalogUnitMap[Number(item.catalogId)] = item.unit || ''
-      }
+  return Promise.all([
+    listTask({ pageNum: 1, pageSize: 500 }).then((res: any) => {
+      taskOptions.value = Array.isArray(res) ? res : []
+    }),
+    listCatalog({ status: '0', pageNum: 1, pageSize: 200 }).then((res: any) => {
+      const catalogs = Array.isArray(res) ? res : []
+      catalogOptions.value = catalogs
+      catalogs.forEach((item: any) => {
+        if (item.catalogId != null) {
+          catalogUnitMap[Number(item.catalogId)] = item.unit || ''
+        }
+      })
     })
-  })
+  ])
 }
 
 const getList = () => {
@@ -512,11 +518,14 @@ const handleSizeChange = () => {
   getList()
 }
 
-onMounted(() => {
+onMounted(async () => {
   if (route.query.taskId) {
     searchForm.taskId = String(route.query.taskId)
   }
-  loadTasks()
-  getList()
+  await loadTasks()
+  await getList()
+  if (route.query.autoAdd === '1') {
+    handleAdd()
+  }
 })
 </script>

@@ -14,6 +14,9 @@ public class TaskInspection {
     private String inspectorName;
     private Integer score;
     private String inspectionOpinion;
-    private String status; // 0通过 1不通过
+    private String status; // 0通过 1不通过 2待审核
     private Date inspectionTime;
+
+    /** 任务名称（冗余字段，通过 JOIN 获取） */
+    private String taskName;
 }
