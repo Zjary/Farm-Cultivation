@@ -21,6 +21,11 @@ export default defineConfig({
     port: 3000,
     open: true,
     proxy: {
+      '/api': {
+        target: 'http://localhost:8089', // 匹配实际后端网关地址
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
       '/mapapi': {
         target: 'http://localhost:8089', // 匹配实际后端网关地址
         changeOrigin: true,

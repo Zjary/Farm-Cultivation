@@ -1,0 +1,70 @@
+@startuml 农场种植管理系统-核心业务流程
+!theme plain
+title 核心业务流程（依据后端：user / base / input / plant / task / trace）
+
+skinparam ActivityBackgroundColor #F8F9FA
+skinparam ActivityBorderColor #333333
+skinparam ActivityDiamondBackgroundColor #FFF9C4
+skinparam ActivityDiamondBorderColor #F57F17
+skinparam NoteBackgroundColor #E3F2FD
+skinparam NoteBorderColor #1565C0
+skinparam ArrowColor #424242
+
+|账户与基础数据|
+start
+:注册 / 登录\nSysLoginController;
+:维护地块、作物、员工\nbase 服务;
+:维护投入品目录、库存与入库\ninput 服务;
+
+|种植计划|
+:新建种植计划，默认 **0 草稿**\n须关联普通作物 + 种子档案\nPlantPlanServiceImpl;
+note right
+  **编辑/删除** 仅允许状态 **0 或 4**
+  否则须走「计划变更」或不可删
+end note
+:提交审核 **0→1 审核中**\nPUT /plan/changeStatus;
+
+|计划审核|
+:登记审核 POST /plan/audit\n结论 1=通过 / 2=驳回;
+note right
+  仅状态 **1** 可登记
+  通过 → **2 执行中**
+  驳回 → **4 已驳回**
+  （PlantPlanAuditServiceImpl）
+end note
+
+|执行期业务|
+:农事任务与反馈\nTaskInfo / TaskExecution;
+:质检与异常\nTaskInspection / TaskAnomaly;
+:投入品使用登记\nInputUsageRecord（planId）;
+note right
+  **计划变更**：仅 **2 执行中** 可 POST /plan/change
+  变更审核通过后 PUT 状态生效并回写计划字段
+end note
+
+|计划收尾（changeStatus 允许边）|
+:自 **2** 可 **→3 已完成** 或 **→6 终止**;
+:自 **3** 可 **→5 归档**;
+note right
+  **4 已驳回** 可 **→1** 再次进入审核
+  状态 **1** 下 **不可** 用 changeStatus 直接跳转
+end note
+
+|采收与溯源|
+:登记采收 HarvestRecord;
+:生成溯源 POST /record/generate/{planId};
+note right
+  须存在 **已完成** 采收记录\n（Harvest listByPlan(planId,\"1\")）
+  否则抛出「尚未完成采收」
+  （TraceRecordServiceImpl）
+end note
+
+stop
+
+floating note bottom
+  **计划状态码**：0草稿 1审核中 2执行中 3已完成 4已驳回 5归档 6终止
+  **驳回后**：须 **changeStatus 4→1** 再登记审核（与首次 0→1 不同）
+  **任务状态码（统计）**：0待处理 1进行中 2已完成 3逾期 4验收 5驳回
+end note
+
+@enduml

@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-05-17T00:00:00.000Z" agent="FarmCultivation" version="22.1.0" type="device">
+  <diagram id="sys-arch" name="农场种植管理系统-系统架构">
+    <mxGraphModel dx="2000" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1480" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="农场种植管理系统（FarmCultivation）— 系统总体架构" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="360" y="12" width="960" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Spring Boot 2.7.18 · Spring Cloud 2021.0.8 · Spring Cloud Alibaba (Nacos) · Java 21 · MyBatis" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="360" y="44" width="960" height="22" as="geometry"/>
+        </mxCell>
+
+        <!-- ========== 1 客户端层 ========== -->
+        <mxCell id="lane1" value="客户端" style="swimlane;html=1;startSize=32;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=14;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1600" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="web" value="&lt;b&gt;WEB 管理端&lt;/b&gt;&lt;br&gt;farm-cultivation-admin&lt;br&gt;Vue 3 + Vite + TypeScript&lt;br&gt;Element Plus · Pinia · Vue Router · ECharts&lt;br&gt;Axios · Sass" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" vertex="1" parent="lane1">
+          <mxGeometry x="80" y="48" width="320" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="public" value="&lt;b&gt;公众溯源访问&lt;/b&gt;&lt;br&gt;浏览器扫码 / 公开页&lt;br&gt;（trace 服务对外接口）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" vertex="1" parent="lane1">
+          <mxGeometry x="440" y="48" width="220" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="proto" value="&lt;b&gt;通信协议&lt;/b&gt;&lt;br&gt;HTTP / HTTPS&lt;br&gt;REST · JSON&lt;br&gt;Token 鉴权（登录态）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;dashed=1;" vertex="1" parent="lane1">
+          <mxGeometry x="720" y="48" width="200" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="devproxy" value="开发代理&lt;br&gt;Vite /mapapi → :8089&lt;br&gt;剥离前缀后转发网关" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=center;fontSize=11;" vertex="1" parent="lane1">
+          <mxGeometry x="980" y="48" width="200" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_app" value="移动端 APP 未实现，架构可扩展" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#999999;fontStyle=2" vertex="1" parent="lane1">
+          <mxGeometry x="1220" y="70" width="200" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- ========== 2 网关层 ========== -->
+        <mxCell id="lane2" value="网关" style="swimlane;html=1;startSize=32;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=14;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="1600" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="nginx" value="&lt;b&gt;Nginx&lt;/b&gt;（生产可选）&lt;br&gt;静态资源 / 反向代理 / 负载均衡" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;dashed=1;" vertex="1" parent="lane2">
+          <mxGeometry x="80" y="44" width="280" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="gateway" value="&lt;b&gt;API 网关&lt;/b&gt; farm-cultivation-gateway&lt;br&gt;Spring Cloud Gateway · 端口 :8089&lt;br&gt;Path 断言 + lb://服务名 负载均衡&lt;br&gt;/user · /base · /plant · /task · /input · /trace · /file" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;fontStyle=0" vertex="1" parent="lane2">
+          <mxGeometry x="420" y="36" width="520" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="gw_note" value="路由定义：gateway/bootstrap.yml" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#666666;" vertex="1" parent="lane2">
+          <mxGeometry x="980" y="58" width="220" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ========== 3 服务层 ========== -->
+        <mxCell id="lane3" value="服务" style="swimlane;html=1;startSize=32;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=14;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="350" width="1600" height="520" as="geometry"/>
+        </mxCell>
+
+        <!-- 服务间通信 -->
+        <mxCell id="comm_box" value="服务间通信" style="swimlane;html=1;startSize=24;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;align=center;" vertex="1" parent="lane3">
+          <mxGeometry x="24" y="44" width="160" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="feign" value="&lt;b&gt;REST&lt;/b&gt;&lt;br&gt;OpenFeign&lt;br&gt;声明式 HTTP 客户端" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=center;" vertex="1" parent="comm_box">
+          <mxGeometry x="16" y="36" width="128" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="fegin_api" value="&lt;b&gt;fegin-api&lt;/b&gt;&lt;br&gt;跨服务 Client 接口&lt;br&gt;plant/task/input/file/base" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;fontSize=10;" vertex="1" parent="comm_box">
+          <mxGeometry x="16" y="108" width="128" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="mq_note" value="消息队列&lt;br&gt;（未使用）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#cccccc;fontColor=#999999;dashed=1;align=center;fontSize=10;" vertex="1" parent="comm_box">
+          <mxGeometry x="16" y="188" width="128" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- 核心业务服务 -->
+        <mxCell id="core_box" value="核心业务微服务（Spring Boot + MyBatis）" style="swimlane;html=1;startSize=28;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="lane3">
+          <mxGeometry x="200" y="44" width="960" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="rest_api" value="REST API&lt;br&gt;Controller 层" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" vertex="1" parent="core_box">
+          <mxGeometry x="360" y="36" width="180" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="svc_user" value="&lt;b&gt;user&lt;/b&gt;&lt;br&gt;用户·角色·菜单&lt;br&gt;登录鉴权&lt;br&gt;/user/**" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;fontSize=11;" vertex="1" parent="core_box">
+          <mxGeometry x="20" y="96" width="120" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="svc_base" value="&lt;b&gt;base&lt;/b&gt;&lt;br&gt;地块·作物·员工&lt;br&gt;基础档案&lt;br&gt;/base/**" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;fontSize=11;" vertex="1" parent="core_box">
+          <mxGeometry x="155" y="96" width="120" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="svc_plant" value="&lt;b&gt;plant&lt;/b&gt;&lt;br&gt;种植计划·审核&lt;br&gt;变更·采收&lt;br&gt;/plant/**" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;fontSize=11;" vertex="1" parent="core_box">
+          <mxGeometry x="290" y="96" width="120" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="svc_task" value="&lt;b&gt;task&lt;/b&gt;&lt;br&gt;农事任务·执行&lt;br&gt;验收·异常&lt;br&gt;/task/**" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;fontSize=11;" vertex="1" parent="core_box">
+          <mxGeometry x="425" y="96" width="120" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="svc_input" value="&lt;b&gt;input&lt;/b&gt;&lt;br&gt;投入品目录&lt;br&gt;库存·使用记录&lt;br&gt;/input/**" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;fontSize=11;" vertex="1" parent="core_box">
+          <mxGeometry x="560" y="96" width="120" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="svc_file" value="&lt;b&gt;file&lt;/b&gt;&lt;br&gt;附件上传&lt;br&gt;业务绑定·归档&lt;br&gt;/file/**" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;fontSize=11;" vertex="1" parent="core_box">
+          <mxGeometry x="695" y="96" width="120" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="svc_trace" value="&lt;b&gt;trace&lt;/b&gt;&lt;br&gt;溯源聚合·报告&lt;br&gt;二维码·PDF&lt;br&gt;/trace/**&lt;br&gt;Feign 聚合多域" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#36393d;align=center;fontStyle=1;fontSize=11;" vertex="1" parent="core_box">
+          <mxGeometry x="820" y="88" width="120" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="svc_common" value="&lt;b&gt;common&lt;/b&gt;&lt;br&gt;公共实体·工具·统一响应" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666;align=center;fontSize=10;" vertex="1" parent="core_box">
+          <mxGeometry x="20" y="188" width="200" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="svc_layer" value="Service → Mapper → Domain&lt;br&gt;各服务独立部署 JAR" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;fontColor=#666666;" vertex="1" parent="core_box">
+          <mxGeometry x="280" y="196" width="400" height="32" as="geometry"/>
+        </mxCell>
+
+        <!-- Nacos 注册与配置 -->
+        <mxCell id="nacos_box" value="Spring Cloud Alibaba" style="swimlane;html=1;startSize=24;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;align=center;" vertex="1" parent="lane3">
+          <mxGeometry x="1120" y="44" width="220" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="nacos_conf" value="&lt;b&gt;配置管理中心&lt;/b&gt;&lt;br&gt;Nacos Config&lt;br&gt;namespace + yaml&lt;br&gt;optional:nacos:import" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;fontSize=10;" vertex="1" parent="nacos_box">
+          <mxGeometry x="16" y="32" width="188" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="nacos_disc" value="&lt;b&gt;服务注册中心&lt;/b&gt;&lt;br&gt;Nacos Discovery&lt;br&gt;localhost:8848&lt;br&gt;lb:// 服务发现" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;fontSize=10;" vertex="1" parent="nacos_box">
+          <mxGeometry x="16" y="116" width="188" height="72" as="geometry"/>
+        </mxCell>
+
+        <!-- 可扩展运维（虚线表示未落地） -->
+        <mxCell id="ops_box" value="运维扩展（可选）" style="swimlane;html=1;startSize=24;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;dashed=1;" vertex="1" parent="lane3">
+          <mxGeometry x="1360" y="44" width="200" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops_mon" value="系统监控&lt;br&gt;（未集成）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#82b366;dashed=1;fontColor=#888888;align=center;fontSize=10;" vertex="1" parent="ops_box">
+          <mxGeometry x="16" y="36" width="168" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops_log" value="日志管理 ELK&lt;br&gt;（未集成）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#82b366;dashed=1;fontColor=#888888;align=center;fontSize=10;" vertex="1" parent="ops_box">
+          <mxGeometry x="16" y="92" width="168" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops_sent" value="链路追踪&lt;br&gt;（未集成）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#82b366;dashed=1;fontColor=#888888;align=center;fontSize=10;" vertex="1" parent="ops_box">
+          <mxGeometry x="16" y="148" width="168" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 服务层底部说明 -->
+        <mxCell id="trace_note" value="trace 服务通过 OpenFeign（fegin-api）聚合 plant / task / input / file 数据，生成溯源链与 PDF/二维码报告" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;size=14;align=left;fontSize=11;" vertex="1" parent="lane3">
+          <mxGeometry x="200" y="340" width="520" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="biz_flow" value="业务主线：登录 → 基础档案 → 种植计划(审核) → 农事任务/投入品 → 采收 → 溯源报告" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontColor=#333333;" vertex="1" parent="lane3">
+          <mxGeometry x="740" y="352" width="520" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- ========== 4 存储层 ========== -->
+        <mxCell id="lane4" value="存储" style="swimlane;html=1;startSize=32;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=14;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="880" width="1600" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_mysql" value="&lt;b&gt;关系数据库 MySQL 8&lt;/b&gt;&lt;br&gt;各微服务独立 Schema&lt;br&gt;farm_user · farm_base · farm_plant · farm_task · farm_input · farm_trace · farm_file&lt;br&gt;数据源由 Nacos / 本地 yml 配置 · MyBatis 持久化" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#eeeeee;strokeColor=#666666;align=center;" vertex="1" parent="lane4">
+          <mxGeometry x="80" y="44" width="720" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_file" value="&lt;b&gt;文件系统（本地）&lt;/b&gt;&lt;br&gt;uploads/ 目录落盘&lt;br&gt;SysFileService / TraceRecord&lt;br&gt;元数据存 MySQL file 库" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" vertex="1" parent="lane4">
+          <mxGeometry x="860" y="48" width="280" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_cache" value="缓存 Redis&lt;br&gt;（未使用）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#cccccc;fontColor=#999999;dashed=1;align=center;fontSize=10;" vertex="1" parent="lane4">
+          <mxGeometry x="1180" y="48" width="120" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_oss" value="对象存储 OSS&lt;br&gt;（未使用，可扩展）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#cccccc;fontColor=#999999;dashed=1;align=center;fontSize=10;" vertex="1" parent="lane4">
+          <mxGeometry x="1320" y="48" width="140" height="72" as="geometry"/>
+        </mxCell>
+
+        <!-- ========== 5 构建与部署层 ========== -->
+        <mxCell id="lane5" value="构建与部署" style="swimlane;html=1;startSize=32;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=14;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1030" width="1600" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="ci_maven" value="&lt;b&gt;Maven&lt;/b&gt;&lt;br&gt;多模块构建&lt;br&gt;spring-boot-maven-plugin 打包" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=center;" vertex="1" parent="lane5">
+          <mxGeometry x="80" y="44" width="200" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="ci_fe" value="&lt;b&gt;前端构建&lt;/b&gt;&lt;br&gt;npm run build → dist/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=center;" vertex="1" parent="lane5">
+          <mxGeometry x="320" y="44" width="200" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="ci_docker" value="Docker 容器化&lt;br&gt;（仓库未配置）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;fontColor=#888888;align=center;fontSize=10;" vertex="1" parent="lane5">
+          <mxGeometry x="560" y="44" width="160" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="ci_jenkins" value="Jenkins CI&lt;br&gt;（未配置）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;fontColor=#888888;align=center;fontSize=10;" vertex="1" parent="lane5">
+          <mxGeometry x="760" y="44" width="160" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- ========== 层间连接箭头 ========== -->
+        <mxCell id="a_c2g" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=classic;strokeWidth=2;strokeColor=#6c8ebf;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="web" target="gateway">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="210"/>
+              <mxPoint x="680" y="210"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_c2g_l" value="HTTP REST / JSON" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" connectable="0" parent="a_c2g">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="a_g2svc" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=classic;strokeWidth=2;strokeColor=#82b366;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="gateway" target="rest_api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="340"/>
+              <mxPoint x="690" y="340"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_g2svc_l" value="Path 路由 lb://" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" connectable="0" parent="a_g2svc">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="-8" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="a_svc2db" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=classic;strokeWidth=2;strokeColor=#666666;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="core_box" target="db_mysql">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="860"/>
+              <mxPoint x="440" y="860"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_svc2db_l" value="JDBC / MyBatis" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" connectable="0" parent="a_svc2db">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="a_file2fs" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1" source="svc_file" target="db_file">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1015" y="860"/>
+              <mxPoint x="1000" y="860"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Nacos 注册 -->
+        <mxCell id="a_reg" value="注册服务 / 拉取配置" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#d79b00;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="core_box" target="nacos_disc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_gw_nacos" value="发现实例" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#d79b00;" edge="1" parent="1" source="gateway" target="nacos_disc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="288"/>
+              <mxPoint x="1230" y="288"/>
+              <mxPoint x="1230" y="520"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Feign 调用 trace → others -->
+        <mxCell id="a_feign1" value="Feign" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#b85450;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="svc_trace" target="svc_plant">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="500"/>
+              <mxPoint x="530" y="500"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_feign2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="svc_trace" target="svc_task">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="520"/>
+              <mxPoint x="665" y="520"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_feign3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="svc_trace" target="svc_input">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="540"/>
+              <mxPoint x="800" y="540"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_feign4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="svc_trace" target="svc_file">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="480"/>
+              <mxPoint x="935" y="480"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="legend" value="图例：实线框=已实现 · 虚线框=未集成/可扩展 · 蓝色高亮=溯源聚合服务" style="text;html=1;strokeColor=none;fillColor=#FFFDE7;align=left;fontSize=11;spacingLeft=8;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1150" width="520" height="28" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

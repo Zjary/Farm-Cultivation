@@ -25,6 +25,7 @@
         <module>farm-cultivation-trace</module>
         <module>farm-cultivation-file</module>
         <module>farm-cultivation-common</module>
+        <module>farm-cultivation-agent</module>
         <module>fegin-api</module>
     </modules>
 
@@ -38,6 +39,9 @@
         <mybatis.version>2.3.1</mybatis.version>
         <alibaba.fastjson>1.2.75</alibaba.fastjson>
         <alibaba.cloud>2021.0.5.0</alibaba.cloud>
+        <langchain4j.version>0.36.2</langchain4j.version>
+        <!-- 强制 SLF4J 使用 Spring Boot 2.7.x 原生版本，避免 Nacos Config 传递的 2.0.x 导致 Logback 不兼容 -->
+        <slf4j.version>1.7.36</slf4j.version>
     </properties>
 
     <dependencyManagement>
@@ -73,6 +77,31 @@
                 <type>pom</type>
                 <scope>import</scope>
                 <version>${alibaba.cloud}</version>
+            </dependency>
+            <!-- LangChain4j -->
+            <dependency>
+                <groupId>dev.langchain4j</groupId>
+                <artifactId>langchain4j-bom</artifactId>
+                <version>${langchain4j.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- 解决 Nacos Config + LangChain4j 传递 slf4j 2.0.x 导致的 Logback 版本冲突。
+                 强制所有模块使用 Spring Boot 2.7.x 原生的 1.2.x 版本 -->
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>${slf4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-classic</artifactId>
+                <version>1.2.12</version>
+            </dependency>
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-core</artifactId>
+                <version>1.2.12</version>
             </dependency>
             <!-- ZXing -->
             <dependency>

@@ -1,0 +1,145 @@
+' 农场种植管理系统 — 分层数据流图（DFD）
+' 依据：gateway bootstrap.yml 路由、各服务 Controller 路径前缀、OpenFeign 客户端（fegin-api）、TraceRecordServiceImpl 聚合逻辑
+
+@startuml DFD-0-上下文数据流图
+!theme plain
+title 第 0 层 · 上下文数据流图（系统边界）
+
+skinparam rectangle {
+  roundCorner 12
+  borderThickness 1.2
+}
+skinparam arrow {
+  thickness 1.2
+}
+left to right direction
+
+rectangle "E1 操作员\n(浏览器 + farm-cultivation-admin)" as E1 #FFF9C4
+rectangle "E2 公众访客\n(溯源公开访问)" as E2 #FFF9C4
+rectangle "0\n农场种植管理系统\n(Gateway + 微服务群 + MySQL)" as S #E3F2FD
+
+E1 -down-> S : **登录/注册、业务操作请求**\nHTTP + JSON
+S -up-> E1 : **Token、列表、统计、文件 URL**\nHTTP + JSON
+
+E2 -down-> S : **溯源号 / 公开页请求**\nHTTP
+S -up-> E2 : **溯源链、报告、二维码信息**\nHTTP + JSON
+
+note bottom of S
+  对外统一入口：Spring Cloud Gateway（:8089）
+  前端经 Vite 代理 **/mapapi** 去网关前缀
+  路由：**/user /base /plant /task /input /trace /file**
+end note
+
+@enduml
+
+@startuml DFD-1-顶层数据流图
+!theme plain
+title 第 1 层 · 顶层数据流分解（进程 + 数据存储 + 服务间数据流）
+
+skinparam rectangle { roundCorner 10 }
+skinparam database { roundCorner 8 }
+skinparam arrow { thickness 1.1 }
+
+rectangle "E1 操作员" as E1 #FFF9C4
+rectangle "E2 访客" as E2 #FFF9C4
+cloud "Nacos\n(注册/配置)" as N #ECEFF1
+
+rectangle "P1 API 网关\nfarm-cultivation-gateway\nPath→lb://服务" as P1 #BBDEFB
+rectangle "P2 用户与权限\ncontext /user" as P2 #C8E6C9
+rectangle "P3 基础档案\n/base" as P3 #C8E6C9
+rectangle "P4 种植与采收\n/plan …" as P4 #C8E6C9
+rectangle "P5 农事任务\n/task" as P5 #C8E6C9
+rectangle "P6 投入品\n/input" as P6 #C8E6C9
+rectangle "P7 溯源与报告\n/trace" as P7 #C8E6C9
+rectangle "P8 文件服务\n/file" as P8 #C8E6C9
+
+database "D1\n用户·角色·菜单\n人员关联" as D1 #EEEEEE
+database "D2\n地块·作物·员工" as D2 #EEEEEE
+database "D3\n计划·审核·变更·采收" as D3 #EEEEEE
+database "D4\n任务·执行·验收·异常" as D4 #EEEEEE
+database "D5\n投入品主数据·库存·使用" as D5 #EEEEEE
+database "D6\n溯源记录·报告" as D6 #EEEEEE
+database "D7\n文件元数据" as D7 #EEEEEE
+
+E1 --> P1 : 业务请求/响应
+E2 --> P1 : 溯源查询/响应
+P1 ..> N : **发现实例**\n(dashed)
+
+P1 --> P2 : **/user/**
+P1 --> P3 : **/base/**
+P1 --> P4 : **/plant/**
+P1 --> P5 : **/task/**
+P1 --> P6 : **/input/**
+P1 --> P7 : **/trace/**
+P1 --> P8 : **/file/**
+
+note bottom of P1
+  **说明**：对外统一入口；Path 与路由转发至各微服务实例（lb://）；E1/E2 的业务与溯源 HTTP 流在此汇聚。
+  **路由来源**：**farm-cultivation-gateway/.../bootstrap.yml**
+end note
+
+P2 <--> D1 : 读写
+P3 <--> D2 : 读写
+P4 <--> D3 : 读写
+P5 <--> D4 : 读写
+P6 <--> D5 : 读写
+P7 <--> D6 : 读写
+P8 <--> D7 : 读写
+
+P2 -[#666666,dashed]-> P3 : **OpenFeign**\n员工主档同步\n(PersonServiceImpl)
+P4 -[#666666,dashed]-> P3 : **OpenFeign**\n地块/作物校验与展示\n(PlantPlanServiceImpl)
+P7 -[#B71C1C,dashed]-> P4 : **OpenFeign**\n计划、采收
+P7 -[#B71C1C,dashed]-> P5 : **OpenFeign**\n任务及执行/验收/异常
+P7 -[#B71C1C,dashed]-> P6 : **OpenFeign**\n投入使用
+P7 -[#B71C1C,dashed]-> P8 : **OpenFeign**\n附件查询/归档
+
+note bottom of P7
+  **溯源生成**时跨服务拉取多域数据，\n详见第 2 层分解图
+end note
+
+@enduml
+
+@startuml DFD-2-溯源生成子过程
+!theme plain
+title 第 2 层 · P7 溯源服务 —「生成溯源」过程分解\n（TraceRecordServiceImpl.generateTraceData）
+
+skinparam rectangle { roundCorner 10 }
+skinparam database { roundCorner 8 }
+
+rectangle "P4 种植服务" as P4 #E8F5E9
+rectangle "P5 任务服务" as P5 #E8F5E9
+rectangle "P6 投入服务" as P6 #E8F5E9
+rectangle "P8 文件服务" as P8 #E8F5E9
+
+rectangle "7.1\n接口与前置校验\n(planId、已完成采收)" as P71 #BBDEFB
+rectangle "7.2\n跨服务读取\nFeign 聚合" as P72 #BBDEFB
+rectangle "7.3\n组装 trace_data\n写入溯源主表" as P73 #BBDEFB
+rectangle "7.4\n生成 PDF/二维码\n归档文件并回写" as P74 #BBDEFB
+
+database "D6 溯源库" as D6 #EEEEEE
+database "D7 文件库" as D7 #EEEEEE
+
+P71 --> P72 : **合格 planId**
+P72 -[dashed]-> P4 : 计划详情、采收列表
+P72 -[dashed]-> P5 : 任务及子记录
+P72 -[dashed]-> P6 : 投入使用
+P72 -[dashed]-> P8 : 业务附件
+
+P4 -[dashed]-> P72 : JSON/Result
+P5 -[dashed]-> P72 : JSON/Result
+P6 -[dashed]-> P72 : JSON/Result
+P8 -[dashed]-> P72 : JSON/Result
+
+P72 --> P73 : **标准化结构\n+ traceNo**
+P73 --> D6 : **INSERT/UPDATE\nTraceRecord**
+
+P73 --> P74 : **trace 上下文**
+P74 --> P8 : **上传归档文件**
+P74 --> D7 : **文件元数据**
+P74 --> D6 : **TraceReport\n+ trace_data 回写**
+
+note bottom of P71
+  若无 **已完成** 采收记录\n则终止（与代码抛错一致）
+end note
+
+@enduml

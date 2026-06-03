@@ -9,6 +9,7 @@
         <outputRelativeToContentRoot value="true" />
         <module name="farm-cultivation-base" />
         <module name="farm-cultivation-trace" />
+        <module name="farm-cultivation-agent" />
         <module name="farm-cultivation-plant" />
         <module name="farm-cultivation-input" />
         <module name="farm-cultivation-task" />

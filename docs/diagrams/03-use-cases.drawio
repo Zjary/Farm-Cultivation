@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="FarmCultivation" version="22.1.0" type="device">
+  <diagram id="uc-1" name="用户用例-模块与包含">
+    <mxGraphModel dx="1700" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1240" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=13;" value="用户用例图：参与者 → 功能模块（关联）；功能模块 &lt;&lt;include&gt;&gt; 具体用例。权限依据 src/store/user.ts 中 rolePermissionMap" vertex="1">
+          <mxGeometry height="36" width="1200" x="24" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tcols" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontColor=#666666;" value="列1：参与者 · 列2：功能模块（用例椭圆）· 列3：子用例；实线=关联，虚线箭头=包含（&lt;&lt;include&gt;&gt;）" vertex="1">
+          <mxGeometry height="26" width="900" x="24" y="42" as="geometry" />
+        </mxCell>
+
+        <!-- 列1 参与者 -->
+        <mxCell id="guest" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;html=1;verticalAlign=top;outlineConnect=0;" value="游客" vertex="1">
+          <mxGeometry height="72" width="48" x="32" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;html=1;verticalAlign=top;outlineConnect=0;" value="管理员&#xa;(admin)" vertex="1">
+          <mxGeometry height="72" width="52" x="28" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="owner" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;html=1;verticalAlign=top;outlineConnect=0;" value="农场主&#xa;(owner)" vertex="1">
+          <mxGeometry height="72" width="52" x="28" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;html=1;verticalAlign=top;outlineConnect=0;" value="农事员&#xa;(worker)" vertex="1">
+          <mxGeometry height="72" width="52" x="28" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="inspector" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;html=1;verticalAlign=top;outlineConnect=0;" value="质检员&#xa;(inspector)" vertex="1">
+          <mxGeometry height="72" width="56" x="26" y="780" as="geometry" />
+        </mxCell>
+
+        <!-- 列2 功能模块（椭圆，与教材示例一致浅黄填充） -->
+        <mxCell id="mod_auth" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#000000;fontStyle=1;" value="账户与认证" vertex="1">
+          <mxGeometry height="48" width="148" x="168" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_public" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#000000;fontStyle=1;" value="公开溯源" vertex="1">
+          <mxGeometry height="48" width="132" x="176" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_dash" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#000000;fontStyle=1;" value="工作台" vertex="1">
+          <mxGeometry height="48" width="120" x="182" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_sys" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#000000;fontStyle=1;" value="系统管理" vertex="1">
+          <mxGeometry height="48" width="120" x="182" y="332" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_base" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#000000;fontStyle=1;" value="基础数据" vertex="1">
+          <mxGeometry height="48" width="120" x="182" y="414" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_plant" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#000000;fontStyle=1;" value="种植与采收" vertex="1">
+          <mxGeometry height="48" width="136" x="174" y="496" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_task" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#000000;fontStyle=1;" value="农事任务" vertex="1">
+          <mxGeometry height="48" width="120" x="182" y="578" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_input" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#000000;fontStyle=1;" value="投入品管理" vertex="1">
+          <mxGeometry height="48" width="132" x="176" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_trace" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#000000;fontStyle=1;" value="质量溯源" vertex="1">
+          <mxGeometry height="48" width="120" x="182" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_file" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#000000;fontStyle=1;" value="文件中心" vertex="1">
+          <mxGeometry height="48" width="120" x="182" y="852" as="geometry" />
+        </mxCell>
+
+        <!-- 列3 子用例 -->
+        <mxCell id="uc_login" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="登录" vertex="1">
+          <mxGeometry height="40" width="88" x="520" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_reg" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="注册" vertex="1">
+          <mxGeometry height="40" width="88" x="630" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_pubtrace" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="溯源公开查询" vertex="1">
+          <mxGeometry height="44" width="128" x="520" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_home" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="概况首页" vertex="1">
+          <mxGeometry height="40" width="100" x="520" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_board" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="数据看板" vertex="1">
+          <mxGeometry height="40" width="100" x="640" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_sysperson" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="人员维护" vertex="1">
+          <mxGeometry height="40" width="92" x="520" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_sysuser" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="用户管理" vertex="1">
+          <mxGeometry height="40" width="92" x="628" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_sysrole" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="角色管理" vertex="1">
+          <mxGeometry height="40" width="92" x="736" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_sysmenu" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="菜单权限" vertex="1">
+          <mxGeometry height="40" width="92" x="844" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_sysusermenu" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="按用户配菜单" vertex="1">
+          <mxGeometry height="40" width="112" x="520" y="362" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_plot" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="地块管理" vertex="1">
+          <mxGeometry height="40" width="96" x="520" y="418" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_crop" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="作物品种" vertex="1">
+          <mxGeometry height="40" width="96" x="636" y="418" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_emp" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="员工档案" vertex="1">
+          <mxGeometry height="40" width="96" x="752" y="418" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_plan" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="种植计划" vertex="1">
+          <mxGeometry height="40" width="96" x="520" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_audit" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="计划审核" vertex="1">
+          <mxGeometry height="40" width="96" x="636" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_change" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="计划变更" vertex="1">
+          <mxGeometry height="40" width="96" x="752" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_harvest" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="采收记录" vertex="1">
+          <mxGeometry height="40" width="96" x="868" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_task" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="任务列表" vertex="1">
+          <mxGeometry height="40" width="96" x="520" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_exec" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="执行反馈" vertex="1">
+          <mxGeometry height="40" width="96" x="636" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_insp" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="任务验收" vertex="1">
+          <mxGeometry height="40" width="96" x="752" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_anom" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="异常上报" vertex="1">
+          <mxGeometry height="40" width="96" x="868" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_incat" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="投入品目录" vertex="1">
+          <mxGeometry height="40" width="104" x="520" y="648" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_incaty" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="投入品分类" vertex="1">
+          <mxGeometry height="40" width="104" x="640" y="648" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_supp" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="供应商管理" vertex="1">
+          <mxGeometry height="40" width="104" x="760" y="648" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_inv" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="库存管理" vertex="1">
+          <mxGeometry height="40" width="96" x="520" y="698" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_stock" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="出入库流水" vertex="1">
+          <mxGeometry height="40" width="104" x="636" y="698" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_usage" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="使用记录" vertex="1">
+          <mxGeometry height="40" width="96" x="760" y="698" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_trrec" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="溯源明细" vertex="1">
+          <mxGeometry height="40" width="96" x="520" y="774" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_trrep" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="溯源报告" vertex="1">
+          <mxGeometry height="40" width="96" x="636" y="774" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_trgen" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="溯源生成" vertex="1">
+          <mxGeometry height="40" width="96" x="752" y="774" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_file" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="附件管理" vertex="1">
+          <mxGeometry height="40" width="96" x="520" y="856" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_bizlink" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#000000;" value="业务绑定查询" vertex="1">
+          <mxGeometry height="40" width="120" x="636" y="856" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;size=14;align=left;fontSize=11;" value="参与者→模块：由 rolePermissionMap 决定是否关联该模块（农事员为虚线）。模块→子用例：统一采用 &lt;&lt;include&gt;&gt;（执行模块功能时涉及所列子用例）。具体角色能否操作某一子用例仍受菜单权限约束。" vertex="1">
+          <mxGeometry height="88" width="400" x="1040" y="72" as="geometry" />
+        </mxCell>
+
+        <!-- ========== include：模块 → 子用例（虚线箭头 + .stereotype） ========== -->
+        <mxCell id="inc_a1" edge="1" parent="1" source="mod_auth" target="uc_login" style="html=1;dashed=1;endArrow=open;endSize=10;startArrow=none;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_a2" edge="1" parent="1" source="mod_auth" target="uc_reg" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_p1" edge="1" parent="1" source="mod_public" target="uc_pubtrace" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_d1" edge="1" parent="1" source="mod_dash" target="uc_home" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_d2" edge="1" parent="1" source="mod_dash" target="uc_board" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_s1" edge="1" parent="1" source="mod_sys" target="uc_sysperson" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_s2" edge="1" parent="1" source="mod_sys" target="uc_sysuser" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_s3" edge="1" parent="1" source="mod_sys" target="uc_sysrole" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_s4" edge="1" parent="1" source="mod_sys" target="uc_sysmenu" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_s5" edge="1" parent="1" source="mod_sys" target="uc_sysusermenu" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_b1" edge="1" parent="1" source="mod_base" target="uc_plot" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_b2" edge="1" parent="1" source="mod_base" target="uc_crop" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_b3" edge="1" parent="1" source="mod_base" target="uc_emp" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_pl1" edge="1" parent="1" source="mod_plant" target="uc_plan" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_pl2" edge="1" parent="1" source="mod_plant" target="uc_audit" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_pl3" edge="1" parent="1" source="mod_plant" target="uc_change" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_pl4" edge="1" parent="1" source="mod_plant" target="uc_harvest" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_tk1" edge="1" parent="1" source="mod_task" target="uc_task" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_tk2" edge="1" parent="1" source="mod_task" target="uc_exec" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_tk3" edge="1" parent="1" source="mod_task" target="uc_insp" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_tk4" edge="1" parent="1" source="mod_task" target="uc_anom" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_in1" edge="1" parent="1" source="mod_input" target="uc_incat" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_in2" edge="1" parent="1" source="mod_input" target="uc_incaty" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_in3" edge="1" parent="1" source="mod_input" target="uc_supp" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_in4" edge="1" parent="1" source="mod_input" target="uc_inv" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_in5" edge="1" parent="1" source="mod_input" target="uc_stock" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_in6" edge="1" parent="1" source="mod_input" target="uc_usage" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_tr1" edge="1" parent="1" source="mod_trace" target="uc_trrec" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_tr2" edge="1" parent="1" source="mod_trace" target="uc_trrep" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_tr3" edge="1" parent="1" source="mod_trace" target="uc_trgen" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_f1" edge="1" parent="1" source="mod_file" target="uc_file" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_f2" edge="1" parent="1" source="mod_file" target="uc_bizlink" style="html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#333333;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ========== 参与者 → 功能模块（关联，实线无箭头） ========== -->
+        <mxCell id="g_auth" edge="1" parent="1" source="guest" target="mod_auth" style="html=1;endArrow=none;startArrow=none;strokeColor=#666666;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g_pub" edge="1" parent="1" source="guest" target="mod_public" style="html=1;endArrow=none;startArrow=none;strokeColor=#666666;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ad_all1" edge="1" parent="1" source="admin" target="mod_auth" style="html=1;endArrow=none;startArrow=none;strokeColor=#c62828;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad_all2" edge="1" parent="1" source="admin" target="mod_public" style="html=1;endArrow=none;startArrow=none;strokeColor=#c62828;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad_all3" edge="1" parent="1" source="admin" target="mod_dash" style="html=1;endArrow=none;startArrow=none;strokeColor=#c62828;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad_all4" edge="1" parent="1" source="admin" target="mod_sys" style="html=1;endArrow=none;startArrow=none;strokeColor=#c62828;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad_all5" edge="1" parent="1" source="admin" target="mod_base" style="html=1;endArrow=none;startArrow=none;strokeColor=#c62828;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad_all6" edge="1" parent="1" source="admin" target="mod_plant" style="html=1;endArrow=none;startArrow=none;strokeColor=#c62828;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad_all7" edge="1" parent="1" source="admin" target="mod_task" style="html=1;endArrow=none;startArrow=none;strokeColor=#c62828;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad_all8" edge="1" parent="1" source="admin" target="mod_input" style="html=1;endArrow=none;startArrow=none;strokeColor=#c62828;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad_all9" edge="1" parent="1" source="admin" target="mod_trace" style="html=1;endArrow=none;startArrow=none;strokeColor=#c62828;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad_all10" edge="1" parent="1" source="admin" target="mod_file" style="html=1;endArrow=none;startArrow=none;strokeColor=#c62828;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ow1" edge="1" parent="1" source="owner" target="mod_auth" style="html=1;endArrow=none;startArrow=none;strokeColor=#2e7d32;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ow2" edge="1" parent="1" source="owner" target="mod_public" style="html=1;endArrow=none;startArrow=none;strokeColor=#2e7d32;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ow3" edge="1" parent="1" source="owner" target="mod_dash" style="html=1;endArrow=none;startArrow=none;strokeColor=#2e7d32;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ow5" edge="1" parent="1" source="owner" target="mod_base" style="html=1;endArrow=none;startArrow=none;strokeColor=#2e7d32;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ow6" edge="1" parent="1" source="owner" target="mod_plant" style="html=1;endArrow=none;startArrow=none;strokeColor=#2e7d32;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ow7" edge="1" parent="1" source="owner" target="mod_task" style="html=1;endArrow=none;startArrow=none;strokeColor=#2e7d32;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ow8" edge="1" parent="1" source="owner" target="mod_input" style="html=1;endArrow=none;startArrow=none;strokeColor=#2e7d32;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ow9" edge="1" parent="1" source="owner" target="mod_trace" style="html=1;endArrow=none;startArrow=none;strokeColor=#2e7d32;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ow10" edge="1" parent="1" source="owner" target="mod_file" style="html=1;endArrow=none;startArrow=none;strokeColor=#2e7d32;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="wk1" edge="1" parent="1" source="worker" target="mod_auth" style="html=1;endArrow=none;startArrow=none;strokeColor=#6a1b9a;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wk3" edge="1" parent="1" source="worker" target="mod_dash" style="html=1;endArrow=none;startArrow=none;strokeColor=#6a1b9a;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wk6" edge="1" parent="1" source="worker" target="mod_plant" style="html=1;endArrow=none;startArrow=none;strokeColor=#6a1b9a;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wk7" edge="1" parent="1" source="worker" target="mod_task" style="html=1;endArrow=none;startArrow=none;strokeColor=#6a1b9a;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wk8" edge="1" parent="1" source="worker" target="mod_input" style="html=1;endArrow=none;startArrow=none;strokeColor=#6a1b9a;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wk10" edge="1" parent="1" source="worker" target="mod_file" style="html=1;endArrow=none;startArrow=none;strokeColor=#6a1b9a;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="in1" edge="1" parent="1" source="inspector" target="mod_auth" style="html=1;endArrow=none;startArrow=none;strokeColor=#0277bd;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="in2" edge="1" parent="1" source="inspector" target="mod_public" style="html=1;endArrow=none;startArrow=none;strokeColor=#0277bd;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="in3" edge="1" parent="1" source="inspector" target="mod_dash" style="html=1;endArrow=none;startArrow=none;strokeColor=#0277bd;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="in6" edge="1" parent="1" source="inspector" target="mod_plant" style="html=1;endArrow=none;startArrow=none;strokeColor=#0277bd;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="in7" edge="1" parent="1" source="inspector" target="mod_task" style="html=1;endArrow=none;startArrow=none;strokeColor=#0277bd;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="in9" edge="1" parent="1" source="inspector" target="mod_trace" style="html=1;endArrow=none;startArrow=none;strokeColor=#0277bd;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="in10" edge="1" parent="1" source="inspector" target="mod_file" style="html=1;endArrow=none;startArrow=none;strokeColor=#0277bd;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

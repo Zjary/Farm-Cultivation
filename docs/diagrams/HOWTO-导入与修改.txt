@@ -1,0 +1,29 @@
+本目录中 PlantUML 文本（.puml）可在支持 PlantUML 的工具中预览并导出 PNG/SVG，再插入 Word/WPS。
+
+一、推荐修改方式
+  1) VS Code：安装扩展 "PlantUML"，打开 .puml，Alt+D 预览，导出 PNG/SVG。
+  2) 在线：https://www.plantuml.com/plantuml/uml/ 粘贴文件内容生成图，再右键保存图片。
+  3) IntelliJ IDEA：安装 PlantUML integration 插件，打开 .puml 预览与导出。
+
+二、插入 Word / WPS
+  使用上述方式导出 PNG 或 SVG（Word 2016+ 常可直接插 SVG），插入文档即可；
+  论文若要求可编辑矢量，优先导出 SVG，或在 WPS 中用 PNG（分辨率选 300dpi 以上）。
+
+三、若必须用 draw.io / Visio 手工重画
+  以本目录 .puml 为“底稿对照”在 draw.io 中拖拽矩形与连线，结构已与代码一致。
+
+四、文件说明
+  01-main-entities-er.puml        — 主要实体关联
+  02-frontend-gateway-nacos-services-db.puml — 前端/网关/Nacos/服务/库
+  03-use-cases.puml               — 用户用例
+  04-business-process.puml        — 核心业务流程（与后端状态机一致）
+  05-data-flow-dfd.puml           — 分层数据流图 DFD-0/1/2（网关、微服务、Feign、存储）
+
+五、draw.io 矢量图（可直接双击编辑）
+  01-main-entities-er.drawio
+  02-frontend-gateway-nacos-services-db.drawio
+  03-use-cases.drawio
+  04-business-process.drawio      — 含两页：核心业务流程、种植计划状态转换
+  05-data-flow-dfd.drawio         — 含三页：DFD-0 上下文、DFD-1 顶层分解、DFD-2 溯源生成
+  05-data-flow.drawio             — 含五页：与 05-data-flow.puml 对齐（上下文/逻辑/物理/plant/trace）
+  使用 https://app.diagrams.net/ 或桌面版 draw.io 打开上述 .drawio 文件，可拖动、改字、导出 PNG/SVG/PDF 插入 Word。

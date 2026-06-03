@@ -233,6 +233,19 @@ export const constantRoutes: RouteRecordRaw[] = [
     ]
   },
   {
+    path: '/agent',
+    component: Layout,
+    meta: { title: 'AI助手', icon: 'ChatDotSquare' },
+    children: [
+      {
+        path: 'chat',
+        name: 'AgentChat',
+        component: () => import('@/views/agent/index.vue'),
+        meta: { title: '农小智对话', icon: 'ChatDotSquare', perms: 'agent:chat' }
+      }
+    ]
+  },
+  {
     path: '/system',
     component: Layout,
     meta: { title: '文件中心', icon: 'Files' },

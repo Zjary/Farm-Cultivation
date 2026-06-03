@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.zajry.farm_cultivation_agent.mapper.AgentChatMessageMapper">
+
+    <resultMap type="org.zajry.farm_cultivation_agent.domain.AgentChatMessage" id="AgentChatMessageResult">
+        <result property="messageId"     column="message_id"/>
+        <result property="sessionId"     column="session_id"/>
+        <result property="role"          column="role"/>
+        <result property="content"       column="content"/>
+        <result property="toolName"      column="tool_name"/>
+        <result property="toolCallsJson" column="tool_calls_json"/>
+        <result property="tokenCount"    column="token_count"/>
+        <result property="createTime"    column="create_time"/>
+    </resultMap>
+
+    <sql id="selectMessageVo">
+        select message_id, session_id, role, content, tool_name,
+               tool_calls_json, token_count, create_time
+        from agent_chat_message
+    </sql>
+
+    <select id="selectMessageById" parameterType="Long" resultMap="AgentChatMessageResult">
+        <include refid="selectMessageVo"/>
+        where message_id = #{messageId}
+    </select>
+
+    <select id="selectMessagesBySessionId" parameterType="Long" resultMap="AgentChatMessageResult">
+        <include refid="selectMessageVo"/>
+        where session_id = #{sessionId}
+        order by create_time asc
+    </select>
+
+    <insert id="insertMessage" parameterType="org.zajry.farm_cultivation_agent.domain.AgentChatMessage"
+            useGeneratedKeys="true" keyProperty="messageId">
+        insert into agent_chat_message(
+        <if test="sessionId != null">session_id,</if>
+        <if test="role != null and role != ''">role,</if>
+        <if test="content != null">content,</if>
+        <if test="toolName != null">tool_name,</if>
+        <if test="toolCallsJson != null">tool_calls_json,</if>
+        <if test="tokenCount != null">token_count,</if>
+        create_time
+        )values(
+        <if test="sessionId != null">#{sessionId},</if>
+        <if test="role != null and role != ''">#{role},</if>
+        <if test="content != null">#{content},</if>
+        <if test="toolName != null">#{toolName},</if>
+        <if test="toolCallsJson != null">#{toolCallsJson},</if>
+        <if test="tokenCount != null">#{tokenCount},</if>
+        sysdate()
+        )
+    </insert>
+
+    <delete id="deleteMessagesBySessionId" parameterType="Long">
+        delete from agent_chat_message where session_id = #{sessionId}
+    </delete>
+
+</mapper>

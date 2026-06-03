@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="FarmCultivation" version="22.1.0" type="device">
+  <diagram id="dfd-0" name="DFD-0 上下文">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=14;" value="第 0 层 · 上下文数据流图（系统边界）" vertex="1">
+          <mxGeometry height="32" width="560" x="40" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontStyle=1;" value="E1 操作员&#xa;浏览器 + 管理端前端" vertex="1">
+          <mxGeometry height="72" width="180" x="60" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;fontStyle=1;" value="E2 公众访客&#xa;溯源公开访问" vertex="1">
+          <mxGeometry height="72" width="180" x="60" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="s0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;fontStyle=1;" value="0 农场种植管理系统&#xa;Gateway + 微服务 + MySQL" vertex="1">
+          <mxGeometry height="88" width="280" x="420" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="n0" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;size=14;align=left;fontSize=11;" value="统一入口：Spring Cloud Gateway&#xa;路由 /user /base /plant /task /input /trace /file&#xa;前端 Vite 代理 /mapapi → 网关" vertex="1">
+          <mxGeometry height="88" width="320" x="520" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="e1" target="s0" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" value="登录/业务请求&#xa;HTTP+JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="s0" target="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;dashed=1;" value="Token、列表、统计…">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="e2" target="s0" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" value="溯源号/公开页">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="s0" target="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;dashed=1;" value="溯源链、报告、二维码">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="dfd-1" name="DFD-1 顶层分解">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=14;" value="第 1 层 · 顶层数据流（进程 P、数据存储 D、Feign 服务间流）" vertex="1">
+          <mxGeometry height="32" width="900" x="40" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;" value="E1 操作员" vertex="1">
+          <mxGeometry height="44" width="100" x="40" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#d6b656;" value="E2 访客" vertex="1">
+          <mxGeometry height="44" width="100" x="40" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="nc" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eceff1;strokeColor=#607d8b;" value="Nacos&#xa;注册/配置" vertex="1">
+          <mxGeometry height="56" width="100" x="200" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbdefb;strokeColor=#1565c0;fontStyle=1;" value="P1 API 网关&#xa;Path → lb://服务" vertex="1">
+          <mxGeometry height="64" width="160" x="360" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;" value="P2 用户/权限&#xa;/user" vertex="1">
+          <mxGeometry height="52" width="100" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;" value="P3 基础档案&#xa;/base" vertex="1">
+          <mxGeometry height="52" width="100" x="160" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;" value="P4 种植采收&#xa;/plant" vertex="1">
+          <mxGeometry height="52" width="100" x="280" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;" value="P5 农事任务&#xa;/task" vertex="1">
+          <mxGeometry height="52" width="100" x="400" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;" value="P6 投入品&#xa;/input" vertex="1">
+          <mxGeometry height="52" width="100" x="520" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;" value="P7 溯源&#xa;/trace" vertex="1">
+          <mxGeometry height="52" width="100" x="640" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;" value="P8 文件&#xa;/file" vertex="1">
+          <mxGeometry height="52" width="100" x="760" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#eeeeee;strokeColor=#666666;" value="D1 用户·角色·菜单" vertex="1">
+          <mxGeometry height="40" width="120" x="30" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#eeeeee;strokeColor=#666666;" value="D2 地块·作物·员工" vertex="1">
+          <mxGeometry height="40" width="120" x="150" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#eeeeee;strokeColor=#666666;" value="D3 计划·审核·采收" vertex="1">
+          <mxGeometry height="40" width="120" x="270" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#eeeeee;strokeColor=#666666;" value="D4 任务子域" vertex="1">
+          <mxGeometry height="40" width="120" x="390" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#eeeeee;strokeColor=#666666;" value="D5 投入品数据" vertex="1">
+          <mxGeometry height="40" width="120" x="510" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="d6" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#eeeeee;strokeColor=#666666;" value="D6 溯源" vertex="1">
+          <mxGeometry height="40" width="120" x="630" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="d7" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#eeeeee;strokeColor=#666666;" value="D7 文件元数据" vertex="1">
+          <mxGeometry height="40" width="120" x="750" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;size=12;align=left;fontSize=10;" value="虚线：OpenFeign 服务间调用&#xa;P2→P3 员工主档；P4→P3 地块/作物&#xa;P7→P4/P5/P6/P8 溯源聚合" vertex="1">
+          <mxGeometry height="88" width="260" x="900" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="e1" target="p1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="e2" target="p1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="p1" target="nc" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gp2" edge="1" parent="1" source="p1" target="p2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;exitX=0.25;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gp3" edge="1" parent="1" source="p1" target="p3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;exitX=0.35;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gp4" edge="1" parent="1" source="p1" target="p4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gp5" edge="1" parent="1" source="p1" target="p5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;exitX=0.55;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gp6" edge="1" parent="1" source="p1" target="p6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;exitX=0.65;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gp7" edge="1" parent="1" source="p1" target="p7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;exitX=0.75;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gp8" edge="1" parent="1" source="p1" target="p8" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;exitX=0.85;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pd2" edge="1" parent="1" source="p2" target="d1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pd3" edge="1" parent="1" source="p3" target="d2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pd4" edge="1" parent="1" source="p4" target="d3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pd5" edge="1" parent="1" source="p5" target="d4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pd6" edge="1" parent="1" source="p6" target="d5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pd7" edge="1" parent="1" source="p7" target="d6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pd8" edge="1" parent="1" source="p8" target="d7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f23" edge="1" parent="1" source="p2" target="p3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#666666;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f24" edge="1" parent="1" source="p4" target="p3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#666666;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f74" edge="1" parent="1" source="p7" target="p4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#b71c1c;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f75" edge="1" parent="1" source="p7" target="p5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#b71c1c;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f76" edge="1" parent="1" source="p7" target="p6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#b71c1c;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f78" edge="1" parent="1" source="p7" target="p8" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#b71c1c;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="dfd-2" name="DFD-2 溯源生成">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=14;" value="第 2 层 · P7「生成溯源」分解（TraceRecordServiceImpl）" vertex="1">
+          <mxGeometry height="32" width="720" x="40" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="x4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;" value="P4 种植" vertex="1">
+          <mxGeometry height="44" width="88" x="60" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="x5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;" value="P5 任务" vertex="1">
+          <mxGeometry height="44" width="88" x="60" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="x6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;" value="P6 投入" vertex="1">
+          <mxGeometry height="44" width="88" x="60" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="x8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;" value="P8 文件" vertex="1">
+          <mxGeometry height="44" width="88" x="60" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="q1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbdefb;strokeColor=#1565c0;" value="7.1 校验&#xa;planId、已完成采收" vertex="1">
+          <mxGeometry height="56" width="140" x="220" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="q2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbdefb;strokeColor=#1565c0;" value="7.2 Feign 拉取&#xa;多域数据" vertex="1">
+          <mxGeometry height="56" width="140" x="220" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="q3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbdefb;strokeColor=#1565c0;" value="7.3 组装 trace_data&#xa;写 TraceRecord" vertex="1">
+          <mxGeometry height="56" width="160" x="420" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="q4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbdefb;strokeColor=#1565c0;" value="7.4 PDF/二维码&#xa;归档 + TraceReport" vertex="1">
+          <mxGeometry height="56" width="160" x="640" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="sd6" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#eeeeee;strokeColor=#666666;" value="D6 溯源库" vertex="1">
+          <mxGeometry height="40" width="120" x="440" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="sd7" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#eeeeee;strokeColor=#666666;" value="D7 文件库" vertex="1">
+          <mxGeometry height="40" width="120" x="660" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="b12" edge="1" parent="1" source="q1" target="q2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b23" edge="1" parent="1" source="q2" target="q3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b34" edge="1" parent="1" source="q3" target="q4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bx42" edge="1" parent="1" source="x4" target="q2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#666666;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bx52" edge="1" parent="1" source="x5" target="q2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#666666;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bx62" edge="1" parent="1" source="x6" target="q2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#666666;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bx82" edge="1" parent="1" source="x8" target="q2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#666666;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bq3d6" edge="1" parent="1" source="q3" target="sd6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bq4d7" edge="1" parent="1" source="q4" target="sd7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bq4x8" edge="1" parent="1" source="q4" target="x8" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;strokeColor=#666666;" value="上传归档">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bq4d62" edge="1" parent="1" source="q4" target="sd6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" value="回写 trace_data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

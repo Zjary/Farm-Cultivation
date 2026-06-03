@@ -1,0 +1,505 @@
+<mxfile host="app.diagrams.net" agent="FarmCultivation">
+  <diagram id="er-chen" name="主要实体-Chen表示法">
+    <mxGraphModel dx="6430" dy="1452" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="4200" pageHeight="3000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="E_USER" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1" value="用户&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;sys_user&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="120" x="102" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="A_UID" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="用户id" vertex="1">
+          <mxGeometry height="40" width="72" x="-18" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="A_UNAME" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="用户名" vertex="1">
+          <mxGeometry height="40" width="72" x="-26" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="E_ROLE" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1" value="角色&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;sys_role&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="120" x="484" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="A_RID" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="角色id" vertex="1">
+          <mxGeometry height="40" width="72" x="484" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="E_MENU" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1" value="菜单&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;sys_menu&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="120" x="770" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="A_MID" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="菜单id" vertex="1">
+          <mxGeometry height="40" width="72" x="638" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="R_USER_ROLE" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="用户角色" vertex="1">
+          <mxGeometry height="72" width="100" x="300" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="R_ROLE_MENU" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="菜单权限" vertex="1">
+          <mxGeometry height="72" width="100" x="638" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="E_EMP" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1" value="员工扩展&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;base_employee&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="124" x="40" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="A_EID" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="员工id" vertex="1">
+          <mxGeometry height="36" width="72" x="-50" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="R_USER_EMP" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="扩展" vertex="1">
+          <mxGeometry height="56" width="72" x="126" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="E_PLINK" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1" value="人员映射&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;person_link&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="120" x="222" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="E_OPER" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1" value="操作日志&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;sys_oper_log&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="120" x="532" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="R_USER_OPER" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="产生" vertex="1">
+          <mxGeometry height="52" width="64" x="420" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="E_PLOT" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1" value="地块&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;base_plot&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="120" x="342" y="1710" as="geometry" />
+        </mxCell>
+        <mxCell id="A_PID" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;fontSize=11;fontStyle=1" value="地块id" vertex="1">
+          <mxGeometry height="40" width="72" x="222" y="1660" as="geometry" />
+        </mxCell>
+        <mxCell id="A_PNAME" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;fontSize=11;" value="地块编号" vertex="1">
+          <mxGeometry height="40" width="80" x="210" y="1748" as="geometry" />
+        </mxCell>
+        <mxCell id="E_CROP" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1" value="作物/种子档案&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;base_crop&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="140" x="292" y="1444" as="geometry" />
+        </mxCell>
+        <mxCell id="A_CID" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;fontSize=11;fontStyle=1" value="作物id" vertex="1">
+          <mxGeometry height="40" width="72" x="172" y="1404" as="geometry" />
+        </mxCell>
+        <mxCell id="A_CNAME" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;fontSize=11;" value="作物名称" vertex="1">
+          <mxGeometry height="40" width="80" x="156" y="1512" as="geometry" />
+        </mxCell>
+        <mxCell id="E_PLAN" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1" value="种植计划&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;plant_plan&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="130" x="436" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="A_PLANID" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#f9a825;fontSize=11;fontStyle=1" value="计划id" vertex="1">
+          <mxGeometry height="40" width="72" x="680" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="A_STATUS" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#f9a825;fontSize=11;" value="状态" vertex="1">
+          <mxGeometry height="36" width="64" x="680" y="662" as="geometry" />
+        </mxCell>
+        <mxCell id="E_AUD" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1" value="计划审核&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;plant_plan_audit&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="130" x="660" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="E_CHG" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1" value="计划变更&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;plant_plan_change&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="130" x="520" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="R_PLOT_PLAN" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="位于" vertex="1">
+          <mxGeometry height="72" width="88" x="198" y="708" as="geometry" />
+        </mxCell>
+        <mxCell id="R_CROP_PLAN" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="种植" vertex="1">
+          <mxGeometry height="72" width="88" x="300" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="R_SEED_PLAN" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe0b2;strokeColor=#ef6c00;fontSize=10;" value="选用种子" vertex="1">
+          <mxGeometry height="72" width="96" x="390" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="R_PLAN_AUD" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="审核" vertex="1">
+          <mxGeometry height="56" width="72" x="588" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="R_PLAN_CHG" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="变更" vertex="1">
+          <mxGeometry height="56" width="72" x="484" y="674" as="geometry" />
+        </mxCell>
+        <mxCell id="E_TASK" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1" value="农事任务&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;task_info&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="130" x="1940" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="A_TID" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#7b1fa2;fontSize=11;fontStyle=1" value="任务id" vertex="1">
+          <mxGeometry height="40" width="72" x="2100" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="R_PLAN_TASK" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="下达" vertex="1">
+          <mxGeometry height="72" width="88" x="764" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="R_TASK_PLOT" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dcedc8;strokeColor=#558b2f;fontSize=10;" value="作业地块" vertex="1">
+          <mxGeometry height="64" width="88" x="772" y="1476" as="geometry" />
+        </mxCell>
+        <mxCell id="R_TASK_EXEC" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="执行人" vertex="1">
+          <mxGeometry height="64" width="88" x="468" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="E_HAR" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1" value="采收记录&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;harvest_record&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="130" x="810" y="728" as="geometry" />
+        </mxCell>
+        <mxCell id="A_HID" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#f9a825;fontSize=11;fontStyle=1" value="采收id" vertex="1">
+          <mxGeometry height="40" width="72" x="860" y="634" as="geometry" />
+        </mxCell>
+        <mxCell id="R_PLAN_HAR" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="产出" vertex="1">
+          <mxGeometry height="72" width="88" x="744" y="626" as="geometry" />
+        </mxCell>
+        <mxCell id="R_HAR_PLOT" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dcedc8;strokeColor=#558b2f;fontSize=10;" value="地块" vertex="1">
+          <mxGeometry height="56" width="72" x="692" y="1584" as="geometry" />
+        </mxCell>
+        <mxCell id="R_HAR_CROP" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dcedc8;strokeColor=#558b2f;fontSize=10;" value="作物" vertex="1">
+          <mxGeometry height="56" width="72" x="692" y="1664" as="geometry" />
+        </mxCell>
+        <mxCell id="R_HAR_SEED" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe0b2;strokeColor=#ef6c00;fontSize=9;" value="种子档案" vertex="1">
+          <mxGeometry height="56" width="80" x="644" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="E_TEX" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1" value="执行反馈&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;task_execution&lt;/font&gt;" vertex="1">
+          <mxGeometry height="48" width="110" x="2200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="E_TIN" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1" value="任务验收&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;task_inspection&lt;/font&gt;" vertex="1">
+          <mxGeometry height="48" width="110" x="2200" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="E_TAN" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1" value="异常上报&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;task_anomaly&lt;/font&gt;" vertex="1">
+          <mxGeometry height="48" width="110" x="2042" y="286" as="geometry" />
+        </mxCell>
+        <mxCell id="R_TASK_EX" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#e1bee7;strokeColor=#8e24aa;fontSize=10;" value="执行" vertex="1">
+          <mxGeometry height="56" width="72" x="2080" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="R_TASK_IN" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#e1bee7;strokeColor=#8e24aa;fontSize=10;" value="验收" vertex="1">
+          <mxGeometry height="56" width="72" x="2080" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="R_TASK_AN" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#e1bee7;strokeColor=#8e24aa;fontSize=10;" value="关联任务" vertex="1">
+          <mxGeometry height="56" width="80" x="2080" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="R_AN_PLOT" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dcedc8;strokeColor=#558b2f;fontSize=9;" value="发生地块" vertex="1">
+          <mxGeometry height="56" width="80" x="644" y="1440" as="geometry" />
+        </mxCell>
+        <mxCell id="E_TR" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#bbdefb;strokeColor=#1565c0;fontStyle=1" value="溯源明细&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;trace_record&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="120" x="1360" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="E_TREP" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#bbdefb;strokeColor=#1565c0;fontStyle=1" value="溯源报告&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;trace_report&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="120" x="1600" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="R_PLAN_TR" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#90caf9;strokeColor=#1565c0;fontSize=10;" value="归档溯源" vertex="1">
+          <mxGeometry height="60" width="88" x="1160" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="R_TR_REP" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#90caf9;strokeColor=#1565c0;fontSize=10;" value="出具" vertex="1">
+          <mxGeometry height="56" width="72" x="1500" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="R_TR_CROP" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#90caf9;strokeColor=#1565c0;fontSize=9;" value="作物" vertex="1">
+          <mxGeometry height="56" width="72" x="1260" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="R_TR_PLOT" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#90caf9;strokeColor=#1565c0;fontSize=9;" value="地块" vertex="1">
+          <mxGeometry height="56" width="72" x="1150" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="E_FIL" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;strokeColor=#546e7a;fontStyle=1" value="统一附件&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;sys_file_record&lt;/font&gt;" vertex="1">
+          <mxGeometry height="48" width="124" x="2480" y="554" as="geometry" />
+        </mxCell>
+        <mxCell id="E_FLINK" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;strokeColor=#546e7a;fontStyle=1" value="业务附件&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;sys_file_biz_link&lt;/font&gt;" vertex="1">
+          <mxGeometry height="48" width="130" x="2720" y="554" as="geometry" />
+        </mxCell>
+        <mxCell id="E_SFILE" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cfd8dc;strokeColor=#546e7a;fontStyle=1" value="文件记录&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;sys_file&lt;/font&gt;" vertex="1">
+          <mxGeometry height="44" width="110" x="2480" y="654" as="geometry" />
+        </mxCell>
+        <mxCell id="R_FIL_LINK" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#cfd8dc;strokeColor=#455a64;fontSize=10;" value="绑定" vertex="1">
+          <mxGeometry height="56" width="72" x="2620" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="E_ICAT" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffccbc;strokeColor=#bf360c;fontStyle=1" value="投入品分类&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;input_category&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="120" x="2470" y="1440" as="geometry" />
+        </mxCell>
+        <mxCell id="R_CAT_PARENT" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe0b2;strokeColor=#e65100;fontSize=9;" value="父子分类" vertex="1">
+          <mxGeometry height="56" width="80" x="2610" y="1360" as="geometry" />
+        </mxCell>
+        <mxCell id="E_ICAL" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffccbc;strokeColor=#bf360c;fontStyle=1" value="投入品目录&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;input_catalog&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="120" x="2750" y="1440" as="geometry" />
+        </mxCell>
+        <mxCell id="E_ISUP" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffccbc;strokeColor=#bf360c;fontStyle=1" value="供应商&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;input_supplier&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="120" x="2470" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="E_IINV" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffccbc;strokeColor=#bf360c;fontStyle=1" value="库存&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;input_inventory&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="120" x="2750" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="E_STK" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffccbc;strokeColor=#bf360c;fontStyle=1" value="库存流水&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;input_stock_record&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="130" x="2750" y="1780" as="geometry" />
+        </mxCell>
+        <mxCell id="E_IUSE" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffccbc;strokeColor=#bf360c;fontStyle=1" value="使用记录&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;input_usage_record&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="130" x="2470" y="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="R_CAT_CAL" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe0b2;strokeColor=#e65100;fontSize=10;" value="细分" vertex="1">
+          <mxGeometry height="56" width="72" x="2610" y="1448" as="geometry" />
+        </mxCell>
+        <mxCell id="R_CAL_INV" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe0b2;strokeColor=#e65100;fontSize=10;" value="备货" vertex="1">
+          <mxGeometry height="56" width="72" x="2610" y="1638" as="geometry" />
+        </mxCell>
+        <mxCell id="R_SUP_INV" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe0b2;strokeColor=#e65100;fontSize=10;" value="供货" vertex="1">
+          <mxGeometry height="56" width="72" x="2470" y="1540" as="geometry" />
+        </mxCell>
+        <mxCell id="R_INV_STK" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe0b2;strokeColor=#e65100;fontSize=10;" value="流水" vertex="1">
+          <mxGeometry height="56" width="72" x="2750" y="1710" as="geometry" />
+        </mxCell>
+        <mxCell id="R_STK_TASK" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe0b2;strokeColor=#e65100;fontSize=9;" value="关联任务" vertex="1">
+          <mxGeometry height="52" width="80" x="2610" y="1780" as="geometry" />
+        </mxCell>
+        <mxCell id="R_INV_USE" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe0b2;strokeColor=#e65100;fontSize=10;" value="领用" vertex="1">
+          <mxGeometry height="56" width="72" x="2670" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="R_PLAN_USE" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe0b2;strokeColor=#e65100;fontSize=10;" value="施用" vertex="1">
+          <mxGeometry height="56" width="72" x="672" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="R_USE_PLOT" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dcedc8;strokeColor=#558b2f;fontSize=9;" value="地块" vertex="1">
+          <mxGeometry height="56" width="72" x="652" y="1724" as="geometry" />
+        </mxCell>
+        <mxCell id="R_USE_CROP" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dcedc8;strokeColor=#558b2f;fontSize=9;" value="作物" vertex="1">
+          <mxGeometry height="56" width="72" x="532" y="1724" as="geometry" />
+        </mxCell>
+        <mxCell id="L_AU1" edge="1" parent="1" source="A_UID" style="endArrow=none;html=1;strokeColor=#666666;" target="E_USER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L_AU2" edge="1" parent="1" source="A_UNAME" style="endArrow=none;html=1;strokeColor=#666666;" target="E_USER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L_AR1" edge="1" parent="1" source="A_RID" style="endArrow=none;html=1;strokeColor=#666666;" target="E_ROLE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L_AM1" edge="1" parent="1" source="A_MID" style="endArrow=none;html=1;strokeColor=#666666;" target="E_MENU">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L_AE1" edge="1" parent="1" source="A_EID" style="endArrow=none;html=1;strokeColor=#666666;" target="E_EMP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L_AP1" edge="1" parent="1" source="A_PID" style="endArrow=none;html=1;strokeColor=#2e7d32;" target="E_PLOT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L_AP2" edge="1" parent="1" source="A_PNAME" style="endArrow=none;html=1;strokeColor=#2e7d32;" target="E_PLOT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L_AC1" edge="1" parent="1" source="A_CID" style="endArrow=none;html=1;strokeColor=#2e7d32;" target="E_CROP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L_AC2" edge="1" parent="1" source="A_CNAME" style="endArrow=none;html=1;strokeColor=#2e7d32;" target="E_CROP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L_AL1" edge="1" parent="1" source="A_PLANID" style="endArrow=none;html=1;strokeColor=#f9a825;" target="E_PLAN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L_AL2" edge="1" parent="1" source="A_STATUS" style="endArrow=none;html=1;strokeColor=#f9a825;" target="E_PLAN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L_AT1" edge="1" parent="1" source="A_TID" style="endArrow=none;html=1;strokeColor=#7b1fa2;" target="E_TASK">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L_AH1" edge="1" parent="1" source="A_HID" style="endArrow=none;html=1;strokeColor=#f9a825;" target="E_HAR">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_UR1" edge="1" parent="1" source="E_USER" style="endArrow=none;html=1;strokeColor=#333333;fontSize=11;" target="R_USER_ROLE" value="m">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_UR2" edge="1" parent="1" source="R_USER_ROLE" style="endArrow=none;html=1;strokeColor=#333333;fontSize=11;" target="E_ROLE" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_RM1" edge="1" parent="1" source="E_ROLE" style="endArrow=none;html=1;strokeColor=#333333;fontSize=11;" target="R_ROLE_MENU" value="m">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_RM2" edge="1" parent="1" source="R_ROLE_MENU" style="endArrow=none;html=1;strokeColor=#333333;fontSize=11;" target="E_MENU" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_UE1" edge="1" parent="1" source="E_USER" style="endArrow=none;html=1;" target="R_USER_EMP" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_UE2" edge="1" parent="1" source="R_USER_EMP" style="endArrow=none;html=1;" target="E_EMP" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PLU1" edge="1" parent="1" source="E_USER" style="endArrow=none;html=1;fontSize=10;" target="E_PLINK" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PLU2" edge="1" parent="1" source="E_EMP" style="endArrow=none;html=1;fontSize=10;" target="E_PLINK" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_UO1" edge="1" parent="1" source="E_USER" style="endArrow=none;html=1;" target="R_USER_OPER" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_UO2" edge="1" parent="1" source="R_USER_OPER" style="endArrow=none;html=1;" target="E_OPER" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PP1" edge="1" parent="1" source="E_PLOT" style="endArrow=none;html=1;" target="R_PLOT_PLAN" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PP2" edge="1" parent="1" source="R_PLOT_PLAN" style="endArrow=none;html=1;" target="E_PLAN" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_CP1" edge="1" parent="1" source="E_CROP" style="endArrow=none;html=1;" target="R_CROP_PLAN" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_CP2" edge="1" parent="1" source="R_CROP_PLAN" style="endArrow=none;html=1;" target="E_PLAN" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_SP1" edge="1" parent="1" source="E_CROP" style="endArrow=none;html=1;" target="R_SEED_PLAN" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_SP2" edge="1" parent="1" source="R_SEED_PLAN" style="endArrow=none;html=1;fontSize=10;" target="E_PLAN" value="0..1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PA1" edge="1" parent="1" source="E_PLAN" style="endArrow=none;html=1;" target="R_PLAN_AUD" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PA2" edge="1" parent="1" source="R_PLAN_AUD" style="endArrow=none;html=1;" target="E_AUD" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PC1" edge="1" parent="1" source="E_PLAN" style="endArrow=none;html=1;" target="R_PLAN_CHG" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PC2" edge="1" parent="1" source="R_PLAN_CHG" style="endArrow=none;html=1;" target="E_CHG" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PT1" edge="1" parent="1" source="E_PLAN" style="endArrow=none;html=1;" target="R_PLAN_TASK" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PT2" edge="1" parent="1" source="R_PLAN_TASK" style="endArrow=none;html=1;" target="E_TASK" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_TP1" edge="1" parent="1" source="E_PLOT" style="endArrow=none;html=1;" target="R_TASK_PLOT" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_TP2" edge="1" parent="1" source="R_TASK_PLOT" style="endArrow=none;html=1;" target="E_TASK" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_TEU1" edge="1" parent="1" source="E_TASK" style="endArrow=none;html=1;" target="R_TASK_EXEC" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_TEU2" edge="1" parent="1" source="R_TASK_EXEC" style="endArrow=none;html=1;" target="E_USER" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PH1" edge="1" parent="1" source="E_PLAN" style="endArrow=none;html=1;" target="R_PLAN_HAR" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PH2" edge="1" parent="1" source="R_PLAN_HAR" style="endArrow=none;html=1;" target="E_HAR" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_HP1" edge="1" parent="1" source="E_PLOT" style="endArrow=none;html=1;" target="R_HAR_PLOT" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_HP2" edge="1" parent="1" source="R_HAR_PLOT" style="endArrow=none;html=1;" target="E_HAR" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_HC1" edge="1" parent="1" source="E_CROP" style="endArrow=none;html=1;" target="R_HAR_CROP" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_HC2" edge="1" parent="1" source="R_HAR_CROP" style="endArrow=none;html=1;" target="E_HAR" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_HS1" edge="1" parent="1" source="E_CROP" style="endArrow=none;html=1;" target="R_HAR_SEED" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_HS2" edge="1" parent="1" source="R_HAR_SEED" style="endArrow=none;html=1;" target="E_HAR" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_Te1" edge="1" parent="1" source="E_TASK" style="endArrow=none;html=1;" target="R_TASK_EX" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_Te2" edge="1" parent="1" source="R_TASK_EX" style="endArrow=none;html=1;" target="E_TEX" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_Ti1" edge="1" parent="1" source="E_TASK" style="endArrow=none;html=1;" target="R_TASK_IN" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_Ti2" edge="1" parent="1" source="R_TASK_IN" style="endArrow=none;html=1;" target="E_TIN" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_Ta1" edge="1" parent="1" source="E_TASK" style="endArrow=none;html=1;fontSize=10;" target="R_TASK_AN" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_Ta2" edge="1" parent="1" source="R_TASK_AN" style="endArrow=none;html=1;" target="E_TAN" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_AP1" edge="1" parent="1" source="E_PLOT" style="endArrow=none;html=1;" target="R_AN_PLOT" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_AP2" edge="1" parent="1" source="R_TASK_USE" style="endArrow=none;html=1;" target="E_TAN" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PTR1" edge="1" parent="1" source="E_PLAN" style="endArrow=none;html=1;" target="R_PLAN_TR" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PTR2" edge="1" parent="1" source="R_PLAN_TR" style="endArrow=none;html=1;" target="E_TR" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_TRR1" edge="1" parent="1" source="E_TR" style="endArrow=none;html=1;" target="R_TR_REP" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_TRR2" edge="1" parent="1" source="R_TR_REP" style="endArrow=none;html=1;" target="E_TREP" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_TRC1" edge="1" parent="1" source="E_CROP" style="endArrow=none;html=1;" target="R_TR_CROP" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_TRC2" edge="1" parent="1" source="R_TR_CROP" style="endArrow=none;html=1;" target="E_TR" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_TRP1" edge="1" parent="1" source="E_PLOT" style="endArrow=none;html=1;" target="R_TR_PLOT" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_TRP2" edge="1" parent="1" source="R_TR_PLOT" style="endArrow=none;html=1;" target="E_TR" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_FL1" edge="1" parent="1" source="E_FIL" style="endArrow=none;html=1;" target="R_FIL_LINK" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_FL2" edge="1" parent="1" source="R_FIL_LINK" style="endArrow=none;html=1;" target="E_FLINK" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_CPAR1" edge="1" parent="1" source="E_ICAT" style="endArrow=none;html=1;fontSize=9;" target="R_CAT_PARENT" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_CPAR2" edge="1" parent="1" source="R_CAT_PARENT" style="endArrow=none;html=1;fontSize=9;" target="E_ICAT" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_CC1" edge="1" parent="1" source="E_ICAT" style="endArrow=none;html=1;" target="R_CAT_CAL" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_CC2" edge="1" parent="1" source="R_CAT_CAL" style="endArrow=none;html=1;" target="E_ICAL" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_CI1" edge="1" parent="1" source="E_ICAL" style="endArrow=none;html=1;" target="R_CAL_INV" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_CI2" edge="1" parent="1" source="R_CAL_INV" style="endArrow=none;html=1;" target="E_IINV" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_SI1" edge="1" parent="1" source="E_ISUP" style="endArrow=none;html=1;" target="R_SUP_INV" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_SI2" edge="1" parent="1" source="R_SUP_INV" style="endArrow=none;html=1;" target="E_IINV" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_IVST1" edge="1" parent="1" source="E_IINV" style="endArrow=none;html=1;" target="R_INV_STK" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_IVST2" edge="1" parent="1" source="R_INV_STK" style="endArrow=none;html=1;" target="E_STK" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_STKT1" edge="1" parent="1" source="E_TASK" style="endArrow=none;html=1;fontSize=9;" target="R_STK_TASK" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_STKT2" edge="1" parent="1" source="R_STK_TASK" style="endArrow=none;html=1;fontSize=9;" target="E_STK" value="0..1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_IU1" edge="1" parent="1" source="E_IINV" style="endArrow=none;html=1;" target="R_INV_USE" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_IU2" edge="1" parent="1" source="R_INV_USE" style="endArrow=none;html=1;" target="E_IUSE" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PU1" edge="1" parent="1" source="E_PLAN" style="endArrow=none;html=1;" target="R_PLAN_USE" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_PU2" edge="1" parent="1" source="R_PLAN_USE" style="endArrow=none;html=1;" target="E_IUSE" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_TU1" edge="1" parent="1" source="E_TASK" style="endArrow=none;html=1;fontSize=10;" target="R_TASK_USE" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_TU2" edge="1" parent="1" source="R_TASK_USE" style="endArrow=none;html=1;" target="E_IUSE" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_UP1" edge="1" parent="1" source="E_PLOT" style="endArrow=none;html=1;fontSize=9;" target="R_USE_PLOT" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_UP2" edge="1" parent="1" source="R_USE_PLOT" style="endArrow=none;html=1;fontSize=9;" target="E_IUSE" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_UC1" edge="1" parent="1" source="E_CROP" style="endArrow=none;html=1;fontSize=9;" target="R_USE_CROP" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K_UC2" edge="1" parent="1" source="R_USE_CROP" style="endArrow=none;html=1;fontSize=9;" target="E_IUSE" value="n">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AtbibWJ_PWm1RHjT9hFo-1" edge="1" parent="1" source="R_AN_PLOT" style="endArrow=none;html=1;" target="R_TASK_USE" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="697" y="1449" as="sourcePoint" />
+            <mxPoint x="1219" y="648" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R_TASK_USE" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe0b2;strokeColor=#e65100;fontSize=10;" value="核销任务" vertex="1">
+          <mxGeometry height="56" width="80" x="960" y="860" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

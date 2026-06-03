@@ -1,0 +1,67 @@
+@startuml 系统部署与调用关系
+!theme plain
+title 前端、网关、Nacos、微服务与数据库（依据 gateway bootstrap 与各服务 bootstrap）
+
+actor "用户浏览器" as browser
+
+node "前端\nfarm-cultivation-admin\nVue3 + Vite" as fe {
+  artifact "axios\n(/mapapi → 网关)" as ax
+}
+
+node "API 网关\nfarm-cultivation-gateway" as gw {
+  artifact "Spring Cloud Gateway\nPath 路由 + lb://服务名" as gwr
+}
+
+cloud "Nacos\nlocalhost:8848" as nacos {
+  card "服务发现\n(discovery)" as disc
+  card "配置中心\n(config import)" as conf
+}
+
+node "farm-cultivation-user" as s_user
+node "farm-cultivation-base" as s_base
+node "farm-cultivation-plant" as s_plant
+node "farm-cultivation-task" as s_task
+node "farm-cultivation-input" as s_input
+node "farm-cultivation-trace" as s_trace
+node "farm-cultivation-file" as s_file
+
+database "MySQL\n各服务独立 schema\n(由 Nacos/本地 yml 配置)" as db
+
+browser --> fe : HTTPS/HTTP
+fe --> gw : 反向代理到网关\n如 :8089
+
+gw --> s_user : /user/**
+gw --> s_base : /base/**
+gw --> s_plant : /plant/**
+gw --> s_task : /task/**
+gw --> s_input : /input/**
+gw --> s_trace : /trace/**
+gw --> s_file : /file/**
+
+s_user ..> nacos : 注册 / 拉配置
+s_base ..> nacos
+s_plant ..> nacos
+s_task ..> nacos
+s_input ..> nacos
+s_trace ..> nacos
+s_file ..> nacos
+gw ..> nacos : 发现实例
+
+s_trace ..> s_plant : OpenFeign\n(种植计划、采收)
+s_trace ..> s_task : OpenFeign\n(任务及子域)
+s_trace ..> s_input : OpenFeign\n(使用记录)
+s_trace ..> s_file : OpenFeign\n(附件查询/归档)
+
+s_user --> db
+s_base --> db
+s_plant --> db
+s_task --> db
+s_input --> db
+s_trace --> db
+s_file --> db
+
+note right of gw
+  路由来源：\nfarm-cultivation-gateway/\nsrc/main/resources/bootstrap.yml
+end note
+
+@enduml

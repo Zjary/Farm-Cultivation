@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.zajry.farm_cultivation_agent.mapper.AgentChatSessionMapper">
+
+    <resultMap type="org.zajry.farm_cultivation_agent.domain.AgentChatSession" id="AgentChatSessionResult">
+        <result property="sessionId"   column="session_id"/>
+        <result property="sessionNo"   column="session_no"/>
+        <result property="userId"      column="user_id"/>
+        <result property="title"       column="title"/>
+        <result property="modelName"   column="model_name"/>
+        <result property="status"      column="status"/>
+        <result property="delFlag"     column="del_flag"/>
+        <result property="createBy"    column="create_by"/>
+        <result property="createTime"  column="create_time"/>
+        <result property="updateBy"    column="update_by"/>
+        <result property="updateTime"  column="update_time"/>
+    </resultMap>
+
+    <sql id="selectSessionVo">
+        select session_id, session_no, user_id, title, model_name,
+               status, del_flag, create_by, create_time, update_by, update_time
+        from agent_chat_session
+    </sql>
+
+    <select id="selectSessionById" parameterType="Long" resultMap="AgentChatSessionResult">
+        <include refid="selectSessionVo"/>
+        where session_id = #{sessionId} and del_flag = '0'
+    </select>
+
+    <select id="selectSessionList" parameterType="org.zajry.farm_cultivation_agent.domain.AgentChatSession"
+            resultMap="AgentChatSessionResult">
+        <include refid="selectSessionVo"/>
+        <where>
+            del_flag = '0'
+            <if test="userId != null"> and user_id = #{userId}</if>
+            <if test="status != null and status != ''"> and status = #{status}</if>
+            <if test="title != null and title != ''"> and title like concat('%', #{title}, '%')</if>
+        </where>
+        order by update_time desc
+    </select>
+
+    <insert id="insertSession" parameterType="org.zajry.farm_cultivation_agent.domain.AgentChatSession"
+            useGeneratedKeys="true" keyProperty="sessionId">
+        insert into agent_chat_session(
+        <if test="sessionNo != null and sessionNo != ''">session_no,</if>
+        <if test="userId != null">user_id,</if>
+        <if test="title != null">title,</if>
+        <if test="modelName != null">model_name,</if>
+        <if test="status != null">status,</if>
+        <if test="delFlag != null">del_flag,</if>
+        <if test="createBy != null">create_by,</if>
+        create_time
+        )values(
+        <if test="sessionNo != null and sessionNo != ''">#{sessionNo},</if>
+        <if test="userId != null">#{userId},</if>
+        <if test="title != null">#{title},</if>
+        <if test="modelName != null">#{modelName},</if>
+        <if test="status != null">#{status},</if>
+        <if test="delFlag != null">#{delFlag},</if>
+        <if test="createBy != null">#{createBy},</if>
+        sysdate()
+        )
+    </insert>
+
+    <update id="updateSession" parameterType="org.zajry.farm_cultivation_agent.domain.AgentChatSession">
+        update agent_chat_session
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="title != null">title = #{title},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </trim>
+        where session_id = #{sessionId}
+    </update>
+
+    <update id="deleteSessionById" parameterType="Long">
+        update agent_chat_session set del_flag = '2', update_time = sysdate()
+        where session_id = #{sessionId}
+    </update>
+
+</mapper>

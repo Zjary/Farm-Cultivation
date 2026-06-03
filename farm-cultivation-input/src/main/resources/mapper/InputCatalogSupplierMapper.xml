@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.zajry.farm_cultivation_input.mapper.InputCatalogSupplierMapper">
+
+    <resultMap type="org.zajry.farm_cultivation_input.domain.InputCatalogSupplier" id="InputCatalogSupplierResult">
+        <result property="catalogId"  column="catalog_id"  />
+        <result property="supplierId" column="supplier_id" />
+    </resultMap>
+
+    <select id="selectSupplierIdsByCatalogId" parameterType="Long" resultType="Long">
+        select supplier_id from catalog_supplier where catalog_id = #{catalogId}
+    </select>
+
+    <insert id="insertCatalogSupplier" parameterType="org.zajry.farm_cultivation_input.domain.InputCatalogSupplier">
+        insert into catalog_supplier(catalog_id, supplier_id)
+        values(#{catalogId}, #{supplierId})
+    </insert>
+
+    <insert id="insertBatch" parameterType="list">
+        insert into catalog_supplier(catalog_id, supplier_id) values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.catalogId}, #{item.supplierId})
+        </foreach>
+    </insert>
+
+    <delete id="deleteByCatalogId" parameterType="Long">
+        delete from catalog_supplier where catalog_id = #{catalogId}
+    </delete>
+
+</mapper>

@@ -14,5 +14,6 @@ public interface PlantPlanClient {
     Result<PlantPlan> getInfo(@PathVariable("planId") Long planId);
 
     @GetMapping("/plan/list")
-    Result<List<PlantPlan>> list(@RequestParam("plotId") Long plotId);
+    Result<List<PlantPlan>> list(@RequestParam("plotId") Long plotId,
+                                 @RequestParam(value = "status", required = false) String status);
 }

@@ -1,0 +1,224 @@
+@startuml 用户用例图-按角色-三列布局
+!theme plain
+left to right direction
+title 用户用例图（三列：用户角色 | 业务模块 | 模块内功能用例；连线同 03-use-cases.drawio）
+
+' 新版 PlantUML 可尝试打开下一行，有时列对齐更稳：
+' !pragma layout smetana
+
+skinparam nodesep 55
+skinparam ranksep 18
+skinparam packageStyle rectangle
+skinparam packagePadding 10
+skinparam boundary {
+  roundCorner 6
+  borderThickness 1
+}
+skinparam usecase {
+  borderThickness 1
+}
+
+' ========== 第1列：用户角色 ==========
+package "第1列\n用户角色" as C1 {
+  actor "游客" as guest
+  actor "管理员\n(admin 全权限)" as admin
+  actor "农场主\n(owner)" as owner
+  actor "农事员\n(worker)" as worker
+  actor "质检员\n(inspector)" as inspector
+  guest -[hidden]down-> admin
+  admin -[hidden]down-> owner
+  owner -[hidden]down-> worker
+  worker -[hidden]down-> inspector
+}
+
+' ========== 第2列：业务模块（用 boundary 一行声明；勿写空花括号的 rectangle，易判为 component 并报 Syntax Error）
+' 若仍提示 boundary 行语法错：删掉该行末尾「 #十六进制色 」仅保留 boundary 名称与别名即可。
+package "第2列\n业务模块" as C2 {
+  boundary "账户与公开溯源模块" as M_ACCOUNT #FFF9E6
+  boundary "工作台模块" as M_WORKBENCH #E8F4FC
+  boundary "系统管理模块" as M_SYSTEM #FFEBEE
+  boundary "基础数据模块" as M_BASIC #E8F5E9
+  boundary "种植计划与审核模块" as M_PLAN #FCE4EC
+  boundary "种植执行与验收模块" as M_EXEC #FCE4EC
+  boundary "投入品与过程材料模块" as M_INPUT #FCE4EC
+  boundary "质量溯源模块" as M_TRACE #E3F2FD
+  boundary "文件中心模块" as M_FILE #ECEFF1
+  M_ACCOUNT -[hidden]down-> M_WORKBENCH
+  M_WORKBENCH -[hidden]down-> M_SYSTEM
+  M_SYSTEM -[hidden]down-> M_BASIC
+  M_BASIC -[hidden]down-> M_PLAN
+  M_PLAN -[hidden]down-> M_EXEC
+  M_EXEC -[hidden]down-> M_INPUT
+  M_INPUT -[hidden]down-> M_TRACE
+  M_TRACE -[hidden]down-> M_FILE
+}
+
+' ========== 第3列：各模块功能用例（竖链顺序与第2列模块一致）==========
+package "第3列\n模块功能用例" as C3 {
+  usecase "登录" as UC_LOGIN
+  usecase "注册" as UC_REG
+  usecase "溯源公开页" as UC_PUB
+  usecase "概况首页" as UC_HOME
+  usecase "数据看板" as UC_BOARD
+  usecase "人员维护" as UC_PERSON
+  usecase "用户管理" as UC_USER
+  usecase "角色管理" as UC_ROLE
+  usecase "菜单权限" as UC_MENU
+  usecase "按用户配菜单" as UC_UMENU
+  usecase "地块管理" as UC_PLOT
+  usecase "作物品种" as UC_CROP
+  usecase "员工档案" as UC_EMP
+  usecase "种植计划" as UC_PLAN
+  usecase "计划审核" as UC_AUDIT
+  usecase "计划变更" as UC_CHANGE
+  usecase "采收记录" as UC_HARVEST
+  usecase "农事任务" as UC_TASK
+  usecase "执行反馈" as UC_EXEC
+  usecase "任务验收" as UC_INSP
+  usecase "异常上报" as UC_ANOM
+  usecase "投入品目录/分类/供应商" as UC_IN_META
+  usecase "库存与出入库" as UC_IN_STOCK
+  usecase "使用记录" as UC_IN_USE
+  usecase "过程附件" as UC_ATTACH
+  usecase "溯源明细" as UC_TR1
+  usecase "溯源报告" as UC_TR2
+  usecase "溯源生成" as UC_TR3
+  usecase "文件管理" as UC_FILE
+
+  UC_LOGIN -[hidden]down-> UC_REG
+  UC_REG -[hidden]down-> UC_PUB
+  UC_PUB -[hidden]down-> UC_HOME
+  UC_HOME -[hidden]down-> UC_BOARD
+  UC_BOARD -[hidden]down-> UC_PERSON
+  UC_PERSON -[hidden]down-> UC_USER
+  UC_USER -[hidden]down-> UC_ROLE
+  UC_ROLE -[hidden]down-> UC_MENU
+  UC_MENU -[hidden]down-> UC_UMENU
+  UC_UMENU -[hidden]down-> UC_PLOT
+  UC_PLOT -[hidden]down-> UC_CROP
+  UC_CROP -[hidden]down-> UC_EMP
+  UC_EMP -[hidden]down-> UC_PLAN
+  UC_PLAN -[hidden]down-> UC_AUDIT
+  UC_AUDIT -[hidden]down-> UC_CHANGE
+  UC_CHANGE -[hidden]down-> UC_HARVEST
+  UC_HARVEST -[hidden]down-> UC_TASK
+  UC_TASK -[hidden]down-> UC_EXEC
+  UC_EXEC -[hidden]down-> UC_INSP
+  UC_INSP -[hidden]down-> UC_ANOM
+  UC_ANOM -[hidden]down-> UC_IN_META
+  UC_IN_META -[hidden]down-> UC_IN_STOCK
+  UC_IN_STOCK -[hidden]down-> UC_IN_USE
+  UC_IN_USE -[hidden]down-> UC_ATTACH
+  UC_ATTACH -[hidden]down-> UC_TR1
+  UC_TR1 -[hidden]down-> UC_TR2
+  UC_TR2 -[hidden]down-> UC_TR3
+  UC_TR3 -[hidden]down-> UC_FILE
+}
+
+' 三列整体左右排布（显式向右，避免与全局 LTR 叠在一起时仍像两列）
+C1 -[hidden]right-> C2
+C2 -[hidden]right-> C3
+
+' 第2列各模块与第3列对应段首用例对齐（同模块同一行）
+M_ACCOUNT -[hidden]- UC_LOGIN
+M_WORKBENCH -[hidden]- UC_HOME
+M_SYSTEM -[hidden]- UC_PERSON
+M_BASIC -[hidden]- UC_PLOT
+M_PLAN -[hidden]- UC_PLAN
+M_EXEC -[hidden]- UC_HARVEST
+M_INPUT -[hidden]- UC_IN_META
+M_TRACE -[hidden]- UC_TR1
+M_FILE -[hidden]- UC_FILE
+
+' ========== 角色—用例关联（与 drawio 一致）==========
+guest --> UC_HOME
+guest --> UC_BOARD
+
+admin -[#c62828]-> UC_LOGIN
+admin -[#c62828]-> UC_REG
+admin -[#c62828]-> UC_HOME
+admin -[#c62828]-> UC_BOARD
+admin -[#c62828]-> UC_PERSON
+admin -[#c62828]-> UC_USER
+admin -[#c62828]-> UC_ROLE
+admin -[#c62828]-> UC_MENU
+admin -[#c62828]-> UC_UMENU
+admin -[#c62828]-> UC_PLOT
+admin -[#c62828]-> UC_CROP
+admin -[#c62828]-> UC_EMP
+admin -[#c62828]-> UC_PLAN
+admin -[#c62828]-> UC_AUDIT
+admin -[#c62828]-> UC_CHANGE
+admin -[#c62828]-> UC_HARVEST
+admin -[#c62828]-> UC_TASK
+admin -[#c62828]-> UC_EXEC
+admin -[#c62828]-> UC_INSP
+admin -[#c62828]-> UC_ANOM
+admin -[#c62828]-> UC_IN_META
+admin -[#c62828]-> UC_IN_STOCK
+admin -[#c62828]-> UC_IN_USE
+admin -[#c62828]-> UC_ATTACH
+admin -[#c62828]-> UC_TR1
+admin -[#c62828]-> UC_TR2
+admin -[#c62828]-> UC_TR3
+admin -[#c62828]-> UC_FILE
+
+owner -[#2e7d32]-> UC_LOGIN
+owner -[#2e7d32]-> UC_REG
+owner -[#2e7d32]-> UC_HOME
+owner -[#2e7d32]-> UC_BOARD
+owner -[#2e7d32]-> UC_PLOT
+owner -[#2e7d32]-> UC_CROP
+owner -[#2e7d32]-> UC_EMP
+owner -[#2e7d32]-> UC_PLAN
+owner -[#2e7d32]-> UC_AUDIT
+owner -[#2e7d32]-> UC_CHANGE
+owner -[#2e7d32]-> UC_TASK
+owner -[#2e7d32]-> UC_EXEC
+owner -[#2e7d32]-> UC_INSP
+owner -[#2e7d32]-> UC_ANOM
+owner -[#2e7d32]-> UC_IN_META
+owner -[#2e7d32]-> UC_IN_STOCK
+owner -[#2e7d32]-> UC_IN_USE
+owner -[#2e7d32]-> UC_ATTACH
+owner -[#2e7d32]-> UC_TR1
+owner -[#2e7d32]-> UC_TR2
+owner -[#2e7d32]-> UC_TR3
+owner -[#2e7d32]-> UC_FILE
+
+worker ..[#6a1b9a]> UC_LOGIN
+worker ..[#6a1b9a]> UC_REG
+worker ..[#6a1b9a]> UC_HOME
+worker ..[#6a1b9a]> UC_BOARD
+worker ..[#6a1b9a]> UC_PLAN
+worker ..[#6a1b9a]> UC_TASK
+worker ..[#6a1b9a]> UC_EXEC
+worker ..[#6a1b9a]> UC_ANOM
+worker ..[#6a1b9a]> UC_IN_META
+worker ..[#6a1b9a]> UC_IN_STOCK
+worker ..[#6a1b9a]> UC_IN_USE
+worker ..[#6a1b9a]> UC_ATTACH
+worker ..[#6a1b9a]> UC_FILE
+
+inspector -[#0277bd]-> UC_LOGIN
+inspector -[#0277bd]-> UC_REG
+inspector -[#0277bd]-> UC_HOME
+inspector -[#0277bd]-> UC_BOARD
+inspector -[#0277bd]-> UC_PLAN
+inspector -[#0277bd]-> UC_TASK
+inspector -[#0277bd]-> UC_EXEC
+inspector -[#0277bd]-> UC_INSP
+inspector -[#0277bd]-> UC_ANOM
+inspector -[#0277bd]-> UC_TR1
+inspector -[#0277bd]-> UC_TR2
+inspector -[#0277bd]-> UC_TR3
+inspector -[#0277bd]-> UC_FILE
+inspector ..[#0277bd]> UC_ATTACH
+
+note bottom of C3
+  说明：用三个 package 拉开「角色 | 模块 | 用例」三列；第2列为 boundary（勿用空 rectangle{}）；与对应用例段用 hidden 对齐。
+  管理员权限等同 *:*:*；游客仅工作台两用例；农场主无采收；溯源公开页无连线。
+  线型：红实=管理员；绿实=农场主；紫虚=农事员；蓝实=质检员；蓝虚=质检员到过程附件。
+end note
+
+@enduml

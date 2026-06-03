@@ -84,6 +84,7 @@ export const useUserStore = defineStore('user', () => {
       owner: [
         'dashboard:overview:list',
         'dashboard:board:list',
+        'agent:chat',
         'base:plot:list',
         'base:crop:list',
         'base:employee:list',
@@ -113,6 +114,7 @@ export const useUserStore = defineStore('user', () => {
       worker: [
         'dashboard:overview:list',
         'dashboard:board:list',
+        'agent:chat',
         'plant:plan:list',
         'input:catalog:list',
         'input:inventory:list',
@@ -126,6 +128,7 @@ export const useUserStore = defineStore('user', () => {
       inspector: [
         'dashboard:overview:list',
         'dashboard:board:list',
+        'agent:chat',
         'plant:plan:list',
         'task:info:list',
         'task:execution:list',

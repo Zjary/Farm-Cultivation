@@ -36,6 +36,10 @@ spring:
           uri: lb://farm-cultivation-file
           predicates:
             - Path=/file/**
+        - id: farm-cultivation-agent
+          uri: lb://farm-cultivation-agent
+          predicates:
+            - Path=/agent/**
     nacos:
       server-addr: localhost:8848 # Nacos地址
       discovery:

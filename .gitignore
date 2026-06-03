@@ -1,0 +1,33 @@
+# === Maven ===
+target/
+*.class
+*.jar
+*.war
+
+# === Node / Vite ===
+node_modules/
+dist/
+*.local
+
+# === Environment (keep .example only) ===
+.env
+.env.development
+.env.production
+.env.local
+
+# === IDE ===
+.idea/workspace.xml
+.idea/shelf/
+.idea/tasks.xml
+.idea/MarsCodeWorkspaceAppSettings.xml
+*.iml
+
+# === OS ===
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# === Logs ===
+logs/
+*.log
